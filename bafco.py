@@ -49,6 +49,9 @@ class Pages:
         self.g = {k: grams(f" {t} ") for k, t in texts.items()}; df = Counter(x for g in self.g.values() for x in g); n = len(self.g); self.w = lambda x: math.log(1 + n / (df[x] + .5))
     def ask(self, q, without=None):
         g = grams(f" {q} "); total = sum(self.w(x) for x in g); return max((sum(self.w(x) for x in g if x in p) / total, k) for k, p in self.g.items() if k != without)
+    def near(self, q):
+        """Every page about as good as the best one, or none when even the best holds too little of the question."""
+        g = grams(f" {q} "); total = sum(self.w(x) for x in g); r = sorted(((sum(self.w(x) for x in g if x in p) / total, k) for k, p in self.g.items()), reverse=True); return [k for s, k in r if s >= max(FOUND, r[0][0] - 0.1)]
 def questions(P):
     """Field names marked on exactly one of the pages: 'which form asks for this?' The answer is a page."""
     N = {k: [clean(n) for n in p["names"]] for k, p in P.items()}; out = []

@@ -26,15 +26,26 @@ Test 2 has 40 patients and 80 reports, 30 of them look-alikes, and 10 patients w
 | Patram 1.5 + our matcher | *not run yet* | | |
 | Perfect copies + our matcher (upper limit) | 27 / 30 | 30 / 30 | 7 / 10 |
 
-A public benchmark is still to be added.
+### Public benchmark: BaFCo
+
+60 real government form pages (30 Bangla, 30 English) from [BaFCo](https://huggingface.co/datasets/Mausul/bafco), ECCV 2026. We use the printed field names marked by its authors. Its sample answers are not used, because they are not on the page images.
+
+| Reader | Bangla text kept | English text kept | Right page cited (Bangla / English) | "Not found" when the page is removed |
+|---|---|---|---|---|
+| Tesseract 5 | 181 / 315 | 237 / 317 | 56 / 78, 49 / 64 | 38 / 78, 21 / 64 |
+| Patram 1.5 | *not run yet* | | | |
+
+The "not found" test is weak on this benchmark: even with a perfect reading it is right for only 64 / 78 and 47 / 64, because many forms ask for nearly the same things.
 
 ## Run it
 
 1. Accept the terms at `huggingface.co/bharatgenai/Patram1.5-7B`.
-2. [Open the test notebook in Kaggle](https://kaggle.com/kernels/welcome?src=https://github.com/moonylit/pehchaan/blob/main/pehchaan_test2.ipynb). It takes the papers from this repository.
+2. [Open the notebook in Kaggle](https://kaggle.com/kernels/welcome?src=https://github.com/moonylit/pehchaan/blob/main/pehchaan.ipynb). It takes everything else from this repository.
 3. Choose GPU T4 x2, turn Internet on, add your token as the secret `HF_TOKEN`, and press Run All.
 
-Without a GPU: `python3 run_tesseract.py` repeats the Tesseract rows, `python3 try_test1.py` replays the matcher on Patram's saved output, and `python3 build_demo.py test1` rebuilds the demo page `pehchaan_demo.html`.
+It runs `run_all.py`, the one command behind every result here, and then starts the app, where you can photograph a new page, ask a question in English, Hindi or Bengali, or add a report. Answers name their page and quote it, or say "Not found".
+
+On your own GPU: `pip install -r requirements.txt`, then `python3 run_all.py` and `python3 app.py`.
 
 ## Files
 
@@ -42,6 +53,11 @@ Without a GPU: `python3 run_tesseract.py` repeats the Tesseract rows, `python3 t
 |---|---|
 | `reader.py` | Turns Patram's copy into facts, keeping the words each came from |
 | `matcher.py` | Scores a patient against every report, with reasons for and against |
+| `ask.py` | Answers questions across all pages, with the page and a quote |
+| `patram.py` | Runs Patram 1.5: BF16 on a 20 GB+ GPU, 4-bit on a smaller one |
+| `app.py` | The app, for new pages |
+| `run_all.py` | One command for every result |
+| `bafco.py` | The public benchmark |
 | `evaluate.py` | Scoring and the word-search comparison |
 | `people.py`, `make_test2.py` | Invent the people and draw the papers |
 | `tune.py`, `try_dev.py` | Practice set, used to choose the limits |
@@ -54,4 +70,4 @@ Without a GPU: `python3 run_tesseract.py` repeats the Tesseract rows, `python3 t
 
 ## Licence
 
-Code: Apache 2.0. Fonts: SIL Open Font License, from Google Fonts.
+Code: Apache 2.0. BaFCo pictures are CC BY-NC 4.0 and are downloaded, not stored here. Fonts: SIL Open Font License, from Google Fonts.
