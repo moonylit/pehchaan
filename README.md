@@ -44,9 +44,12 @@ Where it fails:
 | Reader | Bangla text kept | English text kept | Right page cited (Bangla / English) | "Not found" when the page is removed |
 |---|---|---|---|---|
 | Tesseract 5 | 181 / 315 | 237 / 317 | 56 / 78, 49 / 64 | 38 / 78, 21 / 64 |
-| Patram 1.5 | *not run yet* | | | |
+| **Patram 1.5** | **248 / 315** | **267 / 317** | 56 / 78, 49 / 64 | 41 / 78, 17 / 64 |
+| Perfect reading (upper limit) | 315 / 315 | 317 / 317 | 76 / 78, 63 / 64 | 64 / 78, 47 / 64 |
 
-The "not found" test is weak on this benchmark: even with a perfect reading it is right for only 64 / 78 and 47 / 64, because many forms ask for nearly the same things.
+Patram keeps far more of the printed text, most clearly in Bangla (79% against 57%). That did not help our letter search: both readers led it to the right page equally often ([full output](results/bafco_patram.txt)).
+
+The "not found" test is weak on this benchmark: even a perfect reading passes only 64 / 78 and 47 / 64, because many forms ask for nearly the same things.
 
 ## Run it
 

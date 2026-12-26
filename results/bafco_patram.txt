@@ -1,0 +1,7 @@
+Patram 1.5, 4-bit, Kaggle T4 x2, 60 pages in 51.3 minutes
+
+PUBLIC BENCHMARK: BaFCo, 60 real government form pages
+Patram 1.5               Bangla   printed text kept 248/315 (79%)   right page cited 56/78   'not found' when its page is taken away 41/78
+Patram 1.5               English  printed text kept 267/317 (84%)   right page cited 49/64   'not found' when its page is taken away 17/64
+Tesseract 5              Bangla   printed text kept 181/315 (57%)   right page cited 56/78   'not found' when its page is taken away 38/78
+Tesseract 5              English  printed text kept 237/317 (75%)   right page cited 49/64   'not found' when its page is taken away 21/64

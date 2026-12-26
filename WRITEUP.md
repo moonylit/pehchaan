@@ -30,14 +30,14 @@ Some hospital and shelter patients cannot say who they are, because of memory lo
 
 **The finding: ask Patram to copy, not to translate and fill in.** Every page has body marks. Asked for English fields in one step, Patram returned none for 36 of 39 Hindi pages and 23 of 35 Bengali pages, but lost none on the 46 English pages. Asked only to copy, the same model wrote 365 of 368 English, 268 of 312 Hindi and 165 of 280 Bengali values letter for letter. The information was readable all along. It was lost when reading and translating were asked for together.
 
-**Public benchmark (BaFCo).** *Patram's result is still to be added.* Tesseract 5 kept 181 of 315 Bangla and 237 of 317 English field names.
+**Public benchmark (BaFCo).** Patram kept 248 of 315 Bangla field names (79%), against 181 (57%) for Tesseract 5, and 267 of 317 English ones (84%), against 237 (75%). Better reading did not mean better page finding here: with either reader, our letter search cited the right page for 56 of 78 Bangla and 49 of 64 English questions.
 
 ## What fails
 
 - **It misses families.** For 12 of the 30 patients whose report was in the pile, it answered "no good match". The app now shows the closest reports even then, marked as weak.
 - **Bengali reading is the weakest link**, at 165 of 280 values exact. Patram's model card lists English and English-mixed pages only, so Hindi and Bengali are outside its stated range.
 - **Our own test is easier than real life.** The handwriting is drawn with fonts, and we wrote both the word lists and the test wording. Unfamiliar phrases will be missed.
-- **"No match" is a small test**: 9 of 10 patients.
+- **"No match" is a small test**, 9 of 10 patients. On BaFCo, with the right page removed, the system said "Not found" for only 41 of 78 Bangla and 17 of 64 English questions, because many forms ask for nearly the same things.
 - **Questions with many right pages** are often answered with only some of them.
 
 ## Next steps
