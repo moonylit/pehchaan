@@ -17,14 +17,22 @@ Test 1, ten papers, Patram 1.5 in 4-bit on a free Kaggle T4 ([full output](resul
 
 So Pehchaan copies first and works out the fields afterwards. These ten papers were also used to fix bugs, so they are not a result for the matcher.
 
-Test 2 has 40 patients and 80 reports, 30 of them look-alikes, and 10 patients with no report at all. The matching code was frozen before the papers were drawn ([hashes](results/frozen_before_test2.txt)).
+### Test 2: 120 new papers
 
-| Reader and search, same 120 pages | Right report first | In top 3 | Said "no match" correctly |
-|---|---|---|---|
-| Tesseract 5 + word search | 5 / 30 | 8 / 30 | never says it |
-| Tesseract 5 + our matcher | 9 / 30 | 12 / 30 | 9 / 10 |
-| Patram 1.5 + our matcher | *not run yet* | | |
-| Perfect copies + our matcher (upper limit) | 27 / 30 | 30 / 30 | 7 / 10 |
+40 patients and 80 missing reports, 30 of them look-alikes. 10 patients have no report at all. The matching code was frozen before the papers were drawn ([hashes](results/frozen_before_test2.txt)). Patram 1.5 in 4-bit on Kaggle's free T4 x2 ([full output](results/test2_patram_output.txt)).
+
+| Reading and search, same 120 pages | Right report first | In top 3 | Said "no match" correctly | Sure but wrong |
+|---|---|---|---|---|
+| Patram copy + meaning search (multilingual-e5-small) | 4 / 30 | 4 / 30 | never says it | |
+| Patram copy + word search (BM25) | 7 / 30 | 8 / 30 | never says it | |
+| Tesseract 5 + our matcher | 9 / 30 | 12 / 30 | 9 / 10 | 0 of 1 |
+| Patram fills English fields in one step + our matcher | 10 / 30 | 15 / 30 | 10 / 10 | 2 of 10 |
+| **Pehchaan: Patram copies, then our matcher** | **19 / 30** | **28 / 30** | 9 / 10 | **0 of 12** |
+| Perfect copies + our matcher (upper limit) | 27 / 30 | 30 / 30 | 7 / 10 | 1 of 22 |
+
+**Ask Patram to copy, not to translate and fill in.** Asked for English fields in one step, it returned no body marks for 36 of 39 Hindi pages and 23 of 35 Bengali pages, though every page has them, and for none of the 46 English pages. Asked only to copy, it wrote 268 of 312 Hindi values and 165 of 280 Bengali values exactly right. The same model on the same pages then finds nearly twice as many families.
+
+Where it fails: for 11 of the 30 patients the right report was not first. Small misreadings of Bengali and Hindi are the most common cause, so the top three should always be shown.
 
 ### Public benchmark: BaFCo
 

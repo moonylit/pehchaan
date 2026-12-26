@@ -1,0 +1,33 @@
+Patram is ready on 2 GPU(s), version 02bef1fe7f87ee19288aacca852a7314567e3d96
+120 of 120 pages, 30.4 minutes
+HOW WELL PATRAM COPIED (values from the page found in the copy, letter for letter)
+  English   365/368
+  Hindi     268/312
+  Bengali   165/280
+
+WHO DID IT FIND?
+Pehchaan (copy, then match)                  right report first: 19/30   in top 3: 28/30   stayed quiet when no family report: 9/10   sure: 12, of which wrong: 0
+Word search on the same copies               right report first: 7/30   in top 3: 8/30   (always shows someone)
+Meaning search (multilingual-e5-small)       right report first: 4/30   in top 3: 4/30   (always shows someone)
+
+WHAT WENT WRONG
+H003 NO GOOD MATCH | chose M055 (true, 3.48) | truth M055 | ['age fits: 12 and 16', 'cataract on eye  [patient: cataract | report: मोतियाबिंद, दाँई आँख]', 'both: mute']
+H005 NO GOOD MATCH | chose M052 (other, 4.33) | truth M069 | ['age fits: 86 and 80', 'left side, cataract  [patient: cataract, Lumps on left foot | report: ছানি, বাঁ চোথ]']
+H007 NO GOOD MATCH | chose M040 (other, 5.59) | truth M072 | ['age fits: 57 and 60', 'cut on hand  [patient: बाएँ हाथ की एक उंगली का सिरा कटा | report: बाँए हाथ की एक उंगली का सिरा कटा]', 'clothes: lungi']
+H008 NO GOOD MATCH | chose M063 (other, 3.07) | truth M067 | ['right side, mole on ear  [patient: Dark mole beside right ear | report: ডান কানের পাশে কালো তিল]', 'burn  [patient: Hot oil burn, left arm | report: ব্যাং বাহ গরম তেলে পোড়া]']
+H011 UNSURE, SHOW THE TOP FEW | chose M079 (trap, 7.07) | truth M010 | ['age fits: 59 and 60', 'left side, mole on ear  [patient: बाएँ कान के पास काला तिल | report: बाएँ कान के पास काला तिल]', 'clothes: green saree']
+H013 NO GOOD MATCH | chose M071 (true, 5.8) | truth M027 | ['age fits: 60 and 65', 'right side, tattoo on wrist  [patient: Tattoo on right wrist | report: Tattoo on right wrist]']
+H018 NO GOOD MATCH | chose M013 (true, 4.43) | truth M013 | ['age fits: 51 and 47', 'left side, burn  [patient: Hot oil burn, left arm | report: <i>Hot oil burn, left arm</i>]', 'clothes: brown sweater']
+H019 NO GOOD MATCH | chose M047 (true, 1.82) | truth M047 | ['age fits: 59 and 58', 'both have: amulet', 'clothes: lungi']
+H020 NO GOOD MATCH | chose M049 (trap, 1.64) | truth M075 | ['age fits: 40 and 45', 'right side, burn  [patient: Surgery scar on right side of back | report: ডান বাছ গরম তেলে পোড়া]']
+H022 NO GOOD MATCH | chose M068 (true, 5.32) | truth M028 | ['age fits: 73 and 73', 'left side, mole on ear  [patient: Dark mole beside left ear | report: बाएँ कान के पास काला तिल]']
+H023 NO GOOD MATCH | chose M024 (true, 5.66) | truth M001 | ['age fits: 73 and 72', 'right side, burn on arm  [patient: दाएँ बालू तेल से जला हुआ | report: Hot oil burn, right arm]', 'both have: amulet']
+H024 UNSURE, SHOW THE TOP FEW | chose M012 (trap, 6.26) | truth M046 | ['age fits: 54 and 62', 'left side, cut on hand  [patient: बाएँ हाथ की एक उंगली का सिरा कटा | report: बाएँ हाथ की एक उंगली का सिरा कटा]']
+H028 NO GOOD MATCH | chose M017 (trap, 3.54) | truth M004 | ['age fits: 34 and 33', 'both: deaf', 'clothes: blue shawl']
+H029 NO GOOD MATCH | chose M076 (trap, 3.1) | truth M041 | ['left side, scar on eye  [patient: Healed wound above left eye | report: Healed wound above left eye]']
+H036 UNSURE, SHOW THE TOP FEW | chose M029 (true, 6.26) | truth None | ['age fits: 50 and 58', 'right side, burn on arm  [patient: Hot oil burn, right arm | report: </b> Hot oil burn, right arm]']
+
+One step: Patram fills English fields        right report first: 10/30   in top 3: 15/30   stayed quiet when no family report: 10/10   sure: 10, of which wrong: 2
+Pehchaan (copy, then match)                  right report first: 19/30   in top 3: 28/30   stayed quiet when no family report: 9/10   sure: 12, of which wrong: 0
+Pages where one step returned no body marks although the page has them: 59 of 120
+  by language: {'English': 0, 'Hindi': 36, 'Bengali': 23}
