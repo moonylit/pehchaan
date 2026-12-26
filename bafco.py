@@ -20,16 +20,18 @@ def picture(p):
     im = Image.open(get(p["path"], p["file"])).convert("RGB")
     if max(im.size) > LONG_SIDE: im.thumbnail((LONG_SIDE, LONG_SIDE), Image.LANCZOS)          # the same size for every reader
     return im
-def pages(folder="bafco"):
-    """30 Bangla and 30 English pages, picked at random from pages with at least five marked field names."""
+def pages(folder="bafco", practice=False):
+    """30 Bangla and 30 English pages, picked at random from pages with at least five marked field names.
+    practice: the next 30 of each, from forms that are not in the test, for choosing settings."""
     out = {}
     for lang in ("bn", "en"):
         pool = []
         for f in json.loads(get(f"{lang}_annotations.json", f"{folder}/{lang}.json").read_text(encoding="utf-8")):
             for p in f["annotations"]:
                 names = list(dict.fromkeys(a["key_text"].strip() for a in p["annotations"] if a.get("key_type") == "Key" and len(clean(a.get("key_text") or "")) >= 4))
-                if len(names) >= 5 and p["page"] < len(f["local_images"]): pool.append((f"{lang}{f['id']}p{p['page'] + 1}", f["local_images"][p["page"]], names))
-        random.Random(SEED).shuffle(pool); out.update({k: dict(lang=lang, path=i, names=n, file=f"{folder}/{k}.jpg") for k, i, n in pool[:PER_LANGUAGE]})
+                if len(names) >= 5 and p["page"] < len(f["local_images"]): pool.append((f"{lang}{f['id']}p{p['page'] + 1}", f["local_images"][p["page"]], names, f["id"]))
+        random.Random(SEED).shuffle(pool); test = pool[:PER_LANGUAGE]; used = {x[3] for x in test}; pick = [x for x in pool if x[3] not in used][:PER_LANGUAGE] if practice else test
+        out.update({k: dict(lang=lang, path=i, names=n, file=f"{folder}/{k}.jpg") for k, i, n, _ in pick})
     with ThreadPoolExecutor(8) as ex: list(ex.map(lambda p: get(p["path"], p["file"]), out.values()))
     return out
 def inside(value, text):
