@@ -2,6 +2,7 @@
 that seem to answer the question. An answer is given only when its quote is really on the page; otherwise it is 'Not found'."""
 import pathlib, re
 from concurrent.futures import ThreadPoolExecutor
+import pypdfium2 as pdfium
 from PIL import Image, ImageOps
 from bafco import Pages, clean, grams
 from ask import QUESTION_WORDS, WORDS
@@ -16,7 +17,6 @@ def pages_of(files, limit=40):
     for f in files:
         f = pathlib.Path(f)
         if f.suffix.lower() == ".pdf":
-            import pypdfium2 as pdfium
             d = pdfium.PdfDocument(str(f)); out += [(f"{f.name}, page {i + 1}", d[i].render(scale=min(3, 1700 / max(d[i].get_size()))).to_pil().convert("RGB")) for i in range(min(len(d), limit))]
         else: im = ImageOps.exif_transpose(Image.open(f)).convert("RGB"); im.thumbnail((1800, 1800)); out.append((f.name, im))
     return out[:limit]
