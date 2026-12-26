@@ -57,7 +57,7 @@ The "not found" test is weak on this benchmark: even a perfect reading passes on
 2. [Open the notebook in Kaggle](https://kaggle.com/kernels/welcome?src=https://github.com/moonylit/pehchaan/blob/main/pehchaan.ipynb). It takes everything else from this repository.
 3. Choose GPU T4 x2, turn Internet on, add your token as the secret `HF_TOKEN`, and choose Save Version > Save & Run All. It takes about two hours in the background and keeps `pehchaan_results.zip`. To use the app, press Run All in the open notebook instead.
 
-Both run `run_all.py`, the one command behind every result here. In the app you can photograph a new page, ask a question in English, Hindi or Bengali, or add a report. Answers name their page and quote it, or say "Not found".
+Both run `run_all.py`, the one command behind every result here. In the app you can photograph a new page, ask a question in English, Hindi or Bengali, or add a report. A nurse can send a possible match from a phone; it goes to the police station that filed the missing report, and the officer's answer comes back to the phone. This part is a demo: the stations are invented, there is no sign-in, and no real police system is connected. Answers name their page and quote it, or say "Not found".
 
 On your own GPU: `pip install -r requirements.txt`, then `python3 run_all.py` and `python3 app.py`.
 
@@ -80,6 +80,7 @@ On your own GPU: `pip install -r requirements.txt`, then `python3 run_all.py` an
 
 - The handwriting is drawn with fonts. Real handwriting will be harder.
 - The word lists cover English, Hindi and Bengali, and we wrote both the lists and the test wording.
+- When no report fits, nobody is told yet. A real service would keep the patient on file and check again whenever a new report arrives.
 - It can suggest the wrong family, so it must never contact one directly.
 
 ## Licence
