@@ -31,7 +31,7 @@ A public benchmark is still to be added.
 ## Run it
 
 1. Accept the terms at `huggingface.co/bharatgenai/Patram1.5-7B`.
-2. Upload `pehchaan_papers.zip` to Kaggle as a dataset and import `pehchaan_test2.ipynb`.
+2. [Open the test notebook in Kaggle](https://kaggle.com/kernels/welcome?src=https://github.com/moonylit/pehchaan/blob/main/pehchaan_test2.ipynb). It takes the papers from this repository.
 3. Choose GPU T4 x2, turn Internet on, add your token as the secret `HF_TOKEN`, and press Run All.
 
 Without a GPU: `python3 run_tesseract.py` repeats the Tesseract rows, `python3 try_test1.py` replays the matcher on Patram's saved output, and `python3 build_demo.py test1` rebuilds the demo page `pehchaan_demo.html`.

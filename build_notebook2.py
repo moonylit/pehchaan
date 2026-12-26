@@ -2,15 +2,14 @@ import json, pathlib
 R = pathlib.Path(__file__).parent; T = lambda f: (R/f).read_text(encoding="utf-8")
 md = lambda s: dict(cell_type="markdown", metadata={}, source=s); code = lambda s: dict(cell_type="code", metadata={}, execution_count=None, outputs=[], source=s)
 wf = lambda f: code(f"%%writefile {f}\n" + T(f))
-cells = [md("# Pehchaan, test 2: 40 patients, 80 missing-person reports\nEvery person is invented. 30 patients have a family report in the pile, 10 have none, and 30 reports are look-alikes put there to fool the search.\n\n**Before you run it**\n1. Add Input > Upload > New Dataset: upload **pehchaan_papers.zip**.\n2. Accelerator **GPU T4 x2**, Internet **On**, and tick the **HF_TOKEN** secret.\n3. Run All. If it stops, press Run All again in the same session: finished pages are kept."),
+cells = [md("# Pehchaan, test 2: 40 patients, 80 missing-person reports\nEvery person is invented. 30 patients have a family report in the pile, 10 have none, and 30 reports are look-alikes put there to fool the search.\n\n**Before you run it**\n1. Accelerator **GPU T4 x2** and Internet **On**.\n2. Add-ons > Secrets: tick **HF_TOKEN** (a Hugging Face token from an account that has access to Patram 1.5).\n3. Run All. If it stops, press Run All again in the same session: finished pages are kept."),
 code("!pip install -q transformers==4.57.6 accelerate einops bitsandbytes sentence-transformers"),
 wf("reader.py"), wf("matcher.py"), wf("evaluate.py"),
-code('''import glob, json, os, pathlib, re, time, zipfile
+code('''import glob, json, os, pathlib, re, subprocess, time
 hit = glob.glob("/kaggle/input/**/papers.json", recursive=True)
-if not hit:
-    z = glob.glob("/kaggle/input/**/pehchaan_papers.zip", recursive=True)
-    assert z, "The papers are not here yet: Add Input > Upload > pehchaan_papers.zip"
-    zipfile.ZipFile(z[0]).extractall("papers"); hit = ["papers/papers.json"]
+if not hit:          # no dataset attached: take the papers from the public repository
+    if not os.path.exists("repo"): subprocess.run(["git", "clone", "-q", "--depth", "1", "https://github.com/moonylit/pehchaan", "repo"], check=True)
+    hit = ["repo/test2/papers.json"]
 FOLDER = pathlib.Path(hit[0]).parent
 data = json.load(open(hit[0], encoding="utf-8")); PAPERS, TRUTH = data["papers"], data["truth"]
 print(len(PAPERS), "papers,", len(TRUTH), "patients")'''),
