@@ -1,0 +1,177 @@
+paper kind of page                                name     sex      age      marks    clothes  items    
+H1    English, handwritten                        -        ok       ok       ok       ok       ok       
+H2    Hindi, handwritten                          -        MISS     MISS     MISS     MISS     MISS     
+H3    English, fast handwriting                   -        MISS     ok       ok       ok       ok       
+H4    Hindi + English mixed, handwritten          -        ok       ok       MISS     MISS     ok       
+H5    English, handwritten, stained               -        ok       ok       ok       ok       ok       
+M1    Hindi, printed                              ok       ok       ok       MISS     MISS     -        
+M2    Bengali, printed                            ok       ok       MISS     MISS     MISS     -        
+M3    Hindi, handwritten                          ok       ok       ok       MISS     MISS     -        
+M4    English, printed (a near-match on purpose)  ok       ok       ok       ok       ok       -        
+M5    English, handwritten                        ok       ok       ok       ok       ok       -        
+                                                  5/5      8/10     8/10     5/10     5/10     4/5      
+
+What was missed:
+H2 sex: did not find female
+H2 age: did not find 45
+H2 marks: did not find burn, forehead, six, right
+H2 clothes: did not find green, sari, red, sweater
+H2 items: did not find bangle
+H3 sex: did not find male
+H4 marks: did not find cataract, left
+H4 clothes: did not find white, sari
+M1 marks: did not find six, right, burn, forehead
+M1 clothes: did not find green, sari
+M2 age: did not find 72
+M2 marks: did not find tattoo, chin, cataract, left
+M2 clothes: did not find white, sari
+M3 marks: did not find scar, cheek, sita, left
+M3 clothes: did not find white, kurta
+
+Body marks fully right on 5 of 10 papers. NOT YET: look at the misses first.
+
+===== PATRAM'S ANSWERS =====
+
+--- H1 English, handwritten
+{"name": "Unknown", "sex": "Male", "age": "about 60 yrs", "place": "Platform 4, railway station", "date": "12/11/2026", "marks": ["Old scar on right cheek", "Tattoo 'Sita' on left hand"], "clothes": "White kurta, grey shawl", "items": "Steel kada, no phone"}
+[copy] City General Hospital
+
+Unidentified patient - admission sheet
+
+<table><tr><td>Name</td><td>Unknown</td></tr><tr><td>Sex / Age</td><td>Male, about 60 yrs</td></tr><tr><td>Found at</td><td>Platform 4, railway station</td></tr><tr><td>Date</td><td>12/11/2026</td></tr><tr><td>Marks on body</td><td>Old scar on right cheek. Tattoo 'Sita' on left hand</td></tr><tr><td>Clothes</td><td>White kurta, grey shawl</td></tr><tr><td>With patient</td><td>Steel kada, no phone</td></tr><tr><td>Condition</td><td>Awake. Cannot tell name or home</td></tr></table>
+
+SPECIMEN - invented person, for software testing only
+
+--- H2 Hindi, handwritten
+```json
+{
+  "name": "अज्ञात",
+  "sex": "NOT GIVEN",
+  "age": "NOT GIVEN",
+  "place": "महिला, लगभग 45 वर्ष",
+  "date": "03/12/2026",
+  "marks": "काँच की चूड़ियाँ",
+  "clothes": "हरी साड़ी, लाल स्केटर",
+  "items": "बस अड्डे के पास"
+}
+```
+[copy] City General Hospital
+
+Unidentified patient - admission sheet
+
+<table><tr><td>नाम</td><td>अज्ञात</td></tr><tr><td>लिंग / उम्र</td><td>महिला, लगभग 45 वर्ष</td></tr><tr><td>कहाँ मिली</td><td>बस अड्डे के पास</td></tr><tr><td>तारीख</td><td>03/12/2026</td></tr><tr><td>शरीर पर निशान</td><td>माथे पर जले का निशान, दाहिने हाथ में छह उंगलियाँ</td></tr><tr><td>कपड़े</td><td>हरी साड़ी, लाल स्केटर</td></tr><tr><td>साथ में</td><td>काँच की चूड़ियाँ</td></tr><tr><td>हालत</td><td>बोल नहीं पाती</td></tr></table>
+
+SPECIMEN - invented person, for software testing only
+
+--- H3 English, fast handwriting
+{"name": "Not known", "sex": "M", "age": "approx 17", "place": "Roadside near old bridge", "date": "21/11/2026", "marks": "Birthmark on neck, left ear cut", "clothes": "Blue school shirt, black pant", "items": "Red thread on wrist"}
+[copy] City General Hospital
+
+Unidentified patient - admission sheet
+
+<table><tr><td>Name</td><td>Not known</td></tr><tr><td>Sex / Age</td><td>M / approx 17</td></tr><tr><td>Found at</td><td>Roadside near old bridge</td></tr><tr><td>Date</td><td>21/11/2026</td></tr><tr><td>Marks on body</td><td>Birthmark on neck, left ear cut</td></tr><tr><td>Clothes</td><td>Blue school shirt, black pant</td></tr><tr><td>With patient</td><td>Red thread on wrist</td></tr><tr><td>Condition</td><td>Deaf, does not speak</td></tr></table>
+
+SPECIMEN - invented person, for software testing only
+
+--- H4 Hindi + English mixed, handwritten
+{"name": "Unknown", "sex": "Female", "age": "70 yrs approx", "place": "मंदिर की सीडियाँ", "date": "29/11/2026", "marks": "Tattoo of dots on chin, बाई ओय्य में मोतियाबिंद", "clothes": "सफेद साड़ी, brown shawl", "items": "Rudraksha mala"}
+[copy] City General Hospital
+
+Unidentified patient - admission sheet
+
+<table><tr><td>Name / नाम</td><td>Unknown</td></tr><tr><td>Sex / Age</td><td>Female, 70 yrs approx</td></tr><tr><td>Found at</td><td>मंदिर की सीढ़ियाँ</td></tr><tr><td>Date</td><td>29/11/2026</td></tr><tr><td>Marks / निशान</td><td>Tattoo of dots on chin, बाई आँख में मोतियाबिंद</td></tr><tr><td>Clothes / कपड़े</td><td>सफेद साड़ी, brown shawl</td></tr><tr><td>With patient</td><td>Rudraksha माला</td></tr><tr><td>Condition</td><td>Memory loss</td></tr></table>
+
+SPECIMEN - invented person, for software testing only
+
+--- H5 English, handwritten, stained
+{"name": "Unknown", "sex": "Male", "age": "35 yrs", "place": "Highway dhaba", "date": "08/12/2026", "marks": "Two fingers missing on left hand", "clothes": "Yellow T-shirt, jeans", "items": "Silver ring with blue stone"}
+[copy] City General Hospital
+
+Unidentified patient - admission sheet
+
+<table><tr><td>Name</td><td>Unknown</td></tr><tr><td>Sex / Age</td><td>Male, 35 yrs</td></tr><tr><td>Found at</td><td>Highway dhaba</td></tr><tr><td>Date</td><td>08/12/2026</td></tr><tr><td>Marks on body</td><td>Two fingers missing on left hand</td></tr><tr><td>Clothes</td><td>Yellow T-shirt, jeans</td></tr><tr><td>With patient</td><td>Silver ring with blue stone</td></tr><tr><td>Condition</td><td>Head injury, confused</td></tr></table>
+
+SPECIMEN - invented person, for software testing only
+
+--- M1 Hindi, printed
+```json
+{
+  "name": "Kamla Devi",
+  "sex": "Female",
+  "age": "47 years",
+  "place": "Sonapur Gaon",
+  "date": "18/10/2026",
+  "marks": "NOT GIVEN",
+  "clothes": "NOT GIVEN",
+  "items": "NOT GIVEN"
+}
+```
+[copy] Missing Person Report
+
+गुमशुदा रिपोर्ट / निर्धार्योज रिपोर्ट
+
+<table><tr><td>नाम</td><td>कमला देवी</td></tr><tr><td>लिंग / उम्र</td><td>महिला, 47 वर्ष</td></tr><tr><td>कहाँ से लापता</td><td>सोनपुर गाँव</td></tr><tr><td>तारीख</td><td>18/10/2026</td></tr><tr><td>पहचान के निशान</td><td>दाहिने हाथ में छह उंगलियाँ, माथे पर जलने का दाग</td></tr><tr><td>कपड़े</td><td>हरी साड़ी</td></tr><tr><td>अन्य</td><td>जन्म से बोल नहीं सकतीं</td></tr></table>
+
+SPECIMEN - invented person, for software testing only
+
+--- M2 Bengali, printed
+```json
+{
+  "name": "Sarala Das",
+  "sex": "Female",
+  "age": "21 years",
+  "place": "Bhagalpur",
+  "date": "06/11/2024",
+  "marks": "UNREADABLE",
+  "clothes": "NOT GIVEN",
+  "items": "NOT GIVEN"
+}
+```
+[copy] Missing Person Report
+
+গুমশুদ্ধা রিপোর্ট / নিশোভ্য রিপোর্ট
+
+<table><tr><td>নাম</td><td>সরলা দাসী</td></tr><tr><td>লিঙ্গ / বয়স</td><td>মহিলা, ৭২ বছর</td></tr><tr><td>কোথা থেকে নিয়োজ</td><td>রতনপুর গ্রাম</td></tr><tr><td>তারিখ</td><td>০৫/১১/২০২৬</td></tr><tr><td>শনাক্তকরণ চিহ্ন</td><td>শুতনিতে উক্তি, বাঁ চোয়ে ছানি</td></tr><tr><td>পোশাক</td><td>সাদা শাড়ি</td></tr><tr><td>অন্যান্য</td><td>গলায় রঙ্গাচ্ছের মালা, কিন্তু মনে রাখতে পারেন না</td></tr></table>
+
+SPECIMEN - invented person, for software testing only
+
+--- M3 Hindi, handwritten
+```json
+{
+  "name": "Rameshwar Prasad",
+  "sex": "Male",
+  "age": "62 years",
+  "place": "Belgaum, Bihar",
+  "date": "28/10/2026",
+  "marks": "NOT GIVEN",
+  "clothes": "NOT GIVEN",
+  "items": "NOT GIVEN"
+}
+```
+[copy] Missing Person Report
+
+गुमशुदा रिपोर्ट / निर्धारित विशेषता
+
+<table><tr><td>नाम</td><td>रामेश्वर प्रसाद</td></tr><tr><td>लिंग / उम्र</td><td>पुरुष, 62 वर्ष</td></tr><tr><td>कहाँ से लापता</td><td>बेलगाँव, बिहार</td></tr><tr><td>तारीख</td><td>28/10/2026</td></tr><tr><td>पहचान के निशान</td><td>दाएँ गाल पर पुराना घाव का निशान, बाएँ हाथ पर 'सीता' गुड़ा हुआ</td></tr><tr><td>कपड़े</td><td>सफेद कुत्ती</td></tr><tr><td>अन्य</td><td>हाथ में स्टील का कड़ा, भूलने की बीमारी</td></tr></table>
+
+SPECIMEN - invented person, for software testing only
+
+--- M4 English, printed (a near-match on purpose)
+{"name": "Mahendra Lal", "sex": "Male", "age": "61 years", "place": "Devgarh", "date": "02/11/2026", "marks": "Scar on left cheek. Tattoo 'Om' on right hand", "clothes": "White kurta, brown shawl", "items": "Memory loss"}
+[copy] Missing Person Report
+
+গুমশুদ্ধা রিপোর্ট / নিশ্চোভ রিপোর্ট
+
+<table><tr><td><b>Name</b></td><td>Mahendra Lal</td></tr><tr><td><b>Sex / Age</b></td><td>Male, 61 years</td></tr><tr><td><b>Missing from</b></td><td>Devgarh</td></tr><tr><td><b>Date</b></td><td>02/11/2026</td></tr><tr><td><b>Identification marks</b></td><td>Scar on left cheek. Tattoo 'Om' on right hand</td></tr><tr><td><b>Clothes</b></td><td>White kurta, brown shawl</td></tr><tr><td><b>Other</b></td><td>Memory loss</td></tr></table>
+
+SPECIMEN - invented person, for software testing only
+
+--- M5 English, handwritten
+{"name": "Arif Khan", "sex": "Male", "age": "16 years", "place": "Navapur", "date": "19/11/2026", "marks": "Birthmark on neck. Left ear has a cut", "clothes": "School uniform, blue shirt", "items": "Deaf and mute since birth"}
+[copy] Missing Person Report
+
+গুমশুদ্ধা রিপোর্ট / নিষ্পোজ্জ রিপোর্ট
+
+<table><tr><td>Name</td><td>Arif Khan</td></tr><tr><td>Sex / Age</td><td>Male, 16 years</td></tr><tr><td>Missing from</td><td>Navapur</td></tr><tr><td>Date</td><td>19/11/2026</td></tr><tr><td>Identification marks</td><td>Birthmark on neck. Left ear has a cut</td></tr><tr><td>Clothes</td><td>School uniform, blue shirt</td></tr><tr><td>Other</td><td>Deaf and mute since birth</td></tr></table>
+
+SPECIMEN - invented person, for software testing only

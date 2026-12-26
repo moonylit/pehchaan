@@ -1,0 +1,7 @@
+Tesseract + same matcher                     right report first: 9/30   in top 3: 12/30   stayed quiet when no family report: 9/10   sure: 1, of which wrong: 0
+Tesseract + word search                      right report first: 5/30   in top 3: 8/30   (always shows someone)
+  English  handwritten  128/288 values copied exactly
+  English  printed      75/80 values copied exactly
+  Hindi    handwritten  100/200 values copied exactly
+  Hindi    printed      106/112 values copied exactly
+  Bengali  printed      257/280 values copied exactly

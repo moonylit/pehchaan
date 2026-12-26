@@ -1,0 +1,52 @@
+120 papers, 40 patients
+10 of 120 pages, 0.0 minutes
+20 of 120 pages, 0.0 minutes
+30 of 120 pages, 0.0 minutes
+40 of 120 pages, 0.0 minutes
+50 of 120 pages, 0.0 minutes
+60 of 120 pages, 0.0 minutes
+70 of 120 pages, 0.0 minutes
+80 of 120 pages, 0.0 minutes
+90 of 120 pages, 0.0 minutes
+100 of 120 pages, 0.0 minutes
+110 of 120 pages, 0.0 minutes
+PAGES THAT FAILED: ["M005: RuntimeError('pretend crash')"]
+120 of 120 pages, 0.0 minutes
+HOW WELL PATRAM COPIED (values from the page found in the copy, letter for letter)
+  English   368/368
+  Hindi     312/312
+  Bengali   280/280
+
+WHO DID IT FIND?
+Pehchaan (copy, then match)                  right report first: 27/30   in top 3: 30/30   stayed quiet when no family report: 7/10   sure: 22, of which wrong: 1
+Word search on the same copies               right report first: 7/30   in top 3: 8/30   (always shows someone)
+Meaning search could not run: ModuleNotFoundError("No module named 'sentence_transformers'")
+
+WHAT WENT WRONG
+H003 NO GOOD MATCH | chose M051 (other, 4.01) | truth M055 | ['right side, birthmark on cheek  [patient: Red birthmark on right cheek | report: दाएँ गाल पर जन्म से लाल निशान]']
+H009 NO GOOD MATCH | chose M001 (true, 4.42) | truth M005 | ['age fits: 82 and 76', 'right side, burn on arm  [patient: दाएँ हाथ की एक उंगली का सिरा कटा | report: ডান বাহু গরম তেলে পোড়া]', 'clothes: brown sweater']
+H019 NO GOOD MATCH | chose M047 (true, 1.72) | truth M047 | ['age fits: 59 and 58', 'both have: amulet', 'clothes: white dhoti']
+H028 NO GOOD MATCH | chose M017 (trap, 3.49) | truth M004 | ['age fits: 34 and 33', 'both: deaf', 'clothes: blue shawl']
+H031 SHOW TO OFFICER | chose M028 (true, 10.68) | truth None | ['left side, cut on ear  [patient: Hole torn in left ear lobe | report: বাঁ কানের লতি ছেঁড়া]', "left side, tattoo on wrist  [patient: Tattoo on left wrist | report: বাঁ কবজিতে 'হরি' নামের ট্যাটু]", 'left side, mole on ear  [patient: Dark mole beside left ear | report: বাঁ কানের পাশে কালো তিল]']
+H034 UNSURE, SHOW THE TOP FEW | chose M061 (trap, 6.12) | truth None | ['age fits: 50 and 45', 'right side, scar on eye  [patient: दाएँ आँख के ऊपर घाव का निशान | report: दाएँ आँख के ऊपर घाव का निशान]']
+H035 UNSURE, SHOW THE TOP FEW | chose M009 (other, 6.41) | truth None | ['age fits: 21 and 24', 'left side, scar on eye  [patient: Healed wound above left eye | report: বাঁ চোখের উপরে পুরনো ক্ষত]', 'both: memory']
+
+Saved test2_results.json. You can paste this cell now; the next one is a comparison.
+10 of 120 pages, 0.0 minutes
+20 of 120 pages, 0.0 minutes
+30 of 120 pages, 0.0 minutes
+40 of 120 pages, 0.0 minutes
+50 of 120 pages, 0.0 minutes
+60 of 120 pages, 0.0 minutes
+70 of 120 pages, 0.0 minutes
+80 of 120 pages, 0.0 minutes
+90 of 120 pages, 0.0 minutes
+100 of 120 pages, 0.0 minutes
+110 of 120 pages, 0.0 minutes
+120 of 120 pages, 0.0 minutes
+One step: Patram fills English fields        right report first: 17/30   in top 3: 27/30   stayed quiet when no family report: 10/10   sure: 8, of which wrong: 2
+Pehchaan (copy, then match)                  right report first: 27/30   in top 3: 30/30   stayed quiet when no family report: 7/10   sure: 22, of which wrong: 1
+Pages where one step returned no body marks although the page has them: 74 of 120
+  by language: {'English': 0, 'Hindi': 39, 'Bengali': 35}
+
+ALL CHECKS PASSED
