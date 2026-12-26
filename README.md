@@ -32,7 +32,10 @@ So Pehchaan copies first and works out the fields afterwards. These ten papers w
 
 **Ask Patram to copy, not to translate and fill in.** Asked for English fields in one step, it returned no body marks for 36 of 39 Hindi pages and 23 of 35 Bengali pages, though every page has them, and for none of the 46 English pages. Asked only to copy, it wrote 268 of 312 Hindi values and 165 of 280 Bengali values exactly right. The same model on the same pages then finds nearly twice as many families.
 
-Where it fails: for 11 of the 30 patients the right report was not first. Small misreadings of Bengali and Hindi are the most common cause, so the top three should always be shown.
+Where it fails:
+
+- For 11 of the 30 patients the right report was not first. With perfect copies the same matcher gets 27 right, so most of that gap comes from reading errors, mainly in Bengali and Hindi.
+- For 12 of the 30 patients it answered "no good match" although the family's report was in the pile. After seeing this we changed the app, not the matcher: it now still shows the closest reports, marked as weak, for a person to check. The numbers above are unchanged.
 
 ### Public benchmark: BaFCo
 

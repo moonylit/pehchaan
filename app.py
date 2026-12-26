@@ -3,9 +3,9 @@
 Starts with the 80 invented missing reports already read. Nothing is sent to anyone, and new pages are forgotten when the app stops."""
 import base64, html, io, json, pathlib, sys
 from PIL import Image, ImageOps
-from reader import read; from matcher import Matcher; from ask import Library
+from reader import read; from matcher import Matcher, GOOD; from ask import Library
 from build_demo import point, tidy
-R = pathlib.Path(__file__).parent; SAY = {"SHOW TO OFFICER": "This may be {}", "UNSURE, SHOW THE TOP FEW": "Could be {}, but check carefully"}
+R = pathlib.Path(__file__).parent; SAY = {"SHOW TO OFFICER": "This may be {}", "UNSURE, SHOW THE TOP FEW": "Could be {}, but check carefully", "NO GOOD MATCH": "Weak match: {}"}
 CSS = """.pv h2{font-size:26px;margin:6px 0}.pv p{max-width:68ch}.pv .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pv img{width:100%;border:1px solid #8886;border-radius:6px}.pv table{width:100%;border-collapse:collapse;margin-top:14px}.pv td,.pv th{text-align:left;padding:9px 10px;border-bottom:1px solid #8885;vertical-align:top}.pv .y{color:#0c6b52;font-weight:700}.pv .n{color:#b0421f;font-weight:700}@media(prefers-color-scheme:dark){.pv .y{color:#5fd0ad}.pv .n{color:#f0997c}}"""
 e = lambda s: html.escape(str(s or ""))
 def src(im): im = im.copy(); im.thumbnail((900, 900)); b = io.BytesIO(); im.save(b, "JPEG", quality=75); return "data:image/jpeg;base64," + base64.b64encode(b.getvalue()).decode()
@@ -19,10 +19,9 @@ class App:
         im = upright(im); copy = self.p.read(im); f = read(copy)
         if not (f["marks"] or f["clothes"] or f["items"]): return "<div class=pv><h2>I could not find any marks, clothes or belongings on this page</h2><p>Check the photo is sharp and shows the whole sheet. What Patram read is below.</p></div>", copy
         r = self.m.search(f)
-        if r["verdict"] == "NO GOOD MATCH": return f"<div class=pv><h2>No family report fits this patient yet</h2><p>Compared with {len(self.facts)} missing reports.</p></div>", copy
-        out = ""
+        weak = r["verdict"] == "NO GOOD MATCH"; out = f"<h2>No strong match in {len(self.facts)} missing reports</h2><p>The family may not have reported yet, or a page may have been misread. These are the closest reports, to check by eye. They are often the wrong person.</p>" if weak else ""
         for b in r["best"][:1 if r["verdict"] == "SHOW TO OFFICER" else 3]:
-            if b["score"] < 6: continue
+            if b["score"] < (0.01 if weak else GOOD): continue
             k = b["report"]; row = lambda x, c, s: f"<tr><td><span class={c}>{s}</span> {e(x['t'][:1].upper() + x['t'][1:])}</td><td>{e(x.get('p'))}</td><td>{e(x.get('r'))}</td></tr>"
             out += f"<h2>{e(SAY[r['verdict']].format(self.facts[k]['name'] or k))}</h2><p>Report {k}. A suggestion only: a police officer must confirm it before anyone calls the family.</p><div class=two><img alt='Hospital sheet' src='{src(im)}'><img alt='Missing report {k}' src='{src(self.pic(k))}'></div><table><tr><th>What was compared</th><th>On the hospital sheet</th><th>On the report</th></tr>" + "".join(row(tidy(point(x)), "y", "Fits:") for x in b["why"]) + "".join(row(tidy(point(x)), "n", "Check:") for x in b["against"]) + "</table>"
         return f"<div class=pv>{out}</div>", copy

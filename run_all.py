@@ -35,7 +35,13 @@ def main(patram=None):
             if right: full += right <= got; some += bool(right & got)
             else: quiet += not got
         print(f"{name:44} every right page cited {full}/{n}   at least one {some}/{n}   'not found' said rightly {quiet}/{len(Q) - n}"); return dict(every=full, some=some, questions=n, not_found=quiet, unanswerable=len(Q) - n)
-    out = {}; print("\n1. FIND THE FAMILY (40 patients, 80 reports, invented people)")
+    out = {}; LANG = ["English", "Hindi", "Bengali"]
+    if copies:
+        plain = {k: fold(re.sub(r"<[^>]+>", " ", copies.get(k, ""))) for k in P}; print("\n0. HOW WELL PATRAM READ THE 120 PAGES"); out["copied"] = {}
+        for g, n in enumerate(LANG): v = [fold(b) in plain[k] for k, p in P.items() if p["lang"] == g for _, b in p["rows"]]; out["copied"][n] = [sum(v), len(v)]; print(f"  {n:9} values copied letter for letter {sum(v)}/{len(v)}")
+        if one:
+            lost = [k for k in P if str(fields(one.get(k, "")).get("marks", "NOT GIVEN")) in ("NOT GIVEN", "UNREADABLE", "", "[]")]; out["one_step_no_marks"] = {n: [sum(P[k]["lang"] == g for k in lost), sum(p["lang"] == g for p in P.values())] for g, n in enumerate(LANG)}; print("  English fields in one step, pages that came back with no body marks:", ", ".join(f"{n} {a}/{b}" for n, (a, b) in out["one_step_no_marks"].items()))
+    print("\n1. FIND THE FAMILY (40 patients, 80 reports, invented people)")
     if copies:
         searches("Patram copy", copies); s, res = pehchaan({k: read(copies.get(k, "")) for k in P}, T)
         if one: line("Patram English fields in one step + matcher", pehchaan({k: from_json(fields(one.get(k, ""))) for k in P}, T)[0])
@@ -43,6 +49,7 @@ def main(patram=None):
     if ocr:
         from run_tesseract import read_all, lines
         raw = read_all(P); line("Tesseract + matcher", pehchaan({k: read(lines(v)) for k, v in raw.items()}, T)[0])
+    line("Perfect copies + matcher (upper limit)", pehchaan({k: read("\n".join(f"{a}: {b}" for a, b in p["rows"])) for k, p in P.items()}, T)[0])
     print(f"\n2. ASK A QUESTION ({len(Q)} questions in English, Hindi and Bengali)")
     if copies: out["questions"] = ask_all("PEHCHAAN: Patram copy, then ask", copies)
     if ocr: out["questions_tesseract"] = ask_all("Tesseract, then ask", {k: lines(v) for k, v in raw.items()})
