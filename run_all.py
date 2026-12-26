@@ -29,12 +29,13 @@ def main(patram=None):
             m = SentenceTransformer("intfloat/multilingual-e5-small", device="cpu"); a = m.encode(["query: " + texts[h] for h in T], normalize_embeddings=True); b = m.encode(["passage: " + texts[k] for k in M], normalize_embeddings=True); line(name + " + meaning search (e5-small)", score(T, {h: [M[j] for j in (-(b @ a[i])).argsort()] for i, h in enumerate(T)}))
         except ImportError: print("   (meaning search skipped: sentence-transformers is not installed)")
     def ask_all(name, texts):
-        L = Library({k: texts.get(k, "") for k in P}); full = some = extra = quiet = 0; n = sum(bool(q["pages"]) for q in Q)
+        L = Library({k: texts.get(k, "") for k in P}); full = some = quiet = cited = wrong = 0; n = sum(bool(q["pages"]) for q in Q)
         for q in Q:
             a = L.ask(q["q"], limit=999); got, right = {x["page"] for x in a["pages"]}, set(q["pages"])
+            cited += len(got); wrong += len(got - right)
             if right: full += right <= got; some += bool(right & got)
             else: quiet += not got
-        print(f"{name:44} every right page cited {full}/{n}   at least one {some}/{n}   'not found' said rightly {quiet}/{len(Q) - n}"); return dict(every=full, some=some, questions=n, not_found=quiet, unanswerable=len(Q) - n)
+        print(f"{name:44} every right page cited {full}/{n}   at least one {some}/{n}   wrong pages {wrong} of {cited} cited   'not found' said rightly {quiet}/{len(Q) - n}"); return dict(every=full, some=some, questions=n, cited=cited, wrong=wrong, not_found=quiet, unanswerable=len(Q) - n)
     out = {}; LANG = ["English", "Hindi", "Bengali"]
     if copies:
         plain = {k: fold(re.sub(r"<[^>]+>", " ", copies.get(k, ""))) for k in P}; print("\n0. HOW WELL PATRAM READ THE 120 PAGES"); out["copied"] = {}
