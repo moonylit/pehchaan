@@ -4,7 +4,7 @@ Starts with the 80 invented missing reports already read. Nothing is sent to any
 import base64, html, io, json, pathlib, sqlite3, sys
 from datetime import datetime; from functools import lru_cache; from threading import Lock
 from PIL import Image, ImageOps
-from reader import read; from matcher import Matcher, GOOD; from ask import Library
+from reader import read; from matcher import Matcher, GOOD; from ask import Library; from docs import Documents, meaning, pages_of
 from build_demo import point, tidy
 R = pathlib.Path(__file__).parent; SAY = {"SHOW TO OFFICER": "This may be {}", "UNSURE, SHOW THE TOP FEW": "Could be {}, but check carefully", "NO GOOD MATCH": "Weak match: {}"}
 CSS = """.pv h2{font-size:26px;margin:6px 0}.pv p{max-width:68ch}.pv .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pv img{width:100%;border:1px solid #8886;border-radius:6px}.pv .faces{margin-top:14px}.pv .faces img{max-height:320px;object-fit:contain;object-position:left}.pv table{width:100%;border-collapse:collapse;margin-top:14px}.pv td,.pv th{text-align:left;padding:9px 10px;border-bottom:1px solid #8885;vertical-align:top}.pv .y{color:#0c6b52;font-weight:700}.pv .n{color:#b0421f;font-weight:700}@media(prefers-color-scheme:dark){.pv .y{color:#5fd0ad}.pv .n{color:#f0997c}}"""
@@ -105,8 +105,16 @@ class App:
         a = self.lib.ask(q)
         if not a["found"]: return f"<div class=pv><h2>Not found</h2><p>None of the {len(self.copies)} pages says this.</p></div>"
         return f"<div class=pv><h2>{len(a['pages']) + a['more']} page{'s' if len(a['pages']) + a['more'] > 1 else ''}</h2>" + "".join(f"<table><tr><td style='width:180px'><img alt='Page {x['page']}' src='{src(self.pic(x['page']))}'></td><td><b>Page {x['page']}</b><br>{e(x['name'])}<br>“{e(x['quote'])}”</td></tr></table>" for x in a["pages"]) + (f"<p>And {a['more']} more.</p>" if a["more"] else "") + "</div>"
+def answer(d, q):
+    """The page shown for a question about someone's own documents."""
+    if d is None or not d.names: return "<div class=pv><p>Add your documents first.</p></div>"
+    if not (q or "").strip(): return "<div class=pv><p>Type a question first.</p></div>"
+    a = d.ask(q)
+    if not a["found"]: return f"<div class=pv><h2>Not found</h2><p>Patram looked again at the most likely pages ({e(', '.join(a['looked']))}) and none of them answers this.</p></div>"
+    return f"<div class=pv><h2>{e(a['answer'])}</h2><p><b>{e(a['page'])}</b> says: “{e(a['quote'])}”</p><div class=two><img alt='{e(a['page'])}' src='{src(d.pics[a['page']])}'></div></div>"
 def ui(app):
     import gradio as gr
+    embed = meaning()
     with gr.Blocks(title="Pehchaan", css=CSS) as d:
         gr.Markdown("# Pehchaan\nFinds the family of a patient who can't say who they are. Use invented pages only, never a real medical or identity record, and only photos of people who agreed.")
         with gr.Tab("Find the family"):
@@ -119,6 +127,16 @@ def ui(app):
             b.click(find, [i, face], [o, c, found, mine, s, told, hold]); s.click(send, found, [mine, told, s, hold]); hold.click(keep, found, [mine, told, s, hold])
         with gr.Tab("Ask a question"): q = gr.Textbox(label="Question, in English, Hindi or Bengali", placeholder="किसके बाएँ कान के पास तिल है?"); b2 = gr.Button("Ask", variant="primary"); o2 = gr.HTML(); b2.click(app.ask, q, o2); q.submit(app.ask, q, o2)
         with gr.Tab("Add a missing report"): st = gr.Dropdown(STATIONS, value=STATIONS[0], label="Your police station"); i3 = gr.Image(type="pil", label="Photo of the missing-person report", height=380); face3 = gr.Image(type="pil", label="Photo of the missing person (optional)", height=220); b3 = gr.Button("Add report", variant="primary"); o3 = gr.Textbox(label="Result"); c3 = gr.Textbox(label="What Patram copied from the page", lines=6); b3.click(app.add, [i3, st, face3], [o3, c3])
+        with gr.Tab("Your own documents"):
+            gr.Markdown("Upload any PDF or photos, up to 40 pages, then ask. Patram copies each page, which takes about 15 seconds a page, and looks again at the likely pages before answering.")
+            up = gr.File(file_count="multiple", file_types=[".pdf", "image"], label="PDFs or photos"); b5 = gr.Button("Read the documents", variant="primary"); done = gr.Textbox(label="Pages read"); mydocs = gr.State()
+            q5 = gr.Textbox(label="Question, in English, Hindi or Bengali"); b6 = gr.Button("Ask", variant="primary"); o5 = gr.HTML()
+            def take(files):
+                if not files: return None, "Add a PDF or photo first."
+                try: p = pages_of(files)
+                except Exception: return None, "One of the files could not be opened. Use a PDF, JPG or PNG that is not password protected."
+                d = Documents(app.p, embed); d.add(p); return d, f"{len(d.names)} page{'s' if len(d.names) != 1 else ''} read. You can ask now."
+            b5.click(take, up, [mydocs, done]); b6.click(answer, [mydocs, q5], o5); q5.submit(answer, [mydocs, q5], o5)
         with gr.Tab("Police officer") as police:
             gr.Markdown("A possible match goes to the station that filed the missing report. This is a demo: there is no sign-in, and no real police system is connected.")
             me = gr.Dropdown(STATIONS, value=STATIONS[0], label="Your police station"); which = gr.Dropdown([], label="Cases, newest first"); page = gr.HTML(); pick = gr.Radio([], label="Which report is this patient?"); ok = gr.Button("Save my answer", variant="primary"); said = gr.Textbox(label="Result")

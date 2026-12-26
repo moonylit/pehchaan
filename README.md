@@ -57,7 +57,7 @@ The "not found" test is weak on this benchmark: even a perfect reading passes on
 2. [Open the notebook in Kaggle](https://kaggle.com/kernels/welcome?src=https://github.com/moonylit/pehchaan/blob/main/pehchaan.ipynb). It takes everything else from this repository.
 3. Choose GPU T4 x2, turn Internet on, add your token as the secret `HF_TOKEN`, and choose Save Version > Save & Run All. It takes about two hours in the background and keeps `pehchaan_results.zip`. To use the app, press Run All in the open notebook instead.
 
-Both run `run_all.py`, the one command behind every result here. In the app you can photograph a new page, ask a question in English, Hindi or Bengali, or add a report. A nurse can send a possible match from a phone; it goes to the police station that filed the missing report, and the officer's answer comes back to the phone. This part is a demo: the stations are invented, there is no sign-in, and no real police system is connected. Answers name their page and quote it, or say "Not found".
+Both run `run_all.py`, the one command behind every result here. In the app you can photograph a new page, ask a question in English, Hindi or Bengali, or add a report. A nurse can send a possible match from a phone; it goes to the police station that filed the missing report, and the officer's answer comes back to the phone. The "Your own documents" tab takes any PDF or photos and answers questions with the page and a quote; Patram copies each page, then looks again at the likely pages, and an answer is dropped when its quote is not on the page. We have not measured this tab yet. The police step is a demo: the stations are invented, there is no sign-in, and no real police system is connected. Answers name their page and quote it, or say "Not found".
 
 On your own GPU: `pip install -r requirements.txt`, then `python3 run_all.py` and `python3 app.py`.
 
@@ -69,7 +69,10 @@ On your own GPU: `pip install -r requirements.txt`, then `python3 run_all.py` an
 | `matcher.py` | Scores a patient against every report, with reasons for and against |
 | `ask.py` | Answers questions across all pages, with the page and a quote |
 | `patram.py` | Runs Patram 1.5: BF16 on a 20 GB+ GPU, 4-bit on a smaller one |
+| `docs.py` | Questions about any uploaded documents |
 | `app.py` | The app, for new pages |
+| `open_app.py` | Opens the newest app in a session where Patram is already loaded |
+| `test_*.py` | Checks that need no GPU |
 | `run_all.py` | One command for every result |
 | `bafco.py` | The public benchmark |
 | `evaluate.py` | Scoring and the word-search comparison |
