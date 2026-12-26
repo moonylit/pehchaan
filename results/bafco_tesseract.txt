@@ -1,0 +1,5 @@
+60 pages, 632 field names, 142 questions
+(perfect reading)        Bangla   printed text kept 315/315 (100%)   right page cited 76/78   'not found' when its page is taken away 64/78
+(perfect reading)        English  printed text kept 317/317 (100%)   right page cited 63/64   'not found' when its page is taken away 47/64
+Tesseract 5              Bangla   printed text kept 181/315 (57%)   right page cited 56/78   'not found' when its page is taken away 38/78
+Tesseract 5              English  printed text kept 237/317 (75%)   right page cited 49/64   'not found' when its page is taken away 21/64
