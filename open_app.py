@@ -6,7 +6,7 @@ HERE = pathlib.Path(__file__).resolve().parent; KEEP = pathlib.Path(os.environ.g
 for m in ("app", "ask", "bafco", "build_demo", "matcher", "reader"): sys.modules.pop(m, None)          # forget the older code
 sys.path.insert(0, str(HERE)); os.chdir(HERE); import gradio as gr; import app
 copies = {k: v["text"] for k, v in json.loads((HERE/"out/test2_copies.json").read_text(encoding="utf-8")).items() if k[0] == "M"}
-gr.close_all(); app.ui(app.App(patram, copies)).launch(share="PEHCHAAN_LOCAL" not in os.environ, prevent_thread_lock=True)          # 'patram' comes from the notebook
+gr.close_all(); app.ui(app.App(patram, copies, str(KEEP/"pehchaan.db"))).launch(share="PEHCHAAN_LOCAL" not in os.environ, prevent_thread_lock=True)          # 'patram' comes from the notebook
 os.chdir(KEEP)
 if pathlib.Path("pehchaan_results.zip").exists():
     from IPython.display import FileLink, display

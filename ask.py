@@ -28,7 +28,7 @@ def same_mark(a, b):
     if not a["word"]: return True
     want = skeleton(a["word"]); return skeleton(b["word"]) == want if b["word"] else want in {skeleton(x) for x in WORDS.findall(b["quote"])}
 class Library:
-    def __init__(self, copies): self.copies = copies; self.facts = {k: read(v) for k, v in copies.items()}; self.search = Pages({k: clean(v) for k, v in copies.items()}); self.names = {skeleton(x) for f in self.facts.values() for x in WORDS.findall(f["name"])}
+    def __init__(self, copies, facts=None): self.copies = copies; self.facts = facts or {k: read(v) for k, v in copies.items()}; self.search = Pages({k: clean(v) for k, v in copies.items()}); self.names = {skeleton(x) for f in self.facts.values() for x in WORDS.findall(f["name"])}
     def fits(self, w, f):
         """The quotes that prove each thing asked, or None when something asked is not on the page."""
         proof = []

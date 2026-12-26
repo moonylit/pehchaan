@@ -80,7 +80,7 @@ On your own GPU: `pip install -r requirements.txt`, then `python3 run_all.py` an
 
 - The handwriting is drawn with fonts. Real handwriting will be harder.
 - The word lists cover English, Hindi and Bengali, and we wrote both the lists and the test wording.
-- When no report fits, nobody is told yet. A real service would keep the patient on file and check again whenever a new report arrives.
+- If the family has never filed a report, there is nothing to match. The app can keep the patient on file and checks them again whenever a report is added.
 - It can suggest the wrong family, so it must never contact one directly.
 
 ## Licence
