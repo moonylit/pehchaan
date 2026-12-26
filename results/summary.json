@@ -1,0 +1,92 @@
+{
+ "family": [
+  [
+   "Patram copy + meaning search",
+   4,
+   4
+  ],
+  [
+   "Patram copy + word search",
+   7,
+   8
+  ],
+  [
+   "Tesseract 5 + our matcher",
+   9,
+   12
+  ],
+  [
+   "Patram fills English fields in one step + our matcher",
+   10,
+   15
+  ],
+  [
+   "Pehchaan: Patram copies, then our matcher",
+   19,
+   28
+  ],
+  [
+   "Perfect copies + our matcher (upper limit)",
+   27,
+   30
+  ]
+ ],
+ "of": 30,
+ "no_marks": [
+  [
+   "English",
+   0,
+   46
+  ],
+  [
+   "Hindi",
+   36,
+   39
+  ],
+  [
+   "Bengali",
+   23,
+   35
+  ]
+ ],
+ "copied": [
+  [
+   "English",
+   365,
+   368
+  ],
+  [
+   "Hindi",
+   268,
+   312
+  ],
+  [
+   "Bengali",
+   165,
+   280
+  ]
+ ],
+ "bafco": [
+  [
+   "Bangla",
+   248,
+   181,
+   315
+  ],
+  [
+   "English",
+   267,
+   237,
+   317
+  ]
+ ],
+ "sure": [
+  12,
+  0
+ ],
+ "missed": 12,
+ "quiet": [
+  9,
+  10
+ ]
+}
