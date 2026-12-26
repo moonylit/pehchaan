@@ -15,7 +15,7 @@ Some hospital and shelter patients cannot say who they are, because of memory lo
 
 ## How we tested
 
-**Our test:** 120 invented papers in three languages, printed and handwriting-style: 40 patients and 80 reports, 30 of them look-alikes. Ten patients have no report. We froze the matching code and published its hashes before drawing the papers. **Public benchmark:** 60 real government form pages from BaFCo (ECCV 2026), half Bangla and half English. Patram ran in 4-bit on Kaggle's free T4 x2. One command, `run_all.py`, produces every number.
+**Our test:** 120 invented papers in three languages, printed and handwriting-style: 40 patients and 80 reports, 30 of them look-alikes. Ten patients have no report. We froze the matching code before drawing the papers (its hashes are in the repository). **Public benchmark:** 60 real government form pages from BaFCo (ECCV 2026), half Bangla and half English. Patram ran in 4-bit on Kaggle's free T4 x2. One command, `run_all.py`, produces every number.
 
 ## Results
 
@@ -28,7 +28,7 @@ Some hospital and shelter patients cannot say who they are, because of memory lo
 | **Patram copies, then our matcher** | **19 / 30** | **28 / 30** | **0 of 12** |
 | Perfect copies + our matcher (upper limit) | 27 / 30 | 30 / 30 | 1 of 22 |
 
-**The finding: ask Patram to copy, not to translate and fill in.** Every page has body marks. Asked for English fields in one step, Patram returned none for 36 of 39 Hindi pages and 23 of 35 Bengali pages, but lost none on the 46 English pages. Asked only to copy, the same model wrote 365 of 368 English, 268 of 312 Hindi and 165 of 280 Bengali values letter for letter. The information was readable all along. It was lost when reading and translating were asked for together.
+**The finding: ask Patram to copy, not to translate and fill in.** Every page has body marks. Asked for English fields in one step, Patram returned none for 36 of 39 Hindi pages and 23 of 35 Bengali pages, but lost none on the 46 English pages. Asked only to copy, the same model wrote 365 of 368 English, 268 of 312 Hindi and 165 of 280 Bengali values letter for letter. Much of the information was readable all along. It was lost when reading and translating were asked for together.
 
 **Public benchmark (BaFCo).** Patram kept 248 of 315 Bangla field names (79%), against 181 (57%) for Tesseract 5, and 267 of 317 English ones (84%), against 237 (75%). Better reading did not mean better page finding here: with either reader, our letter search cited the right page for 56 of 78 Bangla and 49 of 64 English questions.
 
