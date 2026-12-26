@@ -55,9 +55,9 @@ The "not found" test is weak on this benchmark: even a perfect reading passes on
 
 1. Accept the terms at `huggingface.co/bharatgenai/Patram1.5-7B`.
 2. [Open the notebook in Kaggle](https://kaggle.com/kernels/welcome?src=https://github.com/moonylit/pehchaan/blob/main/pehchaan.ipynb). It takes everything else from this repository.
-3. Choose GPU T4 x2, turn Internet on, add your token as the secret `HF_TOKEN`, and press Run All.
+3. Choose GPU T4 x2, turn Internet on, add your token as the secret `HF_TOKEN`, and choose Save Version > Save & Run All. It takes about two hours in the background and keeps `pehchaan_results.zip`. To use the app, press Run All in the open notebook instead.
 
-It runs `run_all.py`, the one command behind every result here, and then starts the app, where you can photograph a new page, ask a question in English, Hindi or Bengali, or add a report. Answers name their page and quote it, or say "Not found".
+Both run `run_all.py`, the one command behind every result here. In the app you can photograph a new page, ask a question in English, Hindi or Bengali, or add a report. Answers name their page and quote it, or say "Not found".
 
 On your own GPU: `pip install -r requirements.txt`, then `python3 run_all.py` and `python3 app.py`.
 
