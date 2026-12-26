@@ -62,5 +62,8 @@ def main(patram=None):
         b = saved("bafco_copies.json")
         if b: out["bafco_patram"] = bafco.score(B, b); bafco.show("Patram 1.5", out["bafco_patram"])
         if ocr: out["bafco_tesseract"] = bafco.score(B, bafco.tesseract(B)); bafco.show("Tesseract 5", out["bafco_tesseract"])
+        if b and (not REPLAY or (OUT/"second_looks.json").exists()):
+            from docs import benchmark, meaning
+            print("\n4. ANY DOCUMENT: 60 of those questions, answered from the page by Patram"); out["documents"] = benchmark(B, b, None if REPLAY else patram, OUT/"second_looks.json", meaning())
     out["family"] = dict(table); pathlib.Path("out").mkdir(exist_ok=True); pathlib.Path("out/scores.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8"); print("\nSaved out/scores.json"); return out
 if __name__ == "__main__": main()
