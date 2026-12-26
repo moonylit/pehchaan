@@ -1,0 +1,67 @@
+"""Questions about any documents, not only our forms. Patram is used twice: it copies every page, and then looks again at the few pages
+that seem to answer the question. An answer is given only when its quote is really on the page; otherwise it is 'Not found'."""
+import pathlib, re
+from concurrent.futures import ThreadPoolExecutor
+from PIL import Image, ImageOps
+from bafco import Pages, clean, grams
+from ask import QUESTION_WORDS, WORDS
+LOOK = """Question: {q}
+Answer using only this page. Reply in exactly two lines:
+ANSWER: a short answer in the language of the question
+QUOTE: the exact words on the page that prove it, copied in the page's own language
+If this page does not answer the question, reply only: NOT ON THIS PAGE"""
+def pages_of(files, limit=40):
+    """Every page of the PDFs and pictures as (name, image)."""
+    out = []
+    for f in files:
+        f = pathlib.Path(f)
+        if f.suffix.lower() == ".pdf":
+            import pypdfium2 as pdfium
+            d = pdfium.PdfDocument(str(f)); out += [(f"{f.name}, page {i + 1}", d[i].render(scale=min(3, 1700 / max(d[i].get_size()))).to_pil().convert("RGB")) for i in range(min(len(d), limit))]
+        else: im = ImageOps.exif_transpose(Image.open(f)).convert("RGB"); im.thumbnail((1800, 1800)); out.append((f.name, im))
+    return out[:limit]
+def meaning():
+    """A small open model that finds a page by meaning, also across languages. Without it only the letter search is used."""
+    try:
+        from sentence_transformers import SentenceTransformer
+        m = SentenceTransformer("intfloat/multilingual-e5-small", device="cpu"); return lambda kind, texts: m.encode([f"{kind}: {t}" for t in texts], normalize_embeddings=True)
+    except Exception: return None
+def pieces(copy, size=350):
+    """The page in short stretches of whole lines, because one vector for a full page is too vague."""
+    out = [""]
+    for l in re.sub(r"<[^>]+>", " ", re.sub(r"</t[dh]>\s*<t[dh][^>]*>", ": ", re.sub(r"</tr>|<br ?/?>", "\n", copy))).splitlines():
+        l = " ".join(l.split())
+        if l and out[-1] and len(out[-1]) + len(l) > size: out.append("")
+        out[-1] = f"{out[-1]} {l}".strip()
+    return [p for p in out if p]
+class Documents:
+    def __init__(self, patram, embed=None): self.p = patram; self.embed = embed; self.names = []; self.pics = {}; self.copies = {}; self.parts = []; self.search = None
+    def add(self, pages):
+        with ThreadPoolExecutor(len(getattr(self.p, "readers", [0]))) as ex: texts = list(ex.map(lambda x: self.p.read(x[1]), pages))          # one page per GPU at a time
+        for (name, im), text in zip(pages, texts):
+            k = name; n = 2
+            while k in self.copies: k = f"{name} ({n})"; n += 1
+            self.names.append(k); self.pics[k] = im; self.copies[k] = text
+            if self.embed:
+                t = pieces(self.copies[k])
+                if t: self.parts.append((k, self.embed("passage", t)))
+        self.search = Pages({k: clean(re.sub(r"<[^>]+>", " ", v)) for k, v in self.copies.items()})
+    def likely(self, q, top=3):
+        """The pages worth a second look: the best by letters and the best by meaning, taken in turns."""
+        c = clean(" ".join(w for w in WORDS.findall(q) if w.lower() not in QUESTION_WORDS) or q); a = [k for _, k in self.search.rank(c)]; b = []
+        if self.embed and self.parts: v = self.embed("query", [q])[0]; b = [k for _, k in sorted(((float((m @ v).max()), k) for k, m in self.parts), reverse=True)]
+        out = []
+        for x in (y for pair in zip(b or a, a + b) for y in pair):
+            if x not in out: out.append(x)
+        return out[:top]
+    def on_page(self, quote, k):
+        """How much of the quote stands together on the page Patram copied."""
+        q = clean(quote); return Pages({k: clean(re.sub(r"<[^>]+>", " ", self.copies[k]))}).rank(q)[0][0] if q else 0
+    def ask(self, q, top=3):
+        looked = self.likely(q, top) if self.names else []
+        for k in looked:
+            t = self.p.read(self.pics[k], LOOK.format(q=q.strip()), 200); a, b = (re.search(rf"{x}\s*:\s*(.+)", t, re.I) for x in ("ANSWER", "QUOTE"))
+            if not (a and b) or re.search(r"not on this page|not given|not found", t, re.I): continue
+            quote = b[1].strip(" \"'“”*")
+            if self.on_page(quote, k) >= 0.75: return dict(found=True, page=k, answer=a[1].strip(" *"), quote=quote, looked=looked)
+        return dict(found=False, looked=looked)
