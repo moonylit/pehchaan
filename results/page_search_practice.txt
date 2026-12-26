@@ -1,0 +1,55 @@
+60 practice pages, 157 questions
+window whole page  limit 0.50   perfect: right page 156, not found 67, both 223   Tesseract: right page 122, not found 34, both 156   total 379 of 628
+window whole page  limit 0.55   perfect: right page 156, not found 81, both 237   Tesseract: right page 122, not found 47, both 169   total 406 of 628
+window whole page  limit 0.60   perfect: right page 156, not found 95, both 251   Tesseract: right page 121, not found 54, both 175   total 426 of 628
+window whole page  limit 0.65   perfect: right page 156, not found 113, both 269   Tesseract: right page 120, not found 62, both 182   total 451 of 628
+window whole page  limit 0.70   perfect: right page 156, not found 127, both 283   Tesseract: right page 118, not found 84, both 202   total 485 of 628
+window whole page  limit 0.75   perfect: right page 156, not found 134, both 290   Tesseract: right page 116, not found 95, both 211   total 501 of 628
+window whole page  limit 0.80   perfect: right page 156, not found 137, both 293   Tesseract: right page 112, not found 110, both 222   total 515 of 628
+window whole page  limit 0.85   perfect: right page 156, not found 143, both 299   Tesseract: right page 109, not found 120, both 229   total 528 of 628
+window whole page  limit 0.90   perfect: right page 156, not found 150, both 306   Tesseract: right page 100, not found 129, both 229   total 535 of 628
+window        1.0  limit 0.50   perfect: right page 157, not found 116, both 273   Tesseract: right page 133, not found 98, both 231   total 504 of 628
+window        1.0  limit 0.55   perfect: right page 157, not found 123, both 280   Tesseract: right page 131, not found 113, both 244   total 524 of 628
+window        1.0  limit 0.60   perfect: right page 157, not found 131, both 288   Tesseract: right page 126, not found 121, both 247   total 535 of 628
+window        1.0  limit 0.65   perfect: right page 157, not found 143, both 300   Tesseract: right page 124, not found 129, both 253   total 553 of 628
+window        1.0  limit 0.70   perfect: right page 157, not found 149, both 306   Tesseract: right page 120, not found 137, both 257   total 563 of 628
+window        1.0  limit 0.75   perfect: right page 157, not found 155, both 312   Tesseract: right page 115, not found 145, both 260   total 572 of 628
+window        1.0  limit 0.80   perfect: right page 157, not found 156, both 313   Tesseract: right page 110, not found 146, both 256   total 569 of 628
+window        1.0  limit 0.85   perfect: right page 157, not found 157, both 314   Tesseract: right page 107, not found 147, both 254   total 568 of 628
+window        1.0  limit 0.90   perfect: right page 157, not found 157, both 314   Tesseract: right page 93, not found 149, both 242   total 556 of 628
+window       1.25  limit 0.50   perfect: right page 157, not found 112, both 269   Tesseract: right page 133, not found 91, both 224   total 493 of 628
+window       1.25  limit 0.55   perfect: right page 157, not found 117, both 274   Tesseract: right page 132, not found 108, both 240   total 514 of 628
+window       1.25  limit 0.60   perfect: right page 157, not found 129, both 286   Tesseract: right page 127, not found 116, both 243   total 529 of 628
+window       1.25  limit 0.65   perfect: right page 157, not found 142, both 299   Tesseract: right page 125, not found 127, both 252   total 551 of 628
+window       1.25  limit 0.70   perfect: right page 157, not found 146, both 303   Tesseract: right page 123, not found 135, both 258   total 561 of 628
+window       1.25  limit 0.75   perfect: right page 157, not found 150, both 307   Tesseract: right page 116, not found 142, both 258   total 565 of 628
+window       1.25  limit 0.80   perfect: right page 157, not found 151, both 308   Tesseract: right page 114, not found 143, both 257   total 565 of 628
+window       1.25  limit 0.85   perfect: right page 157, not found 156, both 313   Tesseract: right page 110, not found 146, both 256   total 569 of 628
+window       1.25  limit 0.90   perfect: right page 157, not found 157, both 314   Tesseract: right page 98, not found 147, both 245   total 559 of 628
+window        1.5  limit 0.50   perfect: right page 157, not found 109, both 266   Tesseract: right page 132, not found 89, both 221   total 487 of 628
+window        1.5  limit 0.55   perfect: right page 157, not found 115, both 272   Tesseract: right page 131, not found 105, both 236   total 508 of 628
+window        1.5  limit 0.60   perfect: right page 157, not found 126, both 283   Tesseract: right page 127, not found 114, both 241   total 524 of 628
+window        1.5  limit 0.65   perfect: right page 157, not found 139, both 296   Tesseract: right page 125, not found 124, both 249   total 545 of 628
+window        1.5  limit 0.70   perfect: right page 157, not found 141, both 298   Tesseract: right page 123, not found 131, both 254   total 552 of 628
+window        1.5  limit 0.75   perfect: right page 157, not found 146, both 303   Tesseract: right page 116, not found 140, both 256   total 559 of 628
+window        1.5  limit 0.80   perfect: right page 157, not found 147, both 304   Tesseract: right page 114, not found 142, both 256   total 560 of 628
+window        1.5  limit 0.85   perfect: right page 157, not found 152, both 309   Tesseract: right page 110, not found 144, both 254   total 563 of 628
+window        1.5  limit 0.90   perfect: right page 157, not found 153, both 310   Tesseract: right page 98, not found 144, both 242   total 552 of 628
+window        2.0  limit 0.50   perfect: right page 156, not found 104, both 260   Tesseract: right page 131, not found 84, both 215   total 475 of 628
+window        2.0  limit 0.55   perfect: right page 156, not found 113, both 269   Tesseract: right page 130, not found 98, both 228   total 497 of 628
+window        2.0  limit 0.60   perfect: right page 156, not found 122, both 278   Tesseract: right page 128, not found 107, both 235   total 513 of 628
+window        2.0  limit 0.65   perfect: right page 156, not found 138, both 294   Tesseract: right page 127, not found 122, both 249   total 543 of 628
+window        2.0  limit 0.70   perfect: right page 156, not found 139, both 295   Tesseract: right page 125, not found 130, both 255   total 550 of 628
+window        2.0  limit 0.75   perfect: right page 156, not found 144, both 300   Tesseract: right page 119, not found 137, both 256   total 556 of 628
+window        2.0  limit 0.80   perfect: right page 156, not found 145, both 301   Tesseract: right page 116, not found 141, both 257   total 558 of 628
+window        2.0  limit 0.85   perfect: right page 156, not found 148, both 304   Tesseract: right page 113, not found 142, both 255   total 559 of 628
+window        2.0  limit 0.90   perfect: right page 156, not found 152, both 308   Tesseract: right page 99, not found 143, both 242   total 550 of 628
+window        3.0  limit 0.50   perfect: right page 156, not found 96, both 252   Tesseract: right page 130, not found 80, both 210   total 462 of 628
+window        3.0  limit 0.55   perfect: right page 156, not found 109, both 265   Tesseract: right page 129, not found 90, both 219   total 484 of 628
+window        3.0  limit 0.60   perfect: right page 156, not found 119, both 275   Tesseract: right page 127, not found 99, both 226   total 501 of 628
+window        3.0  limit 0.65   perfect: right page 156, not found 133, both 289   Tesseract: right page 126, not found 117, both 243   total 532 of 628
+window        3.0  limit 0.70   perfect: right page 156, not found 137, both 293   Tesseract: right page 125, not found 126, both 251   total 544 of 628
+window        3.0  limit 0.75   perfect: right page 156, not found 142, both 298   Tesseract: right page 123, not found 133, both 256   total 554 of 628
+window        3.0  limit 0.80   perfect: right page 156, not found 144, both 300   Tesseract: right page 119, not found 139, both 258   total 558 of 628
+window        3.0  limit 0.85   perfect: right page 156, not found 148, both 304   Tesseract: right page 116, not found 142, both 258   total 562 of 628
+window        3.0  limit 0.90   perfect: right page 156, not found 152, both 308   Tesseract: right page 102, not found 143, both 245   total 553 of 628

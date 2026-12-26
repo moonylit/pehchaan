@@ -8,8 +8,8 @@ from concurrent.futures import ThreadPoolExecutor
 from difflib import SequenceMatcher
 from reader import fold
 SHA = "72c361615a906606a9e2b5876ffd130e1a33f0f3"; BASE = f"https://huggingface.co/datasets/Mausul/bafco/resolve/{SHA}/bafco_kie/"; PER_LANGUAGE = 30; SEED = 11; LONG_SIDE = 1600
-WINDOW = None
-FOUND = 0.6          # when less of the question than this is on the best page, answer "not found"
+WINDOW = 1.0          # both settings were chosen on practice pages by tune_search.py, before looking at the test pages
+FOUND = 0.75         # when less of the question than this is on the best page, answer "not found"
 def get(path, to):
     to = pathlib.Path(to)
     if not to.exists():
