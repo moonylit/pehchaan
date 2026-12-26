@@ -97,8 +97,11 @@ class App:
         if not n: return "Choose a case first."
         if not answer: return "Choose a report, or Not our report."
         self.cases[n - 1]["answers"][station] = None if answer == "Not our report" else answer; self.save("case", n); return self.status(n)
-    def add(self, im, station=STATIONS[0], face=None):
-        if im is None: return "Add a photo of the missing-person report first.", ""
+    def add(self, im, station=STATIONS[0], face=None, pdf=None):
+        if im is None and pdf:
+            try: im = pages_of([pdf], 1)[0][1]
+            except Exception: return "This PDF could not be opened. Check that it is not password protected.", ""
+        if im is None: return "Add a photo or PDF of the missing-person report first.", ""
         im = upright(im); copy = self.p.read(im); self.n += 1; k = f"NEW{self.n}"; self.copies[k] = copy; self.pics[k] = im; self.station[k] = station or STATIONS[0]; self.faces[k] = face and upright(face); self.refresh(); self.db.put("report", k, dict(copy=copy, station=self.station[k]), im, self.faces[k]); return f"Added as {k} for {self.station[k]} police station. {len(self.copies)} reports are now searched. {self.recheck(k)}".strip(), copy
     def ask(self, q):
         if not (q or "").strip(): return "<div class=pv><p>Type a question first.</p></div>"
@@ -126,7 +129,7 @@ def ui(app):
             def keep(case): return done(*app.keep(case))
             b.click(find, [i, face], [o, c, found, mine, s, told, hold]); s.click(send, found, [mine, told, s, hold]); hold.click(keep, found, [mine, told, s, hold])
         with gr.Tab("Ask a question"): q = gr.Textbox(label="Question, in English, Hindi or Bengali", placeholder="किसके बाएँ कान के पास तिल है?"); b2 = gr.Button("Ask", variant="primary"); o2 = gr.HTML(); b2.click(app.ask, q, o2); q.submit(app.ask, q, o2)
-        with gr.Tab("Add a missing report"): st = gr.Dropdown(STATIONS, value=STATIONS[0], label="Your police station"); i3 = gr.Image(type="pil", label="Photo of the missing-person report", height=380); face3 = gr.Image(type="pil", label="Photo of the missing person (optional)", height=220); b3 = gr.Button("Add report", variant="primary"); o3 = gr.Textbox(label="Result"); c3 = gr.Textbox(label="What Patram copied from the page", lines=6); b3.click(app.add, [i3, st, face3], [o3, c3])
+        with gr.Tab("Add a missing report"): st = gr.Dropdown(STATIONS, value=STATIONS[0], label="Your police station"); i3 = gr.Image(type="pil", label="Photo of the missing-person report", height=380); pdf3 = gr.File(file_types=[".pdf"], label="Or a PDF of the report (first page is read)"); face3 = gr.Image(type="pil", label="Photo of the missing person (optional)", height=220); b3 = gr.Button("Add report", variant="primary"); o3 = gr.Textbox(label="Result"); c3 = gr.Textbox(label="What Patram copied from the page", lines=6); b3.click(app.add, [i3, st, face3, pdf3], [o3, c3])
         with gr.Tab("Your own documents"):
             gr.Markdown("Upload any PDF or photos, up to 40 pages, then ask. Patram copies each page, which takes about 15 seconds a page, and looks again at the likely pages before answering.")
             up = gr.File(file_count="multiple", file_types=[".pdf", "image"], label="PDFs or photos"); b5 = gr.Button("Read the documents", variant="primary"); done = gr.Textbox(label="Pages read"); mydocs = gr.State()
