@@ -88,5 +88,56 @@
  "quiet": [
   9,
   10
+ ],
+ "two_languages": [
+  [
+   "Patram copy + word search",
+   7,
+   0
+  ],
+  [
+   "Tesseract 5 + our matcher",
+   0,
+   9
+  ],
+  [
+   "Patram fills English fields in one step + our matcher",
+   6,
+   4
+  ],
+  [
+   "Pehchaan: Patram copies, then our matcher",
+   8,
+   11
+  ],
+  [
+   "Perfect copies + our matcher (upper limit)",
+   8,
+   19
+  ]
+ ],
+ "pairs": [
+  8,
+  22
+ ],
+ "pages_cited": [
+  82,
+  221,
+  1,
+  83
+ ],
+ "speed": [
+  [
+   "Short form",
+   31.6,
+   3.8,
+   3.07
+  ],
+  [
+   "Dense government form",
+   106.6,
+   1.1,
+   10.36
+  ]
  ]
 }
