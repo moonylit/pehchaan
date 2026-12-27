@@ -8,7 +8,29 @@ Built for the Patram Innovision Hackathon, Track 2 (Read, then retrieve).
 
 > Every person and paper in this repository is invented. No real patient, police or identity record is used.
 
-Every number below can be scored again without a GPU from the text Patram wrote: `python3 run_all.py --replay` ([its output](results/final_output.txt)).
+![A hospital sheet in English beside the missing-person report in Hindi that Pehchaan put first, with the birthmark and the mole that match](images/match.png)
+
+- **Right report first for 19 of 30 patients**, against 10 when Patram fills in English fields in one step, 9 with Tesseract and 7 with word search.
+- **When both papers are in English or Hindi it is 15 of 16**, the same as with perfect reading. With a Bengali paper it is 4 of 14, and that is what needs work.
+- **When it said it was sure, it was right all 12 times.**
+
+## Try it
+
+| | What you need |
+|---|---|
+| **See it work.** Clone this repository and open `index.html`: all 40 patients, 52 recorded questions, the results and an answer key. | A browser |
+| **Check every number.** `python3 run_all.py --replay` scores the text Patram wrote and prints [this](results/final_output.txt). [A GitHub check](https://github.com/moonylit/pehchaan/actions/workflows/results.yml) repeats it on a clean machine. | Python 3, about ten seconds |
+| **Use it on your own pages.** The live app, see [Run it](#run-it). | Kaggle's free GPU |
+
+## How Patram 1.5 is used
+
+| Step | What Patram is asked | What our code does with it |
+|---|---|---|
+| Read a paper | Copy the page exactly, in its own language | Turns the copy into facts and keeps the words behind each one |
+| The comparison | Fill in English fields as JSON, with `NOT GIVEN` and `UNREADABLE` allowed | Runs the same matcher, so only the way of asking differs |
+| Answer about any document | Look at the likely pages again and quote the proof, or say it is not on the page | Drops an answer whose quote is not on the page |
+
+Patram's model card lists English and English-mixed pages. Asking it to copy is how we got usable Hindi out of it. Pages are read one at a time, so its 32,768-token limit is never reached.
 
 ## What we found
 
@@ -34,9 +56,21 @@ So Pehchaan copies first and works out the fields afterwards. These ten papers w
 
 **Ask Patram to copy, not to translate and fill in.** Asked for English fields in one step, it returned no body marks for 36 of 39 Hindi pages and 23 of 35 Bengali pages, though every page has them, and for none of the 46 English pages. Asked only to copy, it wrote 268 of 312 Hindi values and 165 of 280 Bengali values exactly right. The same model on the same pages then finds nearly twice as many families.
 
+**The gain is in crossing languages.** The same 30 patients, by the language of their two papers:
+
+| Right report first | Same language | Two languages | With a Bengali paper | Without one |
+|---|---|---|---|---|
+| Patram copy + word search | 7 / 8 | 0 / 22 | 0 / 14 | 7 / 16 |
+| Tesseract 5 + our matcher | 0 / 8 | 9 / 22 | 6 / 14 | 3 / 16 |
+| Patram fills English fields in one step + our matcher | 6 / 8 | 4 / 22 | 0 / 14 | 10 / 16 |
+| **Pehchaan** | **8 / 8** | **11 / 22** | 4 / 14 | **15 / 16** |
+| Perfect copies + our matcher (upper limit) | 8 / 8 | 19 / 22 | 12 / 14 | 15 / 16 |
+
+**Could it be luck?** Patient by patient, copying first was right 9 times when one step was wrong, and never the other way round (exact sign test, p = 0.004). Against word search it is 12 to 0 (p = 0.0005), and against Tesseract 14 to 4 (p = 0.03). These are not corrected for making three comparisons, and 30 patients is a small test.
+
 Where it fails:
 
-- For 11 of the 30 patients the right report was not first. With perfect copies the same matcher gets 27 right, so most of that gap comes from reading errors, mainly in Bengali and Hindi.
+- For 11 of the 30 patients the right report was not first. For 10 of those 11, one of the two papers is in Bengali.
 - For 12 of the 30 patients it answered "no good match" although the family's report was in the pile. After seeing this we changed the app, not the matcher: it now still shows the closest reports, marked as weak, for a person to check. The numbers above are unchanged.
 
 ### Public benchmark: BaFCo
@@ -55,8 +89,19 @@ This is our second page search. The first one almost never said "Not found": wit
 
 ### Questions
 
-- **Our 120 pages, 52 questions in three languages:** at least one right page cited for 19 of 32, every right page for only 3 of 32. 1 of 83 cited pages was wrong, and all 20 questions without an answer got "Not found". We fixed one fault after seeing a test question (a tattoo word matched other tattoos), so this is not a blind result.
-- **Any document, 60 BaFCo questions:** 43 of 60 right pages, and "Not found" for 56 of 60 when the page was removed. All 43 come from the letter search. We hoped Patram would do better by looking at the likely pages again, but with our first wording it refused almost every time and gave only 2 of 60 usable answers. The app therefore falls back to the matching passage. `tune_look.py` compares three wordings on practice pages; its result is not in yet.
+- **Our 120 pages, 52 questions in three languages:** at least one right page cited for 19 of 32, every right page for only 3 of 32. That is 82 of the 221 right pages. 1 of 83 cited pages was wrong, and all 20 questions without an answer got "Not found". We fixed one fault after seeing a test question (a tattoo word matched other tattoos), so this is not a blind result.
+- **Any document, 60 BaFCo questions:** 43 of 60 right pages, and "Not found" for 56 of 60 when the page was removed. The letter search alone gets exactly the same. We hoped Patram would do better by looking at the likely pages again, but it said the answer was not there in 222 of 233 looks. The app therefore falls back to the matching passage. `tune_look.py` compares two other wordings on practice pages. We have not measured them, so we claim nothing for them.
+
+### Speed and cost
+
+From the time saved with every page, Patram 1.5 in 4-bit on free 16 GB T4s:
+
+| Page | One page, one T4 | Two T4s together | GPU cost of 1,000 pages |
+|---|---|---|---|
+| Short form, copied (120 pages) | 31.6 s, slowest 51.1 s | 3.8 pages a minute | $3.07 |
+| Dense government form, copied (60 pages) | 106.6 s, slowest 202.0 s | 1.1 pages a minute | $10.36 |
+
+The cost uses [Google Cloud's list price](https://cloud.google.com/products/compute/gpus-pricing) of $0.35 an hour for one T4, and leaves out the machine around it. We ran only the 4-bit version, so we do not know what 4-bit costs in accuracy.
 
 ## Run it
 
@@ -66,7 +111,7 @@ This is our second page search. The first one almost never said "Not found": wit
 
 Both run `run_all.py`, the one command behind every result here. In the app you can photograph a new page, ask a question in English, Hindi or Bengali, or add a report. A nurse can send a possible match from a phone; it goes to the police station that filed the missing report, and the officer's answer comes back to the phone. The "Your own documents" tab takes any PDF or photos and answers questions with the page and a quote; Patram copies each page, then looks again at the likely pages. Its answer is dropped when the quote is not on the page, and the matching passage is shown instead when there is one. The police step is a demo: the stations are invented, there is no sign-in, and no real police system is connected. Answers name their page and quote it, or say "Not found".
 
-On your own GPU: `pip install -r requirements.txt`, then `python3 run_all.py` and `python3 app.py`.
+On your own GPU: `pip install -r requirements.txt`, then `python3 run_all.py` and `python3 app.py`. A GPU with 20 GB or more runs the full weights, and a smaller one runs 4-bit.
 
 ## Files
 
@@ -79,9 +124,9 @@ On your own GPU: `pip install -r requirements.txt`, then `python3 run_all.py` an
 | `docs.py` | Questions about any uploaded documents |
 | `app.py` | The app, for new pages |
 | `live.py`, `tune_look.py` | Open the live app on Kaggle, and choose how Patram is asked to look again |
-| `build_demo.py` | Builds the demo website, `index.html`, from the saved results |
-| `test_*.py` | Checks that need no GPU |
-| `run_all.py` | One command for every result |
+| `build_demo.py`, `build_figure.py`, `build_writeup.py` | Build `index.html`, the picture above and [the two-page write-up](pehchaan_writeup.pdf) |
+| `test_*.py` | Checks that need no GPU. `test_numbers.py` compares every number in the texts with the output |
+| `run_all.py`, `measure.py` | One command for every result, and the checks on luck, speed and cost |
 | `bafco.py` | The public benchmark |
 | `evaluate.py` | Scoring and the word-search comparison |
 | `people.py`, `make_test2.py` | Invent the people and draw the papers |
