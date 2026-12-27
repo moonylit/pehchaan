@@ -5,13 +5,18 @@ from concurrent.futures import ThreadPoolExecutor
 from threading import Lock
 import pypdfium2 as pdfium
 from PIL import Image, ImageOps
-from bafco import Pages, clean, grams
+from bafco import FOUND, Pages, clean
 from ask import QUESTION_WORDS, WORDS
-LOOK = """Question: {q}
+LOOKS = dict(two_lines="""Question: {q}
 Answer using only this page. Reply in exactly two lines:
 ANSWER: a short answer in the language of the question
 QUOTE: the exact words on the page that prove it, copied in the page's own language
-If this page does not answer the question, reply only: NOT ON THIS PAGE"""
+If this page does not answer the question, reply only: NOT ON THIS PAGE""",
+ copy_line="""Look for this on the page: {q}
+Copy the line of the page that has it, exactly as written. If no line has it, reply only: NONE""",
+ read_first="""{q}
+Read the page carefully first. Reply with the exact words on the page that answer this, and nothing else. Reply NONE only when the page is about something else.""")
+LOOK = "two_lines"          # chosen on practice pages by tune_look.py
 def pages_of(files, limit=40):
     """Every page of the PDFs and pictures as (name, image)."""
     out = []
@@ -35,6 +40,16 @@ def pieces(copy, size=350):
         if l and out[-1] and len(out[-1]) + len(l) > size: out.append("")
         out[-1] = f"{out[-1]} {l}".strip()
     return [p for p in out if p]
+def words(q):
+    """What to look for: the words in quotation marks when there are any, otherwise the question without its question words."""
+    quoted = re.findall(r'["“]([^"”]{3,})["”]', q)
+    if quoted: return clean(" ".join(quoted))
+    return clean(" ".join(w for w in WORDS.findall(q) if w.lower() not in QUESTION_WORDS | {"field", "form", "document", "written", "say", "says"}) or q)
+def reply(t):
+    """Patram's reply as (answer, quote), or None when it says the page has no answer. It often leaves out the labels it was asked for."""
+    if re.search(r"not on this page|not given|not found|^\W*none\W*$", t, re.I): return None
+    a, b = (re.search(rf"{x}\s*:\s*(.+)", t, re.I) for x in ("ANSWER", "QUOTE")); lines = [l.strip() for l in t.splitlines() if l.strip()]; marked = re.findall(r'["“]([^"”]{2,})["”]', t)
+    quote = (b[1] if b else marked[-1] if marked else lines[-1] if lines else "").strip(" \"'“”*"); return ((a[1] if a else quote).strip(" *"), quote) if quote else None
 class Documents:
     def __init__(self, patram, embed=None): self.p = patram; self.embed = embed; self.names = []; self.pics = {}; self.copies = {}; self.parts = []; self.search = None
     def add(self, pages):
@@ -51,7 +66,7 @@ class Documents:
         self.search = Pages({k: clean(re.sub(r"<[^>]+>", " ", v)) for k, v in self.copies.items()})
     def likely(self, q, top=3, without=None):
         """The pages worth a second look: the best by letters and the best by meaning, taken in turns."""
-        c = clean(" ".join(w for w in WORDS.findall(q) if w.lower() not in QUESTION_WORDS) or q); a = [k for _, k in self.search.rank(c, without)]; b = []
+        c = words(q); a = [k for _, k in self.search.rank(c, without)]; b = []
         if self.embed and self.parts: v = self.embed("query", [q])[0]; b = [k for _, k in sorted(((float((m @ v).max()), k) for k, m in self.parts if k != without), reverse=True)]
         out = []
         for x in (y for pair in zip(b or a, a + b) for y in pair):
@@ -61,18 +76,23 @@ class Documents:
         """How much of the quote stands together on the page Patram copied."""
         q = clean(quote); return Pages({k: clean(re.sub(r"<[^>]+>", " ", self.copies[k]))}).rank(q)[0][0] if q else 0
     def ask(self, q, top=3, without=None):
+        """Patram's answer when its quote is really on the page. When Patram gives none, a passage that holds the question's own words is shown instead."""
         looked = self.likely(q, top, without) if self.names else []
         for k in looked:
-            t = self.p.read(self.pics[k], LOOK.format(q=q.strip()), 200); a, b = (re.search(rf"{x}\s*:\s*(.+)", t, re.I) for x in ("ANSWER", "QUOTE"))
-            if not (a and b) or re.search(r"not on this page|not given|not found", t, re.I): continue
-            quote = b[1].strip(" \"'“”*")
-            if self.on_page(quote, k) >= 0.75: return dict(found=True, page=k, answer=a[1].strip(" *"), quote=quote, looked=looked)
+            r = reply(self.p.read(self.pics[k], LOOKS[LOOK].format(q=q.strip()), 200))
+            if r and self.on_page(r[1], k) >= FOUND: return dict(found=True, by="Patram", page=k, answer=r[0], quote=r[1], looked=looked)
+        if looked:
+            c = words(q); share, k = self.search.ask(c, without)
+            if share >= FOUND: return dict(found=True, by="search", page=k, answer="", quote=self.passage(c, k), looked=looked)
         return dict(found=False, looked=looked)
+    def passage(self, c, k):
+        """The stretch of the page that holds most of the question's words."""
+        t = pieces(self.copies[k], 200) or [""]; return t[Pages({i: clean(x) for i, x in enumerate(t)}).ask(c)[1]]
 class Remember:
     """Keeps every second look in a file, so a run can go on after a stop and be scored again without a GPU."""
     def __init__(self, patram, file): self.p = patram; self.file = pathlib.Path(file); self.done = json.loads(self.file.read_text(encoding="utf-8")) if self.file.exists() else {}; self.readers = getattr(patram, "readers", [0]); self.lock = Lock()
     def read(self, page, prompt, limit):
-        name, im = page; key = f"{name}|{prompt.splitlines()[0]}"
+        name, im = page; key = f"{name}|{prompt}" if not prompt.endswith("NOT ON THIS PAGE") else f"{name}|{prompt.splitlines()[0]}"
         if key not in self.done:
             if self.p is None: return "NOT ON THIS PAGE"
             t = self.p.read(im(), prompt, limit)
@@ -81,7 +101,7 @@ class Remember:
 def benchmark(P, copies, patram, file, embed=None, each=30):
     """'Which page asks for this?' on the BaFCo forms: once with the right page there, once with it taken away. The same questions with and without Patram's second look."""
     import random
-    from bafco import FOUND, picture, questions
+    from bafco import picture, questions
     Q = questions(P); Q = [x for g in ("bn", "en") for x in random.Random(5).sample([q for q in Q if P[q[1]]["lang"] == g], each)]; r = Remember(patram, file); D = Documents(r, embed); D.put([(k, (k, lambda k=k: picture(P[k]))) for k in P], [copies.get(k, "") for k in P])
     def one(x): n, k = x; q = f'Which page has the field "{n}"?'; return D.ask(q), D.ask(q, without=k), D.search.ask(n), D.search.ask(n, k), k
     with ThreadPoolExecutor(len(r.readers)) as ex: A = list(ex.map(one, Q))

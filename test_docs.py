@@ -19,6 +19,9 @@ class Pretend:
 d = Documents(Pretend()); d.add(P); a = d.ask("How much is the late fee?"); assert a["found"] and a["page"].endswith("page 1") and "40" in a["answer"], a
 a = d.ask("What is the last date to apply for a ration card?"); assert a["found"] and a["page"].endswith("page 2") and "अंतिम" in a["quote"], a
 assert not d.ask("When does the swimming pool open?")["found"]; assert not d.ask("Who is the president of France?")["found"]; assert not Documents(Pretend()).ask("x")["found"]
+a = d.ask('What does it say about "four books for fourteen days"?'); assert a["found"] and a["by"] == "search" and a["page"].endswith("page 3") and "four books" in a["quote"], a          # Patram declines, the words are there
+from docs import reply
+assert reply('1\n"Late fee is Rs 40"') == ("Late fee is Rs 40", "Late fee is Rs 40") and reply("ANSWER: 40\nQUOTE: fee is 40") == ("40", "fee is 40") and reply("NOT ON THIS PAGE") is None and reply("NONE") is None and reply("") is None
 from patram import Patram
 seen = []; hold = threading.Barrier(2, timeout=5); p = Patram([lambda *a: (hold.wait(), "a")[1], lambda *a: (hold.wait(), "b")[1]]); ts = [threading.Thread(target=lambda: seen.append(p.read(None))) for _ in range(2)]; [t.start() for t in ts]; [t.join() for t in ts]; assert sorted(seen) == ["a", "b"]
 print("DOCUMENT CHECKS PASSED")

@@ -114,6 +114,7 @@ def answer(d, q):
     if not (q or "").strip(): return "<div class=pv><p>Type a question first.</p></div>"
     a = d.ask(q)
     if not a["found"]: return f"<div class=pv><h2>Not found</h2><p>Patram looked again at the most likely pages ({e(', '.join(a['looked']))}) and none of them answers this.</p></div>"
+    if a["by"] == "search": return f"<div class=pv><h2>This passage matches</h2><p>Patram gave no short answer, but <b>{e(a['page'])}</b> has the words you asked about: “{e(a['quote'])}”</p><div class=two><img alt='{e(a['page'])}' src='{src(d.pics[a['page']])}'></div></div>"
     return f"<div class=pv><h2>{e(a['answer'])}</h2><p><b>{e(a['page'])}</b> says: “{e(a['quote'])}”</p><div class=two><img alt='{e(a['page'])}' src='{src(d.pics[a['page']])}'></div></div>"
 def ui(app):
     import gradio as gr
