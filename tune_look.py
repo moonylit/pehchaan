@@ -32,7 +32,7 @@ def main(patram, out="out", bafco_folder=None):
     out = pathlib.Path(out); out.mkdir(exist_ok=True); f = bafco_folder or str(out/"bafco"); p = docs.Remember(patram, out/"looks_practice.json"); print("PRACTICE PAGES", flush=True)
     F = filled([(c["id"], c["rows"]) for c in CASES], "papers", 2); G = forms(bafco.pages(f, practice=True), 10); tried = {n: measure(p, n, F, G) for n in docs.LOOKS}
     best = max(tried, key=lambda n: sum(s["answered"] * s["declined"] for s in tried[n].values()))          # both must be good: always saying "none" scores zero
-   ; docs.LOOK = best; print("Chosen on practice pages:", best, "\n\nTEST PAGES", flush=True)
+    docs.LOOK = best; print("Chosen on practice pages:", best, "\n\nTEST PAGES", flush=True)
     d = json.loads((R/"test2/papers.json").read_text(encoding="utf-8"))["papers"]; r = random.Random(5); ks = [k for g in range(3) for k in r.sample([k for k in d if d[k]["lang"] == g], 10)]; P = bafco.pages(f)
     test = measure(docs.Remember(patram, out/"looks_test.json"), best, filled([(k, d[k]["rows"]) for k in ks], "test2", 1), forms(P, 10))
     b = {k: v["text"] for k, v in json.loads((R/"results/patram/bafco_copies.json").read_text(encoding="utf-8")).items()}; whole = docs.benchmark(P, b, patram, out/"second_looks_best.json", docs.meaning())
