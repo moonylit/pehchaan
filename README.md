@@ -8,7 +8,9 @@ Built for the Patram Innovision Hackathon, Track 2 (Read, then retrieve).
 
 > Every person and paper in this repository is invented. No real patient, police or identity record is used.
 
-## What we have found so far
+Every number below can be scored again without a GPU from the text Patram wrote: `python3 run_all.py --replay` ([its output](results/final_output.txt)).
+
+## What we found
 
 Test 1, ten papers, Patram 1.5 in 4-bit on a free Kaggle T4 ([full output](results/test1_patram_output.txt)):
 
@@ -43,13 +45,18 @@ Where it fails:
 
 | Reader | Bangla text kept | English text kept | Right page cited (Bangla / English) | "Not found" when the page is removed |
 |---|---|---|---|---|
-| Tesseract 5 | 181 / 315 | 237 / 317 | 56 / 78, 49 / 64 | 38 / 78, 21 / 64 |
-| **Patram 1.5** | **248 / 315** | **267 / 317** | 56 / 78, 49 / 64 | 41 / 78, 17 / 64 |
-| Perfect reading (upper limit) | 315 / 315 | 317 / 317 | 76 / 78, 63 / 64 | 64 / 78, 47 / 64 |
+| Tesseract 5 | 181 / 315 | 237 / 317 | **52 / 78**, 46 / 64 | 75 / 78, 57 / 64 |
+| **Patram 1.5** | **248 / 315** | **267 / 317** | 46 / 78, **49 / 64** | 75 / 78, 56 / 64 |
+| Perfect reading (upper limit) | 315 / 315 | 317 / 317 | 78 / 78, 64 / 64 | 77 / 78, 62 / 64 |
 
-Patram keeps far more of the printed text, most clearly in Bangla (79% against 57%). That did not help our letter search: both readers led it to the right page equally often ([full output](results/bafco_patram.txt)).
+Patram keeps far more of the printed text, most clearly in Bangla (79% against 57%). That did not make it better at finding pages: Tesseract's text led to the right Bangla page more often (52 against 46).
 
-The "not found" test is weak on this benchmark: even a perfect reading passes only 64 / 78 and 47 / 64, because many forms ask for nearly the same things.
+This is our second page search. The first one almost never said "Not found": with Patram's text it was right for only 41 / 78 and 17 / 64 when the page was removed, while citing 56 / 78 and 49 / 64 right pages ([first output](results/bafco_patram.txt)). We rebuilt it and chose its two settings on 60 practice pages from other forms ([all settings tried](results/page_search_practice.txt)). It now says "Not found" when it should, at the cost of 10 right Bangla pages.
+
+### Questions
+
+- **Our 120 pages, 52 questions in three languages:** at least one right page cited for 19 of 32, every right page for only 3 of 32. 1 of 83 cited pages was wrong, and all 20 questions without an answer got "Not found". We fixed one fault after seeing a test question (a tattoo word matched other tattoos), so this is not a blind result.
+- **Any document, 60 BaFCo questions:** 43 of 60 right pages, and "Not found" for 56 of 60 when the page was removed. All 43 come from the letter search. We hoped Patram would do better by looking at the likely pages again, but with our first wording it refused almost every time and gave only 2 of 60 usable answers. The app therefore falls back to the matching passage. `tune_look.py` compares three wordings on practice pages; its result is not in yet.
 
 ## Run it
 
@@ -57,7 +64,7 @@ The "not found" test is weak on this benchmark: even a perfect reading passes on
 2. [Open the notebook in Kaggle](https://kaggle.com/kernels/welcome?src=https://github.com/moonylit/pehchaan/blob/main/pehchaan.ipynb). It takes everything else from this repository.
 3. Choose GPU T4 x2, turn Internet on, add your token as the secret `HF_TOKEN`, and choose Save Version > Save & Run All. It takes about two hours in the background and keeps `pehchaan_results.zip`. To use the app, press Run All in the open notebook instead.
 
-Both run `run_all.py`, the one command behind every result here. In the app you can photograph a new page, ask a question in English, Hindi or Bengali, or add a report. A nurse can send a possible match from a phone; it goes to the police station that filed the missing report, and the officer's answer comes back to the phone. The "Your own documents" tab takes any PDF or photos and answers questions with the page and a quote; Patram copies each page, then looks again at the likely pages, and an answer is dropped when its quote is not on the page. We have not measured this tab yet. The police step is a demo: the stations are invented, there is no sign-in, and no real police system is connected. Answers name their page and quote it, or say "Not found".
+Both run `run_all.py`, the one command behind every result here. In the app you can photograph a new page, ask a question in English, Hindi or Bengali, or add a report. A nurse can send a possible match from a phone; it goes to the police station that filed the missing report, and the officer's answer comes back to the phone. The "Your own documents" tab takes any PDF or photos and answers questions with the page and a quote; Patram copies each page, then looks again at the likely pages. Its answer is dropped when the quote is not on the page, and the matching passage is shown instead when there is one. The police step is a demo: the stations are invented, there is no sign-in, and no real police system is connected. Answers name their page and quote it, or say "Not found".
 
 On your own GPU: `pip install -r requirements.txt`, then `python3 run_all.py` and `python3 app.py`.
 
@@ -71,7 +78,8 @@ On your own GPU: `pip install -r requirements.txt`, then `python3 run_all.py` an
 | `patram.py` | Runs Patram 1.5: BF16 on a 20 GB+ GPU, 4-bit on a smaller one |
 | `docs.py` | Questions about any uploaded documents |
 | `app.py` | The app, for new pages |
-| `open_app.py` | Opens the newest app in a session where Patram is already loaded |
+| `live.py`, `tune_look.py` | Open the live app on Kaggle, and choose how Patram is asked to look again |
+| `build_demo.py` | Builds the demo website, `index.html`, from the saved results |
 | `test_*.py` | Checks that need no GPU |
 | `run_all.py` | One command for every result |
 | `bafco.py` | The public benchmark |

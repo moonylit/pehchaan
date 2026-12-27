@@ -1,0 +1,29 @@
+
+0. HOW WELL PATRAM READ THE 120 PAGES
+  English   values copied letter for letter 365/368
+  Hindi     values copied letter for letter 268/312
+  Bengali   values copied letter for letter 165/280
+  English fields in one step, pages that came back with no body marks: English 0/46, Hindi 36/39, Bengali 23/35
+
+1. FIND THE FAMILY (40 patients, 80 reports, invented people)
+Patram copy + word search                    first 7/30   top 3 8/30   always shows someone
+   (meaning search skipped: sentence-transformers is not installed)
+Patram English fields in one step + matcher  first 10/30   top 3 15/30   no match said rightly 10/10   sure but wrong 2/10
+PEHCHAAN: Patram copy, then matcher          first 19/30   top 3 28/30   no match said rightly 9/10   sure but wrong 0/12
+Tesseract + matcher                          first 9/30   top 3 12/30   no match said rightly 9/10   sure but wrong 0/1
+Perfect copies + matcher (upper limit)       first 27/30   top 3 30/30   no match said rightly 7/10   sure but wrong 1/22
+
+2. ASK A QUESTION (52 questions in English, Hindi and Bengali)
+PEHCHAAN: Patram copy, then ask              every right page cited 3/32   at least one 19/32   wrong pages 1 of 83 cited   'not found' said rightly 20/20
+Tesseract, then ask                          every right page cited 1/32   at least one 16/32   wrong pages 0 of 58 cited   'not found' said rightly 20/20
+
+3. PUBLIC BENCHMARK: BaFCo, 60 real government form pages
+Patram 1.5               Bangla   printed text kept 248/315 (79%)   right page cited 46/78   'not found' when its page is taken away 75/78
+Patram 1.5               English  printed text kept 267/317 (84%)   right page cited 49/64   'not found' when its page is taken away 56/64
+Tesseract 5              Bangla   printed text kept 181/315 (57%)   right page cited 52/78   'not found' when its page is taken away 75/78
+Tesseract 5              English  printed text kept 237/317 (75%)   right page cited 46/64   'not found' when its page is taken away 57/64
+
+4. ANY DOCUMENT: 60 of those questions, answered from the page by Patram
+Letter search alone                          right page 43/60   'not found' when its page is taken away 56/60
+Patram looks again before answering          right page 43/60   'not found' when its page is taken away 56/60
+
