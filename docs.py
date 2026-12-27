@@ -3,8 +3,6 @@ that seem to answer the question. An answer is given only when its quote is real
 import json, pathlib, re
 from concurrent.futures import ThreadPoolExecutor
 from threading import Lock
-import pypdfium2 as pdfium
-from PIL import Image, ImageOps
 from bafco import FOUND, Pages, clean
 from ask import QUESTION_WORDS, WORDS
 LOOKS = dict(two_lines="""Question: {q}
@@ -16,9 +14,11 @@ If this page does not answer the question, reply only: NOT ON THIS PAGE""",
 Copy the line of the page that has it, exactly as written. If no line has it, reply only: NONE""",
  read_first="""{q}
 Read the page carefully first. Reply with the exact words on the page that answer this, and nothing else. Reply NONE only when the page is about something else.""")
-LOOK = "two_lines"          # chosen on practice pages by tune_look.py
+LOOK = "two_lines"          # the first wording, and the one behind every saved result. tune_look.py compares it with the other two on practice pages
 def pages_of(files, limit=40):
     """Every page of the PDFs and pictures as (name, image)."""
+    import pypdfium2 as pdfium
+    from PIL import Image, ImageOps
     out = []
     for f in files:
         f = pathlib.Path(f)
@@ -105,6 +105,7 @@ def benchmark(P, copies, patram, file, embed=None, each=30):
     Q = questions(P); Q = [x for g in ("bn", "en") for x in random.Random(5).sample([q for q in Q if P[q[1]]["lang"] == g], each)]; r = Remember(patram, file); D = Documents(r, embed); D.put([(k, (k, lambda k=k: picture(P[k]))) for k in P], [copies.get(k, "") for k in P])
     def one(x): n, k = x; q = f'Which page has the field "{n}"?'; return D.ask(q), D.ask(q, without=k), D.search.ask(n), D.search.ask(n, k), k
     with ThreadPoolExecutor(len(r.readers)) as ex: A = list(ex.map(one, Q))
-    out = dict(questions=len(Q), letters=dict(right=sum(c[1] == k and c[0] >= FOUND for _, _, c, _, k in A), not_found=sum(d[0] < FOUND for _, _, _, d, _ in A)), look=dict(right=sum(a.get("page") == k for a, *_, k in A), wrong=sum(a["found"] and a["page"] != k for a, *_, k in A), not_found=sum(not b["found"] for _, b, *_ in A)))
+    out = dict(questions=len(Q), looks=len(r.done), refused=sum(reply(t) is None for t in r.done.values()), by_patram=sum(a.get("page") == k and a.get("by") == "Patram" for a, *_, k in A), letters=dict(right=sum(c[1] == k and c[0] >= FOUND for _, _, c, _, k in A), not_found=sum(d[0] < FOUND for _, _, _, d, _ in A)), look=dict(right=sum(a.get("page") == k for a, *_, k in A), wrong=sum(a["found"] and a["page"] != k for a, *_, k in A), not_found=sum(not b["found"] for _, b, *_ in A)))
     for n, x in (("Letter search alone", out["letters"]), ("Patram looks again before answering", out["look"])): print(f"{n:44} right page {x['right']}/{len(Q)}   'not found' when its page is taken away {x['not_found']}/{len(Q)}")
+    print(f"   Patram said the answer was not on the page in {out['refused']} of {out['looks']} looks. {out['by_patram']} of the right pages came with its own checked quote, the rest from the letter search")
     return out
