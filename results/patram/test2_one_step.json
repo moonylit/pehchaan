@@ -1,0 +1,482 @@
+{
+ "M002": {
+  "text": "```json\n{\n  \"name\": \"Josef Mij\",\n  \"sex\": \"male\",\n  \"age\": \"73 years\",\n  \"place\": \"Railway station\",\n  \"date\": \"08/11/2026\",\n  \"marks\": \"NOT GIVEN\",\n  \"clothes\": \"NOT GIVEN\",\n  \"items\": \"NOT GIVEN\",\n  \"condition\": \"NOT GIVEN\"\n}\n```",
+  "seconds": 13.2
+ },
+ "M001": {
+  "text": "```json\n{\n  \"name\": \"জোসেফ মিশ্র\",\n  \"sex\": \"male\",\n  \"age\": \"49 years\",\n  \"place\": \"Rajshahi\",\n  \"date\": \"10/08/2024\",\n  \"marks\": \"NOT GIVEN\",\n  \"clothes\": \"NOT GIVEN\",\n  \"items\": \"NOT GIVEN\",\n  \"condition\": \"NOT GIVEN\"\n}\n```",
+  "seconds": 13.9
+ },
+ "M003": {
+  "text": "{\"name\": \"Gopal Das\", \"sex\": \"Male\", \"age\": \"83 yrs\", \"place\": \"Lakshmipur\", \"date\": \"08/11/2026\", \"marks\": \"Right hand has 6 fingers, Hole torn in left ear lobe\", \"clothes\": \"White dhoti, Brown sweater\", \"items\": \"None\", \"condition\": \"NOT GIVEN\"}",
+  "seconds": 12.6
+ },
+ "M004": {
+  "text": "```json\n{\n  \"name\": \"হতিমা বিবি\",\n  \"sex\": \"female\",\n  \"age\": \"১৩ বছর\",\n  \"place\": \"মহিলা, ৩১ বছর\",\n  \"date\": \"১০/১০/২০২৬\",\n  \"marks\": \"কিছু নেই\",\n  \"clothes\": \"নীল চাদর, লাল শাড়ি\",\n  \"items\": \"কানে খোলেন না\",\n  \"condition\": \"পিটের বাঁধ দিকে অপারেশনের দাগ\"\n}\n```",
+  "seconds": 23.1
+ },
+ "M005": {
+  "text": "```json\n{\n  \"name\": \"Bimal Roy\",\n  \"sex\": \"Male\",\n  \"age\": \"96 years\",\n  \"place\": \"Basantbazar\",\n  \"date\": \"20/11/2026\",\n  \"marks\": \"NOT GIVEN\",\n  \"clothes\": \"NOT GIVEN\",\n  \"items\": \"NOT GIVEN\",\n  \"condition\": \"NOT GIVEN\"\n}\n```",
+  "seconds": 12.4
+ },
+ "M006": {
+  "text": "```json\n{\n  \"name\": \"Suresh Yadav\",\n  \"sex\": \"Male\",\n  \"age\": \"72 years\",\n  \"place\": \"Lucknow\",\n  \"date\": \"10/11/2026\",\n  \"marks\": \"NOT GIVEN\",\n  \"clothes\": \"NOT GIVEN\",\n  \"items\": \"NOT GIVEN\",\n  \"condition\": \"NOT GIVEN\"\n}\n```",
+  "seconds": 12.5
+ },
+ "M007": {
+  "text": "```json\n{\n  \"name\": \"मीना कुमारी\",\n  \"sex\": \"NOT GIVEN\",\n  \"age\": \"14\",\n  \"place\": \"NOT GIVEN\",\n  \"date\": \"08/10/2026\",\n  \"marks\": \"NOT GIVEN\",\n  \"clothes\": \"NOT GIVEN\",\n  \"items\": \"NOT GIVEN\",\n  \"condition\": \"NOT GIVEN\"\n}\n```",
+  "seconds": 12.8
+ },
+ "M008": {
+  "text": "{\"name\": \"Gopal Das\", \"sex\": \"Male\", \"age\": \"70 yrs\", \"place\": \"Devgaon\", \"date\": \"08/11/2026\", \"marks\": \"Healed wound above right eye\", \"clothes\": \"Blue shirt, Brown sweater\", \"items\": \"Spectacles\", \"condition\": \"NOT GIVEN\"}",
+  "seconds": 11.3
+ },
+ "M009": {
+  "text": "```json\n{\n  \"name\": \"হরি ওম বর্মা\",\n  \"sex\": \"NOT GIVEN\",\n  \"age\": \"28\",\n  \"place\": \"Dhaka\",\n  \"date\": \"20/05/2023\",\n  \"marks\": \"NOT GIVEN\",\n  \"clothes\": \"NOT GIVEN\",\n  \"items\": \"NOT GIVEN\",\n  \"condition\": \"NOT GIVEN\"\n}\n```",
+  "seconds": 12.3
+ },
+ "M010": {
+  "text": "{\"name\": \"Asha Pal\", \"sex\": \"Female\", \"age\": \"20\", \"place\": \"Mithila, ৬৬ বছর\", \"date\": \"১৫/১১/২০২৬\", \"marks\": \"NOT GIVEN\", \"clothes\": \"NOT GIVEN\", \"items\": \"NOT GIVEN\", \"condition\": \"NOT GIVEN\"}",
+  "seconds": 12.0
+ },
+ "M011": {
+  "text": "{\"name\": \"Suresh Yadav\", \"sex\": \"Male\", \"age\": \"29 yrs\", \"place\": \"Rampur\", \"date\": \"21/10/2026\", \"marks\": \"Dark mole beside right ear, Cloudy right eye, cataract\", \"clothes\": \"Check lungi, White kurta\", \"items\": \"Wrist watch\", \"condition\": \"Mentally ill\"}",
+  "seconds": 11.9
+ },
+ "M012": {
+  "text": "```json\n{\n  \"name\": \"Shanti Devi\",\n  \"sex\": \"female\",\n  \"age\": \"62 years\",\n  \"place\": \"Rampur\",\n  \"date\": \"22/09/2026\",\n  \"marks\": \"NOT GIVEN\",\n  \"clothes\": \"NOT GIVEN\",\n  \"items\": \"NOT GIVEN\",\n  \"condition\": \"NOT GIVEN\"\n}\n```",
+  "seconds": 11.4
+ },
+ "M013": {
+  "text": "{\"name\": \"Joseph Minz\", \"sex\": \"Male\", \"age\": \"47 yrs\", \"place\": \"Lakshmipur\", \"date\": \"16/09/2026\", \"marks\": \"Hot oil burn, left arm\", \"clothes\": \"White dhoti, Brown sweater\", \"items\": \"Silver ring\", \"condition\": \"Mentally ill\"}",
+  "seconds": 11.0
+ },
+ "M015": {
+  "text": "{\"name\": \"Bimal Roy\", \"sex\": \"male\", \"age\": \"50 years\", \"place\": \"Rajshahi\", \"date\": \"26/10/2026\", \"marks\": \"NOT GIVEN\", \"clothes\": \"NOT GIVEN\", \"items\": \"NOT GIVEN\", \"condition\": \"NOT GIVEN\"}",
+  "seconds": 11.4
+ },
+ "M014": {
+  "text": "{\"name\": \"সুরেশ খাদব\", \"sex\": \"NOT GIVEN\", \"age\": \"80\", \"place\": \"বাসস্তোলের কাছে\", \"date\": \"০৬/০৯/২০২৬\", \"marks\": \"NOT GIVEN\", \"clothes\": \"বাদামি সোপর্টার, সাদা খুটি\", \"items\": \"ছানি, বাঁচ চোখ, ডান চোখের উপরে পুরনো ফট\", \"condition\": \"কিছু নেই\"}",
+  "seconds": 20.8
+ },
+ "M016": {
+  "text": "```json\n{\n  \"name\": \"Gopal Das\",\n  \"sex\": \"Male\",\n  \"age\": \"20 years\",\n  \"place\": \"Rural\",\n  \"date\": \"20/10/2024\",\n  \"marks\": \"NOT GIVEN\",\n  \"clothes\": \"NOT GIVEN\",\n  \"items\": \"NOT GIVEN\",\n  \"condition\": \"NOT GIVEN\"\n}\n```",
+  "seconds": 10.6
+ },
+ "M017": {
+  "text": "```json\n{\n  \"name\": \"Lata Mandal\",\n  \"sex\": \"NOT GIVEN\",\n  \"age\": \"33 years\",\n  \"place\": \"Rampur\",\n  \"date\": \"10/10/2026\",\n  \"marks\": \"NOT GIVEN\",\n  \"clothes\": \"NOT GIVEN\",\n  \"items\": \"NOT GIVEN\",\n  \"condition\": \"NOT GIVEN\"\n}\n```",
+  "seconds": 10.9
+ },
+ "M019": {
+  "text": "{\"name\": \"Mina Kumari\", \"sex\": \"Female\", \"age\": \"20\", \"place\": \"Rampur\", \"date\": \"16/11/2023\", \"marks\": \"NOT GIVEN\", \"clothes\": \"NOT GIVEN\", \"items\": \"NOT GIVEN\", \"condition\": \"NOT GIVEN\"}",
+  "seconds": 11.2
+ },
+ "M018": {
+  "text": "```json\n{\n  \"name\": \"গোপাল দাস\",\n  \"sex\": \"কালো প্যান্ট, নীল শাউট\",\n  \"age\": \"১৬ বছর\",\n  \"place\": \"রামপুর\",\n  \"date\": \"১৪/১১/২০২৬\",\n  \"marks\": \"কালো সুতো\",\n  \"clothes\": \"কালো সুতো\",\n  \"items\": \"কিছু নৈঃ\",\n  \"condition\": \"কালো প্যান্ট, নীল শাউট\"\n}\n```",
+  "seconds": 21.2
+ },
+ "M020": {
+  "text": "```json\n{\n  \"name\": \"Bimal Ray\",\n  \"sex\": \"Male\",\n  \"age\": \"35 years\",\n  \"place\": \"Rampur\",\n  \"date\": \"08/11/2026\",\n  \"marks\": \"NOT GIVEN\",\n  \"clothes\": \"NOT GIVEN\",\n  \"items\": \"NOT GIVEN\",\n  \"condition\": \"NOT GIVEN\"\n}\n```",
+  "seconds": 11.5
+ },
+ "M021": {
+  "text": "{\"name\": \"Aasha Pal\", \"sex\": \"NOT GIVEN\", \"age\": \"18\", \"place\": \"NOT GIVEN\", \"date\": \"15/11/2026\", \"marks\": \"NOT GIVEN\", \"clothes\": \"NOT GIVEN\", \"items\": \"NOT GIVEN\", \"condition\": \"NOT GIVEN\"}",
+  "seconds": 10.4
+ },
+ "M022": {
+  "text": "{\"name\": \"Rita Soren\", \"sex\": \"Female\", \"age\": \"16 yrs\", \"place\": \"Railway station\", \"date\": \"15/11/2026\", \"marks\": \"Limps on right foot, Healed wound above right eye\", \"clothes\": \"Green saree, Red saree\", \"items\": \"Black thread\", \"condition\": \"Memory loss\"}",
+  "seconds": 12.3
+ },
+ "M024": {
+  "text": "{\"name\": \"Imran Ali\", \"sex\": \"Male\", \"age\": \"72 yrs\", \"place\": \"Rampur\", \"date\": \"07/09/2026\", \"marks\": \"Hot oil burn, right arm\", \"clothes\": \"White kurta, Blue shirt\", \"items\": \"Amulet\", \"condition\": \"NOT GIVEN\"}",
+  "seconds": 12.3
+ },
+ "M023": {
+  "text": "{\"name\": \"ইমরান আলি\", \"sex\": \"কিন্তু নেই\", \"age\": \"পুরুষ, ৩৬ বছর\", \"place\": \"বাসস্থানের কাছে\", \"date\": \"০৮/১১/২০২৬\", \"marks\": \"কিন্তু নেই\", \"clothes\": \"সাদা খুটি, সাদা পাওয়াবি\", \"items\": \"ডান ইংলিশ সাদা হোপ, হানি, ডান চোথ\", \"condition\": \"কিন্তু মনে রাখতে পারেন না\"}",
+  "seconds": 25.5
+ },
+ "M026": {
+  "text": "{\"name\": \"Suresh Yadav\", \"sex\": \"Male\", \"age\": \"36 yrs\", \"place\": \"Railway station\", \"date\": \"14/10/2026\", \"marks\": \"Dark mole beside right ear\", \"clothes\": \"White kurta, Brown sweater\", \"items\": \"Rudraksha mala\", \"condition\": \"NOT GIVEN\"}",
+  "seconds": 12.9
+ },
+ "M025": {
+  "text": "{\"name\": \"শান্তি দেবী\", \"sex\": \"পুরুষ\", \"age\": \"১৮ বছর\", \"place\": \"মহিলা, ৮৮ বছর\", \"date\": \"০৭/১১/২০২৬\", \"marks\": \"ছানি, ডান চোখ, পিটের বাঁধ দিকে অপারেশনের দাগ\", \"clothes\": \"হলুদ সালোয়ার, সবুজ শাড়ি\", \"items\": \"ক্রপের আশটি\", \"condition\": \"কিছু নেই\"}",
+  "seconds": 24.4
+ },
+ "M027": {
+  "text": "```json\n{\n  \"name\": \"গোপাল দাস\",\n  \"sex\": \"পুরুষ\",\n  \"age\": \"৫৭ বছর\",\n  \"place\": \"পুরুষ, ৫৭ বছর\",\n  \"date\": \"১১/০২/২০২৬\",\n  \"marks\": \"বাঁহ হাতে ওটি আডুল, পিতের ডান দিকে অপারেশনের দাগ, ডান কৰজিতে 'বাবা' নামের টাঁকু\",\n  \"clothes\": \"বাদামি সোয়েটার, কালো পান্ড\",\n  \"items\": \"বাদামি সোয়েটার, কালো পান্ড\",\n  \"condition\": \"চমমা\"\n}\n```",
+  "seconds": 33.5
+ },
+ "M028": {
+  "text": "```json\n{\n  \"name\": \"হরি ওম বর্মা\",\n  \"sex\": \"পুরুষ\",\n  \"age\": \"১৪ বছর\",\n  \"place\": \"রামপুর\",\n  \"date\": \"১০/১১/২০২৬\",\n  \"marks\": \"সাদা পাখাবি, নীল শাড়া\",\n  \"clothes\": \"হাতখণ্ডি\",\n  \"items\": \"কানে পোলেন না\",\n  \"condition\": \"হরি ওম বর্মা\"\n}\n```",
+  "seconds": 24.3
+ },
+ "M029": {
+  "text": "{\"name\": \"Suresh Yadav\", \"sex\": \"Male\", \"age\": \"58 yrs\", \"place\": \"Rampur\", \"date\": \"25/10/2026\", \"marks\": \"Hot oil burn, right arm\", \"clothes\": \"White kurta, Black pant\", \"items\": \"None\", \"condition\": \"Memory loss\"}",
+  "seconds": 12.5
+ },
+ "M030": {
+  "text": "```json\n{\n  \"name\": \"গোপাল দাস\",\n  \"sex\": \"male\",\n  \"age\": \"90\",\n  \"place\": \"Bengal, India\",\n  \"date\": \"09/02/2024\",\n  \"marks\": \"NOT GIVEN\",\n  \"clothes\": \"NOT GIVEN\",\n  \"items\": \"NOT GIVEN\",\n  \"condition\": \"NOT GIVEN\"\n}\n```",
+  "seconds": 13.7
+ },
+ "M031": {
+  "text": "```json\n{\n  \"name\": \"Bimal Roy\",\n  \"sex\": \"Male\",\n  \"age\": \"38 years\",\n  \"place\": \"Bazarganj\",\n  \"date\": \"20/02/2024\",\n  \"marks\": \"NOT GIVEN\",\n  \"clothes\": \"NOT GIVEN\",\n  \"items\": \"NOT GIVEN\",\n  \"condition\": \"NOT GIVEN\"\n}\n```",
+  "seconds": 12.2
+ },
+ "M032": {
+  "text": "{\"name\": \"Asha Paul\", \"sex\": \"Female\", \"age\": \"48 yrs\", \"place\": \"Lakshmipur\", \"date\": \"21/11/2026\", \"marks\": \"Top of a finger cut off on left hand, Cloudy left eye, cataract\", \"clothes\": \"Yellow salwar, Blue shawl\", \"items\": \"Wrist watch\", \"condition\": \"Memory loss\"}",
+  "seconds": 12.7
+ },
+ "M033": {
+  "text": "```json\n{\n  \"name\": \"Suresh Yadav\",\n  \"sex\": \"Male\",\n  \"age\": \"65 years\",\n  \"place\": \"Rampur\",\n  \"date\": \"27/09/2026\",\n  \"marks\": \"NOT GIVEN\",\n  \"clothes\": \"NOT GIVEN\",\n  \"items\": \"NOT GIVEN\",\n  \"condition\": \"NOT GIVEN\"\n}\n```",
+  "seconds": 11.7
+ },
+ "M034": {
+  "text": "{\"name\": \"Asha Paul\", \"sex\": \"Female\", \"age\": \"10 yrs\", \"place\": \"Lakshmipur\", \"date\": \"11/10/2026\", \"marks\": \"Surgery scar on left side of back, Cloudy left eye, cataract\", \"clothes\": \"Yellow salwar, Green saree\", \"items\": \"Silver ring\", \"condition\": \"Mentally ill\"}",
+  "seconds": 12.3
+ },
+ "M036": {
+  "text": "```json\n{\n  \"name\": \"Lata Mandal\",\n  \"sex\": \"Female\",\n  \"age\": \"69 years\",\n  \"place\": \"Near bus stand\",\n  \"date\": \"12/11/2026\",\n  \"marks\": \"NOT GIVEN\",\n  \"clothes\": \"NOT GIVEN\",\n  \"items\": \"NOT GIVEN\",\n  \"condition\": \"NOT GIVEN\"\n}\n```",
+  "seconds": 12.9
+ },
+ "M035": {
+  "text": "```json\n{\n  \"name\": \"জোসেফ মিশ্র\",\n  \"sex\": \"male\",\n  \"age\": \"১৩ বছর\",\n  \"place\": \"দেবগাঁও\",\n  \"date\": \"০১/১১/২০২৬\",\n  \"marks\": \"NOT GIVEN\",\n  \"clothes\": \"সাদা পাওয়াবি, চেক লুজি\",\n  \"items\": \"NOT GIVEN\",\n  \"condition\": \"কথা বলতে পারেন না\"\n}\n```",
+  "seconds": 18.3
+ },
+ "M037": {
+  "text": "```json\n{\n  \"name\": \"ইস্মান আলি\",\n  \"sex\": \"male\",\n  \"age\": \"49 years\",\n  \"place\": \"Bazarhat, Khatia\",\n  \"date\": \"05/05/2024\",\n  \"marks\": \"NOT GIVEN\",\n  \"clothes\": \"NOT GIVEN\",\n  \"items\": \"NOT GIVEN\",\n  \"condition\": \"NOT GIVEN\"\n}\n```",
+  "seconds": 12.8
+ },
+ "M038": {
+  "text": "```json\n{\n  \"name\": \"জোসেফ মিশ্র\",\n  \"sex\": \"পুরুষ\",\n  \"age\": \"৪৪ বছর\",\n  \"place\": \"দেবগাঁও\",\n  \"date\": \"১১/০৯/২০২৬\",\n  \"marks\": \"জান হাতে ওঁচি আড়ুল\",\n  \"clothes\": \"বাদামি সোয়েটার, কালো পান্ত\",\n  \"items\": \"চমমা\",\n  \"condition\": \"কথা বলতে পারেন না\"\n}\n```",
+  "seconds": 24.3
+ },
+ "M039": {
+  "text": "```json\n{\n  \"name\": \"হরি ওম বম্বী\",\n  \"sex\": \"পুরুষ\",\n  \"age\": \"৩৬ বছর\",\n  \"place\": \"দেবগাঁও\",\n  \"date\": \"১২/০৯/২০২৬\",\n  \"marks\": \"ক্ষপার আছটি\",\n  \"clothes\": \"সাদা খুটি, নীল মাউচ\",\n  \"items\": \"বী কানের পাশে কালো তিল, ডান হাতে ওটি আছুল\",\n  \"condition\": \"কিছু নেই\"\n}\n```",
+  "seconds": 25.6
+ },
+ "M040": {
+  "text": "```json\n{\n  \"name\": \"Gopal Das\",\n  \"sex\": \"Male\",\n  \"age\": \"60 years\",\n  \"place\": \"Devganj\",\n  \"date\": \"19/09/2026\",\n  \"marks\": \"NOT GIVEN\",\n  \"clothes\": \"NOT GIVEN\",\n  \"items\": \"NOT GIVEN\",\n  \"condition\": \"NOT GIVEN\"\n}\n```",
+  "seconds": 12.3
+ },
+ "M042": {
+  "text": "{\"name\": \"Joseph Minz\", \"sex\": \"Male\", \"age\": \"61 yrs\", \"place\": \"Rampur\", \"date\": \"13/11/2026\", \"marks\": \"Skin white in patches, right knee\", \"clothes\": \"White kurta, Check lungi\", \"items\": \"None\", \"condition\": \"Does not speak\"}",
+  "seconds": 12.4
+ },
+ "M041": {
+  "text": "```json\n{\n  \"name\": \"ফতিমা বিবি\",\n  \"sex\": \"NOT GIVEN\",\n  \"age\": \"NOT GIVEN\",\n  \"place\": \"NOT GIVEN\",\n  \"date\": \"১৮/০৯/২০২৬\",\n  \"marks\": \"NOT GIVEN\",\n  \"clothes\": \"NOT GIVEN\",\n  \"items\": \"NOT GIVEN\",\n  \"condition\": \"NOT GIVEN\"\n}\n```",
+  "seconds": 14.2
+ },
+ "M043": {
+  "text": "{\"name\": \"Fatima Bibi\", \"sex\": \"Female\", \"age\": \"70 yrs\", \"place\": \"Near bus stand\", \"date\": \"01/09/2026\", \"marks\": \"Skin white in patches, left knee\", \"clothes\": \"Yellow salwar, Red saree\", \"items\": \"Rudraksha mala\", \"condition\": \"Does not speak\"}",
+  "seconds": 12.7
+ },
+ "M044": {
+  "text": "{\"name\": \"मीना कुमारी\", \"sex\": \"NOT GIVEN\", \"age\": \"76\", \"place\": \"लक्ष्मीपुर\", \"date\": \"16/11/2026\", \"marks\": \"NOT GIVEN\", \"clothes\": \"NOT GIVEN\", \"items\": \"NOT GIVEN\", \"condition\": \"NOT GIVEN\"}",
+  "seconds": 12.6
+ },
+ "M046": {
+  "text": "```json\n{\n  \"name\": \"Meena Kumari\",\n  \"sex\": \"Female\",\n  \"age\": \"18 years\",\n  \"place\": \"Rural\",\n  \"date\": \"19/10/2023\",\n  \"marks\": \"NOT GIVEN\",\n  \"clothes\": \"NOT GIVEN\",\n  \"items\": \"NOT GIVEN\",\n  \"condition\": \"NOT GIVEN\"\n}\n```",
+  "seconds": 13.2
+ },
+ "M045": {
+  "text": "{\"name\": \"সুরেশ খাদব\", \"sex\": \"পুরুষ\", \"age\": \"৬৩ বছর\", \"place\": \"দেবগাঁও\", \"date\": \"০১/১১/২০২৬\", \"marks\": \"কিছু নেই\", \"clothes\": \"বাদামি সোপার্টার, কালো প্যান্ট\", \"items\": \"কখাস্কর মালা\", \"condition\": \"অন্যান্য\"}",
+  "seconds": 19.9
+ },
+ "M047": {
+  "text": "{\"name\": \"Imran Ali\", \"sex\": \"male\", \"age\": \"58 years\", \"place\": \"bus stand\", \"date\": \"29/10/2026\", \"marks\": \"NOT GIVEN\", \"clothes\": \"saffed shirt, check lungi\", \"items\": \"NOT GIVEN\", \"condition\": \"NOT GIVEN\"}",
+  "seconds": 9.6
+ },
+ "M049": {
+  "text": "```json\n{\n  \"name\": \"হরি ওম বর্মা\",\n  \"sex\": \"male\",\n  \"age\": \"80 years\",\n  \"place\": \"Laxmipur\",\n  \"date\": \"15/05/2024\",\n  \"marks\": \"UNREADABLE\",\n  \"clothes\": \"NOT GIVEN\",\n  \"items\": \"NOT GIVEN\",\n  \"condition\": \"NOT GIVEN\"\n}\n```",
+  "seconds": 14.5
+ },
+ "M048": {
+  "text": "```json\n{\n  \"name\": \"ফতিমা বিবি\",\n  \"sex\": \"মহিলা\",\n  \"age\": \"৫৫ বছর\",\n  \"place\": \"দেবগাঁও\",\n  \"date\": \"১৭/১০/২০২৬\",\n  \"marks\": \"কিছু নেই\",\n  \"clothes\": \"গোলাপি মাওখি, সবুজ শাড়ি\",\n  \"items\": \"জান হাতের আড়ুলের ভাগা কাটা\",\n  \"condition\": \"হাতখানি\"\n}\n```",
+  "seconds": 21.0
+ },
+ "M050": {
+  "text": "{\"name\": \"Joseph Minz\", \"sex\": \"Male\", \"age\": \"58 yrs\", \"place\": \"Near bus stand\", \"date\": \"11/09/2026\", \"marks\": \"Tattoo on right wrist, name 'Radha', Skin white in patches, right knee\", \"clothes\": \"Check lungi, White kurta\", \"items\": \"Silver ring\", \"condition\": \"Does not speak\"}",
+  "seconds": 11.6
+ },
+ "M051": {
+  "text": "```json\n{\n  \"name\": \"JOSSEF MING\",\n  \"sex\": \"MALE\",\n  \"age\": \"19\",\n  \"place\": \"BASU ADUKE\",\n  \"date\": \"02/09/2026\",\n  \"marks\": \"UNREADABLE\",\n  \"clothes\": \"UNREADABLE\",\n  \"items\": \"UNREADABLE\",\n  \"condition\": \"UNREADABLE\"\n}\n```",
+  "seconds": 11.5
+ },
+ "M053": {
+  "text": "{\"name\": \"Imran Ali\", \"sex\": \"Male\", \"age\": \"9 yrs\", \"place\": \"Devgaon\", \"date\": \"14/10/2026\", \"marks\": \"Red birthmark on left cheek, Hole torn in left ear lobe\", \"clothes\": \"Brown sweater, White kurta\", \"items\": \"Amulet\", \"condition\": \"NOT GIVEN\"}",
+  "seconds": 13.3
+ },
+ "M052": {
+  "text": "```json\n{\n  \"name\": \"শান্তি দেবী\",\n  \"sex\": \"female\",\n  \"age\": \"৮০ বছর\",\n  \"place\": \"মহিলা, ঢোকা\",\n  \"date\": \"২৪/০২/২০২৬\",\n  \"marks\": \"UNREADABLE\",\n  \"clothes\": \"সাদা শান্তি, লাল শান্তি\",\n  \"items\": \"হাতি, ছানি, বাঁচ চোখ\",\n  \"condition\": \"কথা বলতে পারেন না\"\n}\n```",
+  "seconds": 20.1
+ },
+ "M054": {
+  "text": "{\"name\": \"Mina Kumari\", \"sex\": \"Female\", \"age\": \"90 years\", \"place\": \"Rural\", \"date\": \"02/02/2023\", \"marks\": \"NOT GIVEN\", \"clothes\": \"NOT GIVEN\", \"items\": \"NOT GIVEN\", \"condition\": \"NOT GIVEN\"}",
+  "seconds": 8.5
+ },
+ "M055": {
+  "text": "```json\n{\n  \"name\": \"Gopal Das\",\n  \"sex\": \"Male\",\n  \"age\": \"16 years\",\n  \"place\": \"Railway station\",\n  \"date\": \"01/11/2026\",\n  \"marks\": \"NOT GIVEN\",\n  \"clothes\": \"NOT GIVEN\",\n  \"items\": \"NOT GIVEN\",\n  \"condition\": \"NOT GIVEN\"\n}\n```",
+  "seconds": 10.3
+ },
+ "M056": {
+  "text": "{\"name\": \"মীনা কুমারী\", \"sex\": \"সদা শাড়ি, সবুজ শাড়ি\", \"age\": \"চম্মা\", \"place\": \"লক্ষ্মীপুর\", \"date\": \"০১/১০/২০২৬\", \"marks\": \"কানে শোয়ন না\", \"clothes\": \"সদা শাড়ি, সবুজ শাড়ি\", \"items\": \"তান পায়ে পুঁজিয়ে চলেন, তান হাতের আড়ুলের ভগা কাটা, বাঁ গালে লাল জনমদাগ\", \"condition\": \"কানে শোয়ন না\"}",
+  "seconds": 31.8
+ },
+ "M057": {
+  "text": "{\"name\": \"আশা পাল\", \"sex\": \"কিছু নেই\", \"age\": \"কিছু নেই\", \"place\": \"মহিলা, ৭১ বছর\", \"date\": \"০২/০৯/২০২৬\", \"marks\": \"কিছু নেই\", \"clothes\": \"লাল শাড়ি, সাদা শাড়ি\", \"items\": \"বো চোথের উপরে পুরোনো ফকত, তান হাতে ওটি আড়ুল, তান পায়ে শুড়িয়ে চলেন\", \"condition\": \"কিছু নেই\"}",
+  "seconds": 29.4
+ },
+ "M058": {
+  "text": "```json\n{\n  \"name\": \"FATIMA BIBI\",\n  \"sex\": \"FEMALE\",\n  \"age\": \"35 YEARS\",\n  \"place\": \"DEWGAON\",\n  \"date\": \"02/09/2026\",\n  \"marks\": \"NOT GIVEN\",\n  \"clothes\": \"NOT GIVEN\",\n  \"items\": \"NOT GIVEN\",\n  \"condition\": \"NOT GIVEN\"\n}\n```",
+  "seconds": 11.3
+ },
+ "M059": {
+  "text": "{\"name\": \"Gopal Das\", \"sex\": \"male\", \"age\": \"20\", \"place\": \"Purba, 6th Bazar\", \"date\": \"10/10/2024\", \"marks\": \"NOT GIVEN\", \"clothes\": \"NOT GIVEN\", \"items\": \"NOT GIVEN\", \"condition\": \"NOT GIVEN\"}",
+  "seconds": 10.5
+ },
+ "M060": {
+  "text": "```json\n{\n  \"name\": \"Imran Ali\",\n  \"sex\": \"Male\",\n  \"age\": \"14 years\",\n  \"place\": \"Devgaon\",\n  \"date\": \"14/11/2026\",\n  \"marks\": \"NOT GIVEN\",\n  \"clothes\": \"NOT GIVEN\",\n  \"items\": \"NOT GIVEN\",\n  \"condition\": \"NOT GIVEN\"\n}\n```",
+  "seconds": 11.3
+ },
+ "M061": {
+  "text": "{\"name\": \"Lata Mandal\", \"sex\": \"Female\", \"age\": \"45 years\", \"place\": \"Near the bus stand\", \"date\": \"18/09/2026\", \"marks\": \"NOT GIVEN\", \"clothes\": \"NOT GIVEN\", \"items\": \"NOT GIVEN\", \"condition\": \"NOT GIVEN\"}",
+  "seconds": 10.6
+ },
+ "M062": {
+  "text": "{\"name\": \"Lata Mondal\", \"sex\": \"Female\", \"age\": \"38 yrs\", \"place\": \"Devgaon\", \"date\": \"05/10/2026\", \"marks\": \"Dark mole beside left ear, Red birthmark on left cheek, Right hand has 6 fingers\", \"clothes\": \"Green saree, Yellow salwar\", \"items\": \"Spectacles\", \"condition\": \"NOT GIVEN\"}",
+  "seconds": 12.8
+ },
+ "M063": {
+  "text": "```json\n{\n  \"name\": \"হতিমা বিবি\",\n  \"sex\": \"NOT GIVEN\",\n  \"age\": \"NOT GIVEN\",\n  \"place\": \"লক্ষ্মীপুর\",\n  \"date\": \"02/10/2023\",\n  \"marks\": \"NOT GIVEN\",\n  \"clothes\": \"সাদা শাড়ি, লাল শাড়ি\",\n  \"items\": \"হানি, ডান চোথ, বাঁচ বাহ গরম তেলে পোড়া, ডান কানের পাশে কালো তিল\",\n  \"condition\": \"কিছু নেই\"\n}\n```",
+  "seconds": 24.0
+ },
+ "M064": {
+  "text": "```json\n{\n  \"name\": \"Lata Majul\",\n  \"sex\": \"NOT GIVEN\",\n  \"age\": \"NOT GIVEN\",\n  \"place\": \"NOT GIVEN\",\n  \"date\": \"05/05/2024\",\n  \"marks\": \"NOT GIVEN\",\n  \"clothes\": \"NOT GIVEN\",\n  \"items\": \"NOT GIVEN\",\n  \"condition\": \"NOT GIVEN\"\n}\n```",
+  "seconds": 13.1
+ },
+ "M065": {
+  "text": "```json\n{\n  \"name\": \"Gopal Das\",\n  \"sex\": \"Male\",\n  \"age\": \"58 years\",\n  \"place\": \"Basu's house\",\n  \"date\": \"01/11/2026\",\n  \"marks\": \"NOT GIVEN\",\n  \"clothes\": \"NOT GIVEN\",\n  \"items\": \"NOT GIVEN\",\n  \"condition\": \"NOT GIVEN\"\n}\n```",
+  "seconds": 12.7
+ },
+ "M066": {
+  "text": "```json\n{\n  \"name\": \"Bimal Ray\",\n  \"sex\": \"Male\",\n  \"age\": \"57 years\",\n  \"place\": \"Lakhimpur\",\n  \"date\": \"08/11/2026\",\n  \"marks\": \"NOT GIVEN\",\n  \"clothes\": \"NOT GIVEN\",\n  \"items\": \"NOT GIVEN\",\n  \"condition\": \"NOT GIVEN\"\n}\n```",
+  "seconds": 12.7
+ },
+ "M068": {
+  "text": "{\"name\": \"Aasha Pal\", \"sex\": \"NOT GIVEN\", \"age\": \"73\", \"place\": \"Railway station\", \"date\": \"16/11/2026\", \"marks\": \"NOT GIVEN\", \"clothes\": \"NOT GIVEN\", \"items\": \"NOT GIVEN\", \"condition\": \"NOT GIVEN\"}",
+  "seconds": 11.4
+ },
+ "M067": {
+  "text": "```json\n{\n  \"name\": \"Asha Pal\",\n  \"sex\": \"Female\",\n  \"age\": \"NOT GIVEN\",\n  \"place\": \"Rampur\",\n  \"date\": \"25/08/2024\",\n  \"marks\": \"NOT GIVEN\",\n  \"clothes\": \"NOT GIVEN\",\n  \"items\": \"NOT GIVEN\",\n  \"condition\": \"NOT GIVEN\"\n}\n```",
+  "seconds": 12.5
+ },
+ "M070": {
+  "text": "{\"name\": \"Hari Om Wani\", \"sex\": \"Male\", \"age\": \"78 years\", \"place\": \"Lakhimpur\", \"date\": \"13/09/2026\", \"marks\": \"NOT GIVEN\", \"clothes\": \"NOT GIVEN\", \"items\": \"NOT GIVEN\", \"condition\": \"NOT GIVEN\"}",
+  "seconds": 11.7
+ },
+ "M069": {
+  "text": "```json\n{\n  \"name\": \"Lata Majumdar\",\n  \"sex\": \"Female\",\n  \"age\": \"NOT GIVEN\",\n  \"place\": \"Rampur\",\n  \"date\": \"09/05/2024\",\n  \"marks\": \"NOT GIVEN\",\n  \"clothes\": \"NOT GIVEN\",\n  \"items\": \"NOT GIVEN\",\n  \"condition\": \"NOT GIVEN\"\n}\n```",
+  "seconds": 12.6
+ },
+ "M071": {
+  "text": "{\"name\": \"Lata Mondal\", \"sex\": \"Female\", \"age\": \"65 yrs\", \"place\": \"Railway station\", \"date\": \"22/09/2026\", \"marks\": \"Dark mole beside left ear, Tattoo on right wrist\", \"clothes\": \"White saree, Red saree\", \"items\": \"Steel kada\", \"condition\": \"Cannot hear\"}",
+  "seconds": 12.8
+ },
+ "M072": {
+  "text": "{\"name\": \"Gopal Das\", \"sex\": \"Male\", \"age\": \"60 yrs\", \"place\": \"Railway station\", \"date\": \"11/09/2026\", \"marks\": \"Tattoo on left wrist, name 'Munni', Top of a finger cut off on left hand\", \"clothes\": \"Check lungi, White kurtas\", \"items\": \"Silver ring\", \"condition\": \"Does not speak\"}",
+  "seconds": 13.5
+ },
+ "M074": {
+  "text": "{\"name\": \"Imran Ali\", \"sex\": \"male\", \"age\": \"78 years\", \"place\": \"Devgaon\", \"date\": \"23/11/2026\", \"marks\": \"NOT GIVEN\", \"clothes\": \"NOT GIVEN\", \"items\": \"NOT GIVEN\", \"condition\": \"NOT GIVEN\"}",
+  "seconds": 11.6
+ },
+ "M073": {
+  "text": "{\"name\": \"Gopal Das\", \"sex\": \"Male\", \"age\": \"27 yrs\", \"place\": \"Devgaon\", \"date\": \"11/09/2026\", \"marks\": \"Left hand has 6 fingers, Skin white in patches, right knee, Healed wound above left eye\", \"clothes\": \"Blue shirt, Black pant\", \"items\": \"Rudraksha mala\", \"condition\": \"NOT GIVEN\"}",
+  "seconds": 13.4
+ },
+ "M075": {
+  "text": "```json\n{\n  \"name\": \"গোপাল দাস\",\n  \"sex\": \"male\",\n  \"age\": \"80\",\n  \"place\": \"Laxmipur\",\n  \"date\": \"08/05/2024\",\n  \"marks\": \"NOT GIVEN\",\n  \"clothes\": \"NOT GIVEN\",\n  \"items\": \"NOT GIVEN\",\n  \"condition\": \"NOT GIVEN\"\n}\n```",
+  "seconds": 13.5
+ },
+ "M076": {
+  "text": "{\"name\": \"Shanti Devi\", \"sex\": \"Female\", \"age\": \"39 yrs\", \"place\": \"Lakshmipur\", \"date\": \"05/10/2026\", \"marks\": \"Dark mole beside right ear, Healed wound above left eye\", \"clothes\": \"Green saree, Yellow salwar\", \"items\": \"Spectacles\", \"condition\": \"NOT GIVEN\"}",
+  "seconds": 13.2
+ },
+ "M077": {
+  "text": "```json\n{\n  \"name\": \"Rita Soren\",\n  \"sex\": \"female\",\n  \"age\": \"47 years\",\n  \"place\": \"Lakhimpur\",\n  \"date\": \"21/11/2026\",\n  \"marks\": \"NOT GIVEN\",\n  \"clothes\": \"NOT GIVEN\",\n  \"items\": \"NOT GIVEN\",\n  \"condition\": \"NOT GIVEN\"\n}\n```",
+  "seconds": 12.9
+ },
+ "M078": {
+  "text": "{\"name\": \"Bimal Roy\", \"sex\": \"Male\", \"age\": \"31 yrs\", \"place\": \"Lakshmipur\", \"date\": \"21/10/2026\", \"marks\": \"Dark mole beside left ear\", \"clothes\": \"Check lungi, White kurta\", \"items\": \"Wrist watch\", \"condition\": \"Mentally ill\"}",
+  "seconds": 12.5
+ },
+ "M080": {
+  "text": "```json\n{\n  \"name\": \"Jasof Mink\",\n  \"sex\": \"Male\",\n  \"age\": \"44 years\",\n  \"place\": \"Devgaon\",\n  \"date\": \"04/11/2026\",\n  \"marks\": \"NOT GIVEN\",\n  \"clothes\": \"NOT GIVEN\",\n  \"items\": \"NOT GIVEN\",\n  \"condition\": \"NOT GIVEN\"\n}\n```",
+  "seconds": 13.4
+ },
+ "M079": {
+  "text": "{\"name\": \"मीना कुमारी\", \"sex\": \"NOT GIVEN\", \"age\": \"60\", \"place\": \"महिला\", \"date\": \"21/09/2026\", \"marks\": \"NOT GIVEN\", \"clothes\": \"नीली शॉल, हरी साड़ी\", \"items\": \"बाएँ कान के पास काला तिल\", \"condition\": \"कुछ नहीं\"}",
+  "seconds": 15.7
+ },
+ "H001": {
+  "text": "{\"name\": \"Unknown\", \"sex\": \"Female\", \"age\": \"67 yrs\", \"place\": \"Lakshmipur\", \"date\": \"10/10/2026\", \"marks\": [\"Top of a finger cut off on right hand\", \"Dark mole beside left ear\", \"Tattoo on right wrist, name 'Durga'\"], \"clothes\": \"White saree, Red saree\", \"items\": \"Steel kada\", \"condition\": \"Cannot hear\"}",
+  "seconds": 13.6
+ },
+ "H002": {
+  "text": "{\"name\": \"Unknown\", \"sex\": \"Female\", \"age\": \"75 yrs\", \"place\": \"Rampur\", \"date\": \"13/12/2026\", \"marks\": \"Red birthmark on left cheek, Dark mole beside left ear\", \"clothes\": \"Green saree, Red saree\", \"items\": \"Steel kada\", \"condition\": \"Cannot hear\"}",
+  "seconds": 12.3
+ },
+ "H003": {
+  "text": "{\"name\": \"Unknown\", \"sex\": \"Male\", \"age\": \"12 yrs\", \"place\": \"Near bus stand\", \"date\": \"28/11/2026\", \"marks\": \"Red birthmark on right cheek, cloudy right eye, cataract\", \"clothes\": \"Blue shirt, Black pant\", \"items\": \"None\", \"condition\": \"Does not speak\"}",
+  "seconds": 12.6
+ },
+ "H004": {
+  "text": "{\"name\": \"अज्ञात\", \"sex\": \"NOT GIVEN\", \"age\": \"73\", \"place\": \"महिला\", \"date\": \"03/09/2026\", \"marks\": \"NOT GIVEN\", \"clothes\": \"लाल साड़ी, सफेद साड़ी\", \"items\": \"बस अड्डे के पास\", \"condition\": \"कुछ नहीं\"}",
+  "seconds": 14.6
+ },
+ "H005": {
+  "text": "{\"name\": \"Unknown\", \"sex\": \"Female\", \"age\": \"86 yrs\", \"place\": \"Railway station\", \"date\": \"07/12/2026\", \"marks\": \"Cloudy left eye, cataract, Lumps on left foot\", \"clothes\": \"Yellow salwar, Green saree\", \"items\": \"None\", \"condition\": \"None\"}",
+  "seconds": 10.9
+ },
+ "H006": {
+  "text": "{\"name\": \"Unknown\", \"sex\": \"Male\", \"age\": \"68 yrs\", \"place\": \"Near bus stand\", \"date\": \"24/09/2026\", \"marks\": \"Hot oil burn, right arm\", \"clothes\": \"Black pant, White dhoti\", \"items\": \"None\", \"condition\": \"None\"}",
+  "seconds": 10.3
+ },
+ "H008": {
+  "text": "{\"name\": \"Unknown\", \"sex\": \"Female\", \"age\": \"60 yrs\", \"place\": \"Near bus stand\", \"date\": \"01/10/2026\", \"marks\": \"Dark mole beside right ear, Healed wound above right eye, Hot oil burn, left arm\", \"clothes\": \"Yellow salwar, Green saree\", \"items\": \"None\", \"condition\": \"Does not speak\"}",
+  "seconds": 13.9
+ },
+ "H007": {
+  "text": "```json\n{\n  \"name\": \"अज्ञात\",\n  \"sex\": \"पुरुष\",\n  \"age\": \"57 वर्ष\",\n  \"place\": \"लखनपुर\",\n  \"date\": \"30/09/2026\",\n  \"marks\": \"NOT GIVEN\",\n  \"clothes\": \"चेक लुंगी, सफेद कूती\",\n  \"items\": \"चाँदी की अंगूठी\",\n  \"condition\": \"बोल नहीं पाते\"\n}\n```",
+  "seconds": 17.9
+ },
+ "H009": {
+  "text": "```json\n{\n  \"name\": \"अज्ञात\",\n  \"sex\": \"NOT GIVEN\",\n  \"age\": \"82\",\n  \"place\": \"बस अड्डे के पास\",\n  \"date\": \"02/12/2026\",\n  \"marks\": \"NOT GIVEN\",\n  \"clothes\": \"NOT GIVEN\",\n  \"items\": \"NOT GIVEN\",\n  \"condition\": \"NOT GIVEN\"\n}\n```",
+  "seconds": 13.8
+ },
+ "H010": {
+  "text": "{\"name\": \"Unknown\", \"sex\": \"Male\", \"age\": \"71 yrs\", \"place\": \"Lakshmipur\", \"date\": \"15/11/2026\", \"marks\": \"Healed wound above right eye\", \"clothes\": \"Brown sweater, Blue shirt\", \"items\": \"None\", \"condition\": \"None\"}",
+  "seconds": 12.1
+ },
+ "H011": {
+  "text": "{\"name\": \"अज्ञात\", \"sex\": \"NOT GIVEN\", \"age\": \"59 years\", \"place\": \"NOT GIVEN\", \"date\": \"24/11/2026\", \"marks\": \"NOT GIVEN\", \"clothes\": \"NOT GIVEN\", \"items\": \"NOT GIVEN\", \"condition\": \"NOT GIVEN\"}",
+  "seconds": 11.8
+ },
+ "H012": {
+  "text": "{\"name\": \"Unknown\", \"sex\": \"Female\", \"age\": \"67 yrs\", \"place\": \"Near bus stand\", \"date\": \"28/09/2026\", \"marks\": [\"Left hand has 6 fingers\", \"Skin white in patches, left knee\"], \"clothes\": \"Pink nightie, Blue shawl\", \"items\": \"Rudraksha mala\", \"condition\": \"Does not speak\"}",
+  "seconds": 13.0
+ },
+ "H013": {
+  "text": "{\"name\": \"Unknown\", \"sex\": \"Male\", \"age\": \"60 yrs\", \"place\": \"Railway station\", \"date\": \"21/09/2026\", \"marks\": [\"Left hand has 6 fingers\", \"Surgery scar on right side of back\", \"Tattoo on right wrist, name 'Baba'\"], \"clothes\": \"White kurta, Check lungi\", \"items\": \"None\", \"condition\": \"Does not speak\"}",
+  "seconds": 13.9
+ },
+ "H014": {
+  "text": "{\"name\": \"Unknown\", \"sex\": \"Male\", \"age\": \"54 yrs\", \"place\": \"Devgaon\", \"date\": \"21/11/2026\", \"marks\": \"Skin white in patches, left knee, Hot oil burn, left arm, Cloudy right eye, cataract\", \"clothes\": \"Black pant, White dhoti\", \"items\": \"Black thread\", \"condition\": \"Memory loss\"}",
+  "seconds": 13.5
+ },
+ "H015": {
+  "text": "```json\n{\n  \"name\": \"अज्ञात\",\n  \"sex\": \"NOT GIVEN\",\n  \"age\": \"45 years\",\n  \"place\": \"Rampur\",\n  \"date\": \"10/12/2026\",\n  \"marks\": \"NOT GIVEN\",\n  \"clothes\": \"NOT GIVEN\",\n  \"items\": \"NOT GIVEN\",\n  \"condition\": \"NOT GIVEN\"\n}\n```",
+  "seconds": 13.0
+ },
+ "H016": {
+  "text": "```json\n{\n  \"name\": \"अज्ञात\",\n  \"sex\": \"NOT GIVEN\",\n  \"age\": \"27 years\",\n  \"place\": \"देवगाँव\",\n  \"date\": \"10/11/2026\",\n  \"marks\": \"NOT GIVEN\",\n  \"clothes\": \"NOT GIVEN\",\n  \"items\": \"NOT GIVEN\",\n  \"condition\": \"NOT GIVEN\"\n}\n```",
+  "seconds": 13.6
+ },
+ "H018": {
+  "text": "{\"name\": \"Unknown\", \"sex\": \"Male\", \"age\": \"51 yrs\", \"place\": \"Devgaon\", \"date\": \"03/10/2026\", \"marks\": \"Hot oil burn, left arm\", \"clothes\": \"White dhoti, Brown sweater\", \"items\": \"None\", \"condition\": \"Mentally ill\"}",
+  "seconds": 12.2
+ },
+ "H017": {
+  "text": "{\"name\": \"अज्ञात\", \"sex\": \"पुरुष\", \"age\": \"11 वर्ष\", \"place\": \"बस अड्डे के पास\", \"date\": \"10/12/2026\", \"marks\": \"कुछ नहीं\", \"clothes\": \"काला धागा\", \"items\": \"सफेद कूत्ती, भूरा स्केटर\", \"condition\": \"बाएँ कलाई पर 'अनीता' लिखा टेंडु, दाएँ बाजू तेल से जला हुआ\"}",
+  "seconds": 20.6
+ },
+ "H019": {
+  "text": "{\"name\": \"Unknown\", \"sex\": \"Male\", \"age\": \"59 yrs\", \"place\": \"Rampur\", \"date\": \"24/11/2026\", \"marks\": \"Top of a finger cut off on right hand\", \"clothes\": \"White dhoti, Check lungi\", \"items\": \"Amulet\", \"condition\": \"None\"}",
+  "seconds": 10.3
+ },
+ "H020": {
+  "text": "{\"name\": \"Unknown\", \"sex\": \"Male\", \"age\": \"40 yrs\", \"place\": \"Rampur\", \"date\": \"24/11/2026\", \"marks\": \"Surgery scar on right side of back, Tattoo on right wrist, name 'Baba'\", \"clothes\": \"White kurta, White dhoti\", \"items\": \"None\", \"condition\": \"None\"}",
+  "seconds": 10.8
+ },
+ "H021": {
+  "text": "{\"name\": \"Unknown\", \"sex\": \"Male\", \"age\": \"57 yrs\", \"place\": \"Railway station\", \"date\": \"03/12/2026\", \"marks\": \"Skin white in patches, left knee, Tattoo on left wrist, name 'Baba', Hole torn in left ear lobe\", \"clothes\": \"White kurta, Check lungi\", \"items\": \"None\", \"condition\": \"Does not speak\"}",
+  "seconds": 11.6
+ },
+ "H022": {
+  "text": "{\"name\": \"Unknown\", \"sex\": \"Male\", \"age\": \"73 yrs\", \"place\": \"Rampur\", \"date\": \"29/11/2026\", \"marks\": [\"Hole torn in left ear lobe\", \"Dark mole beside left ear\", \"Tattoo on left wrist, name 'Hari'\"], \"clothes\": \"White kurta, Blue shirt\", \"items\": \"Wrist watch\", \"condition\": \"Cannot hear\"}",
+  "seconds": 11.9
+ },
+ "H023": {
+  "text": "```json\n{\n  \"name\": \"अज्ञात\",\n  \"sex\": \"NOT GIVEN\",\n  \"age\": \"73 years\",\n  \"place\": \"Railway station\",\n  \"date\": \"18/09/2026\",\n  \"marks\": \"NOT GIVEN\",\n  \"clothes\": \"NOT GIVEN\",\n  \"items\": \"NOT GIVEN\",\n  \"condition\": \"NOT GIVEN\"\n}\n```",
+  "seconds": 11.4
+ },
+ "H024": {
+  "text": "```json\n{\n  \"name\": \"अज्ञात\",\n  \"sex\": \"हाथ घड़ी\",\n  \"age\": \"54 वर्ष\",\n  \"place\": \"लखनपुर\",\n  \"date\": \"22/10/2026\",\n  \"marks\": \"NOT GIVEN\",\n  \"clothes\": \"गुलाबी मैंक्सी, हरी साड़ी\",\n  \"items\": \"बाएँ हाथ की एक उंगली का सिरा कटा, दाएँ कान के पास काला तिल\",\n  \"condition\": \"कुछ नहीं\"\n}\n```",
+  "seconds": 21.9
+ },
+ "H025": {
+  "text": "{\"name\": \"अज्ञात\", \"sex\": \"महिला\", \"age\": \"36 वर्ष\", \"place\": \"बस अड्डे के पास\", \"date\": \"28/10/2026\", \"marks\": \"कुछ नहीं\", \"clothes\": \"हरी साड़ी, पीली सलवार\", \"items\": \"चश्मा\", \"condition\": \"बाएँ कान के पास काला तिल, बाएँ गल पर जन्म से लाल निशान, दाएँ हाथ में 6 उगलियाँ\"}",
+  "seconds": 22.9
+ },
+ "H027": {
+  "text": "{\"name\": \"Unknown\", \"sex\": \"Male\", \"age\": \"59 yrs\", \"place\": \"Near bus stand\", \"date\": \"23/11/2026\", \"marks\": \"Hot oil burn, right arm\", \"clothes\": \"White kurta, Brown sweater\", \"items\": \"None\", \"condition\": \"Memory loss\"}",
+  "seconds": 12.0
+ },
+ "H026": {
+  "text": "```json\n{\n  \"name\": \"अज्ञात\",\n  \"sex\": \"महिला\",\n  \"age\": \"19 वर्ष\",\n  \"place\": \"बस अड्डे के पास\",\n  \"date\": \"24/11/2026\",\n  \"marks\": \"दाएं पाँव से लंगड़ाते हैं\",\n  \"clothes\": \"हरी साड़ी, लाल साड़ी\",\n  \"items\": \"काला धागा\",\n  \"condition\": \"भूलने की बीमारी\"\n}\n```",
+  "seconds": 18.5
+ },
+ "H028": {
+  "text": "{\"name\": \"अज्ञात\", \"sex\": \"NOT GIVEN\", \"age\": \"34 years\", \"place\": \"Rampur\", \"date\": \"16/10/2026\", \"marks\": \"NOT GIVEN\", \"clothes\": \"NOT GIVEN\", \"items\": \"NOT GIVEN\", \"condition\": \"NOT GIVEN\"}",
+  "seconds": 10.7
+ },
+ "H029": {
+  "text": "{\"name\": \"Unknown\", \"sex\": \"Female\", \"age\": \"52 yrs\", \"place\": \"Lakshmipur\", \"date\": \"18/10/2026\", \"marks\": \"Healed wound above left eye\", \"clothes\": \"Pink nightie, Red saree\", \"items\": \"Rudraksha mala\", \"condition\": \"Memory loss\"}",
+  "seconds": 11.0
+ },
+ "H030": {
+  "text": "{\"name\": \"Unknown\", \"sex\": \"Male\", \"age\": \"32 yrs\", \"place\": \"Rampur\", \"date\": \"26/11/2026\", \"marks\": \"Skin white in patches, left knee, Red birthmark on right cheek\", \"clothes\": \"White dhoti, White kurta\", \"items\": \"None\"}",
+  "seconds": 10.8
+ },
+ "H031": {
+  "text": "{\"name\": \"Unknown\", \"sex\": \"Male\", \"age\": \"15 yrs\", \"place\": \"Rampur\", \"date\": \"10/12/2026\", \"marks\": \"Tattoo on left wrist, name 'Hari', Hole torn in left ear lobe, Dark mole beside left ear\", \"clothes\": \"Black pant, Check lungi\", \"items\": \"None\", \"condition\": \"None\"}",
+  "seconds": 11.6
+ },
+ "H032": {
+  "text": "{\"name\": \"Unknown\", \"sex\": \"Male\", \"age\": \"39 yrs\", \"place\": \"Lakshmipur\", \"date\": \"13/11/2026\", \"marks\": \"Lumps on right foot, cloudy right eye, cataract\", \"clothes\": \"Black pant\", \"items\": \"Check lungi\", \"condition\": \"Cannot hear\"}",
+  "seconds": 10.5
+ },
+ "H033": {
+  "text": "{\"name\": \"Unknown\", \"sex\": \"Male\", \"age\": \"17 yrs\", \"place\": \"Rampur\", \"date\": \"05/10/2026\", \"marks\": \"Right hand has 6 fingers\", \"clothes\": \"Brown sweater, White dhoti\", \"items\": \"Steel kada\", \"condition\": \"None\"}",
+  "seconds": 10.0
+ },
+ "H034": {
+  "text": "```json\n{\n  \"name\": \"अज्ञात\",\n  \"sex\": \"NOT GIVEN\",\n  \"age\": \"50 years\",\n  \"place\": \"Railway station\",\n  \"date\": \"02/12/2026\",\n  \"marks\": \"NOT GIVEN\",\n  \"clothes\": \"NOT GIVEN\",\n  \"items\": \"NOT GIVEN\",\n  \"condition\": \"NOT GIVEN\"\n}\n```",
+  "seconds": 12.3
+ },
+ "H035": {
+  "text": "{\"name\": \"Unknown\", \"sex\": \"Male\", \"age\": \"21 yrs\", \"place\": \"Lakshmipur\", \"date\": \"12/11/2026\", \"marks\": [\"Healed wound above left eye\", \"Skin white in patches, left knee\", \"Dark mole beside right ear\"], \"clothes\": \"White dhoti\", \"items\": \"Check lungi\", \"condition\": \"Memory loss\"}",
+  "seconds": 12.2
+ },
+ "H036": {
+  "text": "{\"name\": \"Unknown\", \"sex\": \"Male\", \"age\": \"50 yrs\", \"place\": \"Railway station\", \"date\": \"26/09/2026\", \"marks\": \"Hot oil burn, right arm, Lumps on right foot\", \"clothes\": \"White kurta, Brown sweater\", \"items\": \"Rudraksha mala\", \"condition\": \"Cannot hear\"}",
+  "seconds": 11.4
+ },
+ "H037": {
+  "text": "{\"name\": \"Unknown\", \"sex\": \"Male\", \"age\": \"40 yrs\", \"place\": \"Devgaon\", \"date\": \"05/11/2026\", \"marks\": \"Healed wound above left eye, Hot oil burn, right arm\", \"clothes\": \"Brown sweater, White kurta\", \"items\": \"Black thread\", \"condition\": \"None\"}",
+  "seconds": 11.1
+ },
+ "H039": {
+  "text": "{\"name\": \"Unknown\", \"sex\": \"Female\", \"age\": \"10 yrs\", \"place\": \"Devgaon\", \"date\": \"01/10/2026\", \"marks\": \"Top of a finger cut off on left hand\", \"clothes\": \"Blue shawl, Red saree\", \"items\": \"Steel kada\", \"condition\": \"Mentally ill\"}",
+  "seconds": 13.1
+ },
+ "H038": {
+  "text": "```json\n{\n  \"name\": \"अज्ञात\",\n  \"sex\": \"पुरुष\",\n  \"age\": \"16 वर्ष\",\n  \"place\": \"बस अड्डे के पास\",\n  \"date\": \"28/11/2026\",\n  \"marks\": \"NOT GIVEN\",\n  \"clothes\": \"काली पेंट, भूरा स्केटर\",\n  \"items\": \"काला धागा\",\n  \"condition\": \"मानसिक रोग\"\n}\n```",
+  "seconds": 17.3
+ },
+ "H040": {
+  "text": "{\"name\": \"Unknown\", \"sex\": \"Male\", \"age\": \"40 yrs\", \"place\": \"Railway station\", \"date\": \"30/09/2026\", \"marks\": \"Surgery scar on right side of back, Skin white in patches, left knee\", \"clothes\": \"Blue shirt, Black pant\", \"items\": \"Silver ring\", \"condition\": \"Does not speak\"}",
+  "seconds": 9.1
+ }
+}
