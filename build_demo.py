@@ -1,6 +1,6 @@
-"""Makes one self-contained page that replays real Patram results: python3 build_demo.py [test1|test2]"""
-import base64, html, io, json, pathlib, re, sys
-from PIL import Image
+"""Builds index.html, the website that replays real Patram results without a GPU.
+  python3 build_demo.py [copies.json] [output.html]"""
+import json, pathlib, re, sys
 from reader import read; from matcher import Matcher
 def point(s):
     m = re.match(r"(.*?)  \[patient: (.*) \| report: (.*)\]$", s, re.S); return dict(t=m[1], p=m[2], r=m[3]) if m else dict(t=s)
@@ -12,20 +12,20 @@ def tidy(x):
         q, w = x["t"].rsplit(": not mentioned for the ", 1); return dict(t="Mark found on one page only", **({"p": q} if w == "report" else {"r": q}))
     if x["t"].startswith("both: "): x["t"] = "both: " + NICE.get(x["t"][6:], x["t"][6:])
     return x
-if __name__ == "__main__":
-    R = pathlib.Path(__file__).parent; which = sys.argv[1] if len(sys.argv) > 1 else "test1"
-    if which == "test1":
-        t = (R/"results/test1_patram_output.txt").read_text(encoding="utf-8"); copies = {m[1]: m[2].strip() for m in re.finditer(r"^--- (\w\d) .*?\n.*?^\[copy\] (.*?)(?=^--- |\Z)", t, re.S | re.M)}; folder = R/"papers"
-    else: copies = json.loads((R/"results/test2_results.json").read_text(encoding="utf-8"))["copies"]; folder = R/"test2"
-    facts = {k: read(v) for k, v in copies.items()}; M = Matcher({k: f for k, f in facts.items() if k[0] == "M"})
-    def pic(k):
-        im = Image.open(folder/f"{k}.jpg").convert("RGB"); w, h = im.size; im = im.crop((0, 0, w, int(h * .72))); im.thumbnail((820, 820)); b = io.BytesIO(); im.save(b, "JPEG", quality=68); return "data:image/jpeg;base64," + base64.b64encode(b.getvalue()).decode()
+def build(copies, papers, truth, questions, summary):
+    from ask import Library
+    facts = {k: read(v) for k, v in copies.items()}; M = Matcher({k: f for k, f in facts.items() if k[0] == "M"}); lib = Library(copies)
     def card(k):
-        f = facts[k]; return dict(id=k, name=f["name"], sex=f["sex"] or "sex not read", age=f["age"], place=f["place"], date=f["date"].strftime("%d %b %Y") if f["date"] else "", copy=re.sub(r"<br/?>", " ", re.sub(r"</t[dh]>\s*<t[dh][^>]*>", ": ", copies[k])).replace("</tr>", "\n"))
-    D = dict(patients=[], cards={}, n=len(M.r))
-    for h in sorted(k for k in facts if k[0] == "H"):
-        r = M.search(facts[h]); D["patients"].append(dict(id=h, verdict=r["verdict"], best=[dict(id=b["report"], score=b["score"], yes=[tidy(point(x)) for x in b["why"]], no=[tidy(point(x)) for x in b["against"]]) for b in r["best"] if b["score"] > 0]))
-    use = {p["id"] for p in D["patients"]} | {b["id"] for p in D["patients"] for b in p["best"]}
-    for k in use: D["cards"][k] = dict(card(k), img=pic(k)); D["cards"][k]["copy"] = re.sub(r"<[^>]+>", "", D["cards"][k]["copy"]).strip()
-    page = (R/"demo_template.html").read_text(encoding="utf-8").replace("/*DATA*/", json.dumps(D, ensure_ascii=False).replace("</", "<\\/"))
-    (R/"pehchaan_demo.html").write_text(page, encoding="utf-8"); print("pehchaan_demo.html", round(len(page) / 1e6, 1), "MB,", len(D["patients"]), "patients")
+        f = facts[k]; t = re.sub(r"<br ?/?>", " ", re.sub(r"</t[dh]>\s*<t[dh][^>]*>", ": ", copies[k])).replace("</tr>", "\n"); return dict(name=f["name"], sex=f["sex"] or "sex not read", age=f["age"], lang=papers[k]["lang"], date=f["date"].strftime("%d %b %Y") if f["date"] else "", copy=re.sub(r"\n\s*\n+", "\n", re.sub(r"<[^>]+>", "", t)).strip())
+    P = []
+    for h in sorted(truth):
+        r = M.search(facts[h]); best = [dict(id=b["report"], yes=[tidy(point(x)) for x in b["why"]], no=[tidy(point(x)) for x in b["against"]]) for b in r["best"] if b["score"] > 0]; P.append(dict(id=h, verdict=r["verdict"], truth=truth[h], best=best[:1] if r["verdict"] == "SHOW TO OFFICER" else best))
+    other = lambda p: bool(p["best"]) and papers[p["id"]]["lang"] != papers[p["best"][0]["id"]]["lang"]; order = ["SHOW TO OFFICER", "UNSURE, SHOW THE TOP FEW", "NO GOOD MATCH"]
+    P.sort(key=lambda p: (order.index(p["verdict"]), not other(p), p["id"]))          # pairs in two languages first
+    Q = []
+    for q in questions: a = lib.ask(q["q"], limit=999); Q.append(dict(q=q["q"], right=q["pages"], pages=[dict(id=x["page"], quote=x["quote"]) for x in a["pages"]]))
+    return dict(patients=P, questions=Q, cards={k: card(k) for k in copies}, n=len(M.r), summary=summary)
+if __name__ == "__main__":
+    R = pathlib.Path(__file__).parent.resolve(); src = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else R/"results/patram/test2_copies.json"; out = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else R/"index.html"; load = lambda f: json.loads(pathlib.Path(f).read_text(encoding="utf-8"))
+    d = load(R/"test2/papers.json"); c = {k: v["text"] if isinstance(v, dict) else v for k, v in load(src).items()}; D = build({k: c.get(k, "") for k in d["papers"]}, d["papers"], d["truth"], load(R/"test2/questions.json"), load(R/"results/summary.json"))
+    page = (R/"demo_template.html").read_text(encoding="utf-8").replace("/*DATA*/", json.dumps(D, ensure_ascii=False).replace("</", "<\\/")); out.write_text(page, encoding="utf-8"); print(out.name, round(len(page) / 1e6, 2), "MB,", len(D["patients"]), "patients,", len(D["questions"]), "questions")

@@ -8,7 +8,8 @@ from concurrent.futures import ThreadPoolExecutor
 from difflib import SequenceMatcher
 from reader import fold
 SHA = "72c361615a906606a9e2b5876ffd130e1a33f0f3"; BASE = f"https://huggingface.co/datasets/Mausul/bafco/resolve/{SHA}/bafco_kie/"; PER_LANGUAGE = 30; SEED = 11; LONG_SIDE = 1600
-FOUND = 0.6          # when less of the question than this is on the best page, answer "not found"
+WINDOW = 1.0          # both settings were chosen on practice pages by tune_search.py, before looking at the test pages
+FOUND = 0.75         # when less of the question than this is on the best page, answer "not found"
 def get(path, to):
     to = pathlib.Path(to)
     if not to.exists():
@@ -20,16 +21,18 @@ def picture(p):
     im = Image.open(get(p["path"], p["file"])).convert("RGB")
     if max(im.size) > LONG_SIDE: im.thumbnail((LONG_SIDE, LONG_SIDE), Image.LANCZOS)          # the same size for every reader
     return im
-def pages(folder="bafco"):
-    """30 Bangla and 30 English pages, picked at random from pages with at least five marked field names."""
+def pages(folder="bafco", practice=False):
+    """30 Bangla and 30 English pages, picked at random from pages with at least five marked field names.
+    practice: the next 30 of each, from forms that are not in the test, for choosing settings."""
     out = {}
     for lang in ("bn", "en"):
         pool = []
         for f in json.loads(get(f"{lang}_annotations.json", f"{folder}/{lang}.json").read_text(encoding="utf-8")):
             for p in f["annotations"]:
                 names = list(dict.fromkeys(a["key_text"].strip() for a in p["annotations"] if a.get("key_type") == "Key" and len(clean(a.get("key_text") or "")) >= 4))
-                if len(names) >= 5 and p["page"] < len(f["local_images"]): pool.append((f"{lang}{f['id']}p{p['page'] + 1}", f["local_images"][p["page"]], names))
-        random.Random(SEED).shuffle(pool); out.update({k: dict(lang=lang, path=i, names=n, file=f"{folder}/{k}.jpg") for k, i, n in pool[:PER_LANGUAGE]})
+                if len(names) >= 5 and p["page"] < len(f["local_images"]): pool.append((f"{lang}{f['id']}p{p['page'] + 1}", f["local_images"][p["page"]], names, f["id"]))
+        random.Random(SEED).shuffle(pool); test = pool[:PER_LANGUAGE]; used = {x[3] for x in test}; pick = [x for x in pool if x[3] not in used][:PER_LANGUAGE] if practice else test
+        out.update({k: dict(lang=lang, path=i, names=n, file=f"{folder}/{k}.jpg") for k, i, n, _ in pick})
     with ThreadPoolExecutor(8) as ex: list(ex.map(lambda p: get(p["path"], p["file"]), out.values()))
     return out
 def inside(value, text):
@@ -44,14 +47,34 @@ def inside(value, text):
     return False
 grams = lambda s: Counter(s[i:i + 3] for i in range(max(1, len(s) - 2)))
 class Pages:
-    """Search by groups of three letters, so one misread letter does not lose a page. Gives each page the share of the question found on it."""
-    def __init__(self, texts):
-        self.g = {k: grams(f" {t} ") for k, t in texts.items()}; df = Counter(x for g in self.g.values() for x in g); n = len(self.g); self.w = lambda x: math.log(1 + n / (df[x] + .5))
-    def ask(self, q, without=None):
-        g = grams(f" {q} "); total = sum(self.w(x) for x in g); return max((sum(self.w(x) for x in g if x in p) / total, k) for k, p in self.g.items() if k != without)
+    """Search by groups of three letters, so one misread letter does not lose a page. A page's score is the share of the question found
+    together in one stretch of text. window: length of that stretch, as a multiple of the question; None counts matches anywhere on the page."""
+    def __init__(self, texts, window=WINDOW):
+        self.window = window; self.at = {}; df = Counter()
+        for k, t in texts.items():
+            t = f" {t} "; self.at[k] = d = {}
+            for i in range(max(1, len(t) - 2)): d.setdefault(t[i:i + 3], []).append(i)
+            df.update(d.keys())
+        n = len(self.at); self.w = lambda x: math.log(1 + n / (df[x] + .5))
+    def share(self, g, size, at):
+        hit = [x for x in g if x in at]
+        if not self.window: return sum(g[x] for x in hit)
+        spots = sorted((i, x) for x in hit for i in at[x]); inside_now = Counter(); best = now = 0.0; left = 0
+        for i, x in spots:
+            if not inside_now[x]: now += g[x]
+            inside_now[x] += 1
+            while spots[left][0] < i - size:
+                y = spots[left][1]; inside_now[y] -= 1; left += 1
+                if not inside_now[y]: now -= g[y]
+            best = max(best, now)
+        return best
+    def rank(self, q, without=None):
+        """Every page with its share of the question, best first."""
+        g = {x: self.w(x) for x in grams(f" {q} ")}; total = sum(g.values()); size = len(q) * (self.window or 1); return sorted(((self.share(g, size, d) / total, k) for k, d in self.at.items() if k != without), reverse=True)
+    def ask(self, q, without=None): return self.rank(q, without)[0]
     def near(self, q):
         """Every page about as good as the best one, or none when even the best holds too little of the question."""
-        g = grams(f" {q} "); total = sum(self.w(x) for x in g); r = sorted(((sum(self.w(x) for x in g if x in p) / total, k) for k, p in self.g.items()), reverse=True); return [k for s, k in r if s >= max(FOUND, r[0][0] - 0.1)]
+        r = self.rank(q); return [k for s, k in r if s >= max(FOUND, r[0][0] - 0.1)]
 def questions(P):
     """Field names marked on exactly one of the pages: 'which form asks for this?' The answer is a page."""
     N = {k: [clean(n) for n in p["names"]] for k, p in P.items()}; out = []

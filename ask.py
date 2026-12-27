@@ -8,9 +8,13 @@ WORDS = re.compile(r"[^\W\d_][\w\u0900-\u097f\u0980-\u09ff]*")
 QUESTION_WORDS = set("""who whose this these which what where when is was has have had a an the on in of with person patient report reports page pages missing found any there anyone someone name named wearing wore and or for does did do are called man woman find show me
 कौन किस किसके किसकी कौनसा कौनसी कहाँ क्या है हैं था थी पर में के की का को से साथ मरीज़ मरीज रिपोर्ट पेज लापता नाम वाला वाली पहने हुए और कोई व्यक्ति किसने उसका
 কে কার কোন কোথায় কি আছে ছিল রোগী রিপোর্ট পাতা নিখোঁজ নাম পরা এবং ও কোনো ব্যক্তি এর""".split())
+QUOTED = re.compile(r"['‘’\"“”]([^'‘’\"“”]{2,30})['‘’\"“”]")
 def asked(q):
     """What the question is about, in the same terms as the pages."""
-    marks = get_marks(q); clothes = get_clothes(q); t = tokens(q); mark_words = marks and marks[0]["quote"]
+    marks = get_marks(q); written = QUOTED.findall(q)
+    for m in marks:
+        if m["kind"] == "tattoo" and not m["word"] and written: m["word"] = written[0].strip()          # tattoo on left wrist, name 'Hari'
+    clothes = get_clothes(q); t = tokens(q); mark_words = marks and marks[0]["quote"]
     sex = find([x for x in t if len(x) > 1], SEX); age = [int(x) for x in t if x.isdigit() and 5 <= int(x) < 115]
     items = [i for i in find(t, ITEMS) if not (i == "ring" and "earring" in t)]; cond = find(t, CONDITION)
     known = lambda w: any(find(tokens(w), x) for x in (MARKS, PARTS, SIDES, CLOTHES, COLOURS, ITEMS, CONDITION, SEX))
@@ -21,9 +25,10 @@ def same_mark(a, b):
     if a["kind"] != b["kind"] or (not finger and a["part"] and b["part"] and a["part"] != b["part"] and not {a["part"], b["part"]} <= ARM): return False
     if a["part"] and not b["part"] and not finger: return False
     if a["side"] and a["side"] != b["side"]: return False
-    return not a["word"] or bool(b["word"]) and skeleton(a["word"]) == skeleton(b["word"])
+    if not a["word"]: return True
+    want = skeleton(a["word"]); return skeleton(b["word"]) == want if b["word"] else want in {skeleton(x) for x in WORDS.findall(b["quote"])}
 class Library:
-    def __init__(self, copies): self.copies = copies; self.facts = {k: read(v) for k, v in copies.items()}; self.search = Pages({k: clean(v) for k, v in copies.items()}); self.names = {skeleton(x) for f in self.facts.values() for x in WORDS.findall(f["name"])}
+    def __init__(self, copies, facts=None): self.copies = copies; self.facts = facts or {k: read(v) for k, v in copies.items()}; self.search = Pages({k: clean(v) for k, v in copies.items()}); self.names = {skeleton(x) for f in self.facts.values() for x in WORDS.findall(f["name"])}
     def fits(self, w, f):
         """The quotes that prove each thing asked, or None when something asked is not on the page."""
         proof = []
