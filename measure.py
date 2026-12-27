@@ -27,7 +27,13 @@ def compare(papers, truth, top, ours):
         if name != ours and "Perfect" not in name:
             won, lost, p = out[name]["paired"] = paired(right[ours], r)
             said = f"Pehchaan alone right {won}, other alone right {lost}, p = {p:.4f}"
-        print(f"   {name:58} {s:>2}/{sum(same)}            {d:>2}/{len(same) - sum(same)}           {said}")
+        print(f"   {name:58} {s:>2}/{sum(same)}            {d:>2}/{len(same) - sum(same)}           {said}".rstrip())
+    bengali = [2 in (papers[h]["lang"], papers[truth[h]]["lang"]) for h in known]
+    print("   One of the two papers in Bengali, or neither:")
+    for name, r in right.items():
+        w, o = sum(a for a, b in zip(r, bengali) if b), sum(a for a, b in zip(r, bengali) if not b)
+        out[name]["with_bengali"], out[name]["without_bengali"] = [w, sum(bengali)], [o, len(known) - sum(bengali)]
+        print(f"   {name:58} {w:>2}/{sum(bengali)} with     {o:>2}/{len(known) - sum(bengali)} without")
     return out
 
 
