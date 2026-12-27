@@ -30,8 +30,12 @@ class Patram:
             import torch
             if not torch.cuda.is_available(): raise SystemExit("Patram needs a GPU. Without one, run: python3 run_all.py --replay")
             readers = [load_one(i) for i in range(torch.cuda.device_count())]
-        self.readers = readers; self.mode = getattr(readers[0], "mode", "?"); print("Patram is ready on", len(readers), "GPU(s),", self.mode)
-    def read(self, image, prompt=COPY, limit=1500): return self.readers[0](image, prompt, limit)
+        self.readers = readers; self.free = Queue(); [self.free.put(r) for r in readers]; self.mode = getattr(readers[0], "mode", "?"); print("Patram is ready on", len(readers), "GPU(s),", self.mode)
+    def read(self, image, prompt=COPY, limit=1500):
+        """One page, on whichever GPU is free. Safe to call from several people's requests at once."""
+        r = self.free.get()
+        try: return r(image, prompt, limit)
+        finally: self.free.put(r)
     def read_many(self, pictures, file, prompt=COPY, limit=700):
         """pictures: name -> a function that opens the picture. Returns name -> text."""
         file = pathlib.Path(file); done = json.loads(file.read_text(encoding="utf-8")) if file.exists() else {}; q = Queue(); lock = Lock(); bad = []; start = time.time()

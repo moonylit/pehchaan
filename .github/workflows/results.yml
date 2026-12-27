@@ -1,0 +1,21 @@
+name: Results repeat
+# Scores the saved Patram text on a clean machine, with nothing installed, and checks that every number is still the one we report.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Every result, without a GPU
+        run: python3 run_all.py --replay | tee output.txt
+      - name: Same as results/final_output.txt
+        run: diff results/final_output.txt output.txt
+      - name: README, write-up and website say the same numbers
+        run: python3 test_numbers.py

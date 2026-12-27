@@ -7,3 +7,4 @@ bitsandbytes
 sentence-transformers
 gradio==5.49.1
 pillow
+pypdfium2

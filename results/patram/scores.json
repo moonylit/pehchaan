@@ -1,0 +1,1733 @@
+{
+ "copied": {
+  "English": [
+   365,
+   368
+  ],
+  "Hindi": [
+   268,
+   312
+  ],
+  "Bengali": [
+   165,
+   280
+  ]
+ },
+ "one_step_no_marks": {
+  "English": [
+   0,
+   46
+  ],
+  "Hindi": [
+   36,
+   39
+  ],
+  "Bengali": [
+   23,
+   35
+  ]
+ },
+ "matches": {
+  "H001": {
+   "verdict": "SHOW TO OFFICER",
+   "best": [
+    {
+     "report": "M071",
+     "score": 12.28,
+     "why": [
+      "age fits: 67 and 65",
+      "right side, tattoo on wrist  [patient: Tattoo on right wrist | report: Tattoo on right wrist]",
+      "left side, mole on ear  [patient: Dark mole beside left ear | report: <i>Dark mole beside left ear]"
+     ],
+     "against": [
+      "CHECK THE PAGE of the report, this was not understood: name 'Durga'</i>"
+     ]
+    },
+    {
+     "report": "M079",
+     "score": 4.29,
+     "why": [
+      "age fits: 67 and 60",
+      "left side, mole on ear  [patient: Dark mole beside left ear | report: बाएँ कान के पास काला तिल]"
+     ],
+     "against": [
+      "Top of a finger cut off on right hand: not mentioned for the report",
+      "Tattoo on right wrist: not mentioned for the report"
+     ]
+    },
+    {
+     "report": "M068",
+     "score": 4.02,
+     "why": [
+      "age fits: 67 and 73",
+      "left side, mole on ear  [patient: Dark mole beside left ear | report: बाएँ कान के पास काला तिल]",
+      "both have: kada",
+      "both: deaf",
+      "clothes: white saree"
+     ],
+     "against": [
+      "patient was found on 2026-10-10, before this person went missing on 2026-11-16",
+      "Tattoo on right wrist: not mentioned for the report",
+      "CHECK THE PAGE of the report, this was not understood: बाएँ कान की ली फटी हुई",
+      "CHECK THE PAGE of the patient, this was not understood: name 'Durga'"
+     ]
+    }
+   ]
+  },
+  "H002": {
+   "verdict": "SHOW TO OFFICER",
+   "best": [
+    {
+     "report": "M068",
+     "score": 15.41,
+     "why": [
+      "age fits: 75 and 73",
+      "left side, birthmark on cheek  [patient: Red birthmark on left cheek | report: बाएँ गाल पर जन्म से लाल निशान]",
+      "left side, mole on ear  [patient: Dark mole beside left ear | report: बाएँ कान के पास काला तिल]",
+      "both have: kada",
+      "both: deaf"
+     ],
+     "against": []
+    },
+    {
+     "report": "M071",
+     "score": 4.88,
+     "why": [
+      "age fits: 75 and 65",
+      "left side, mole on ear  [patient: Dark mole beside left ear | report: <i>Dark mole beside left ear]"
+     ],
+     "against": [
+      "CHECK THE PAGE of the report, this was not understood: name 'Durga'</i>",
+      "Tattoo on right wrist: not mentioned for the patient"
+     ]
+    },
+    {
+     "report": "M062",
+     "score": 4.82,
+     "why": [
+      "left side, birthmark on cheek  [patient: Red birthmark on left cheek | report: Red birthmark on left cheek]",
+      "left side, mole on ear  [patient: Dark mole beside left ear | report: Dark mole beside left ear]",
+      "clothes: green saree"
+     ],
+     "against": [
+      "age is far apart: 75 and 38",
+      "Right hand has 6 fingers: not mentioned for the patient"
+     ]
+    }
+   ]
+  },
+  "H003": {
+   "verdict": "NO GOOD MATCH",
+   "best": [
+    {
+     "report": "M055",
+     "score": 3.48,
+     "why": [
+      "age fits: 12 and 16",
+      "cataract on eye  [patient: cataract | report: मोतियाबिंद, दाँई आँख]",
+      "both: mute"
+     ],
+     "against": [
+      "Red birthmark on right cheek: not mentioned for the report"
+     ]
+    },
+    {
+     "report": "M051",
+     "score": 2.27,
+     "why": [
+      "right side, birthmark  [patient: Red birthmark on right cheek | report: दाएँ गल पर जन्म से लाल निशान]"
+     ],
+     "against": [
+      "age is far apart: 12 and 19",
+      "cataract: not mentioned for the report",
+      "CHECK THE PAGE of the patient, this was not understood: cloudy right eye"
+     ]
+    },
+    {
+     "report": "M028",
+     "score": 1.11,
+     "why": [
+      "age fits: 12 and 14"
+     ],
+     "against": [
+      "CHECK THE PAGE of the report, this was not understood: বো কানের লতি হুঁড়া; বো কানের পাশে কালো টিল; বো কবড়িতে 'হরি' নামের টাকুড়ি"
+     ]
+    }
+   ]
+  },
+  "H004": {
+   "verdict": "SHOW TO OFFICER",
+   "best": [
+    {
+     "report": "M057",
+     "score": 6.38,
+     "why": [
+      "age fits: 73 and 71",
+      "limp on foot  [patient: दाएँ पाँव से लंगडाते हैं | report: ভান পায়ে শুঁডিয়ে চলেন]",
+      "clothes: red saree"
+     ],
+     "against": [
+      "CHECK THE PAGE of the report, this was not understood: বী চোথের উপরে পূরণে ফকত; ভান হাতে ওটি আড়ুল"
+     ]
+    },
+    {
+     "report": "M054",
+     "score": 1.8,
+     "why": [
+      "age fits: 73 and 73",
+      "clothes: red saree"
+     ],
+     "against": [
+      "CHECK THE PAGE of the report, this was not understood: ডান কোথের উপরে পূরনো স্কট"
+     ]
+    },
+    {
+     "report": "M064",
+     "score": 0.76,
+     "why": [
+      "age fits: 73 and 72",
+      "clothes: red saree"
+     ],
+     "against": [
+      "दाएँ पाँव से लंगडाते हैं: not mentioned for the report",
+      "CHECK THE PAGE of the report, this was not understood: ডান হাতে ওটি আডুল",
+      "CHECK THE PAGE of the patient, this was not understood: बाएँ आँख के ऊपर धाव का निशान"
+     ]
+    }
+   ]
+  },
+  "H005": {
+   "verdict": "NO GOOD MATCH",
+   "best": [
+    {
+     "report": "M052",
+     "score": 4.33,
+     "why": [
+      "age fits: 86 and 80",
+      "left side, cataract  [patient: cataract, Lumps on left foot | report: ছানি, বাঁ চোথ]"
+     ],
+     "against": []
+    },
+    {
+     "report": "M069",
+     "score": 1.22,
+     "why": [
+      "age fits: 86 and 84",
+      "clothes: green saree",
+      "clothes: yellow salwar"
+     ],
+     "against": [
+      "cataract, Lumps on left foot: not mentioned for the report",
+      "CHECK THE PAGE of the patient, this was not understood: Cloudy left eye"
+     ]
+    },
+    {
+     "report": "M025",
+     "score": 0.72,
+     "why": [
+      "age fits: 86 and 88",
+      "clothes: yellow salwar"
+     ],
+     "against": [
+      "cataract, Lumps on left foot: not mentioned for the report",
+      "CHECK THE PAGE of the patient, this was not understood: Cloudy left eye"
+     ]
+    }
+   ]
+  },
+  "H006": {
+   "verdict": "UNSURE, SHOW THE TOP FEW",
+   "best": [
+    {
+     "report": "M024",
+     "score": 7.52,
+     "why": [
+      "age fits: 68 and 72",
+      "right side, burn on arm  [patient: Hot oil burn, right arm | report: Hot oil burn, right arm]"
+     ],
+     "against": []
+    },
+    {
+     "report": "M029",
+     "score": 7.24,
+     "why": [
+      "age fits: 68 and 58",
+      "right side, burn on arm  [patient: Hot oil burn, right arm | report: </b> Hot oil burn, right arm]"
+     ],
+     "against": []
+    },
+    {
+     "report": "M001",
+     "score": 4.08,
+     "why": [
+      "age fits: 68 and 76",
+      "right side, burn  [patient: Hot oil burn, right arm | report: ডান বাহ গরম তেলে পোড়া]"
+     ],
+     "against": []
+    }
+   ]
+  },
+  "H007": {
+   "verdict": "NO GOOD MATCH",
+   "best": [
+    {
+     "report": "M040",
+     "score": 5.59,
+     "why": [
+      "age fits: 57 and 60",
+      "cut on hand  [patient: बाएँ हाथ की एक उंगली का सिरा कटा | report: बाँए हाथ की एक उंगली का सिरा कटा]",
+      "clothes: lungi"
+     ],
+     "against": [
+      "CHECK THE PAGE of the patient, this was not understood: बाएँ कलाई पर 'मुझी लिखा टैट्टु"
+     ]
+    },
+    {
+     "report": "M027",
+     "score": 2.67,
+     "why": [
+      "age fits: 57 and 57",
+      "both: mute"
+     ],
+     "against": [
+      "CHECK THE PAGE of the report, this was not understood: বাঁ হাতে ওটি আডুল; পিঠের তান দিকে অপারেশনের দাগ; তান কবড়িতে 'বাবা' নামের টাকু"
+     ]
+    },
+    {
+     "report": "M038",
+     "score": 2.52,
+     "why": [
+      "age fits: 57 and 54",
+      "both: mute"
+     ],
+     "against": [
+      "CHECK THE PAGE of the report, this was not understood: ডান হাতে ওটি আড়ুল"
+     ]
+    }
+   ]
+  },
+  "H008": {
+   "verdict": "NO GOOD MATCH",
+   "best": [
+    {
+     "report": "M063",
+     "score": 3.07,
+     "why": [
+      "right side, mole on ear  [patient: Dark mole beside right ear | report: ডান কানের পাশে কালো তিল]",
+      "burn  [patient: Hot oil burn, left arm | report: ব্যাং বাহ গরম তেলে পোড়া]"
+     ],
+     "against": [
+      "age is far apart: 60 and 75",
+      "Healed wound above right eye: not mentioned for the report",
+      "ছানি, ডান চোথ: not mentioned for the patient"
+     ]
+    },
+    {
+     "report": "M012",
+     "score": 3.03,
+     "why": [
+      "age fits: 60 and 62",
+      "left side, cut on hand  [patient: Hot oil burn, left arm | report: बाएँ हाथ की एक उंगली का सिरा कटा]"
+     ],
+     "against": [
+      "Healed wound above right eye: not mentioned for the report",
+      "CHECK THE PAGE of the report, this was not understood: दाएँ कलाई पर दुग्गी लिखा टेंटू"
+     ]
+    },
+    {
+     "report": "M067",
+     "score": 2.65,
+     "why": [
+      "age fits: 60 and 62",
+      "burn  [patient: Hot oil burn, left arm | report: বী বাহ গরম তেলে পোড়া]",
+      "clothes: green saree"
+     ],
+     "against": [
+      "Healed wound above right eye: not mentioned for the report",
+      "CHECK THE PAGE of the report, this was not understood: ডান কোথের উপরে পূরনো স্কট"
+     ]
+    }
+   ]
+  },
+  "H009": {
+   "verdict": "UNSURE, SHOW THE TOP FEW",
+   "best": [
+    {
+     "report": "M005",
+     "score": 7.02,
+     "why": [
+      "age fits: 82 and 78",
+      "right side, cut on hand  [patient: दाएँ हाथ की एक उंगली का सिरा कटा | report: ডান হাতের আড়ুলের উগা কাটা]",
+      "clothes: brown sweater"
+     ],
+     "against": []
+    },
+    {
+     "report": "M024",
+     "score": 4.76,
+     "why": [
+      "age fits: 82 and 72",
+      "right side, burn on arm  [patient: दाएँ हाथ की एक उंगली का सिरा कटा | report: Hot oil burn, right arm]",
+      "clothes: white kurta"
+     ],
+     "against": []
+    },
+    {
+     "report": "M001",
+     "score": 2.7,
+     "why": [
+      "age fits: 82 and 76",
+      "right side, burn  [patient: दाएँ हाथ की एक उंगली का सिरा कटा | report: ডান বাহ গরম তেলে পোড়া]"
+     ],
+     "against": []
+    }
+   ]
+  },
+  "H010": {
+   "verdict": "SHOW TO OFFICER",
+   "best": [
+    {
+     "report": "M008",
+     "score": 7.95,
+     "why": [
+      "age fits: 71 and 70",
+      "right side, scar on eye  [patient: Healed wound above right eye | report: Healed wound above right eye]",
+      "clothes: blue shirt",
+      "clothes: brown sweater"
+     ],
+     "against": []
+    },
+    {
+     "report": "M001",
+     "score": 2.72,
+     "why": [
+      "age fits: 71 and 76",
+      "right side, burn  [patient: Healed wound above right eye | report: ডান বাহ গরম তেলে পোড়া]"
+     ],
+     "against": []
+    },
+    {
+     "report": "M033",
+     "score": 1.03,
+     "why": [
+      "age fits: 71 and 65"
+     ],
+     "against": [
+      "CHECK THE PAGE of the report, this was not understood: पीठ पर बाएँ तरफ ऑपरेशन का निशान; दाएँ छुटने पर सफेद चक्रते"
+     ]
+    }
+   ]
+  },
+  "H011": {
+   "verdict": "UNSURE, SHOW THE TOP FEW",
+   "best": [
+    {
+     "report": "M079",
+     "score": 7.07,
+     "why": [
+      "age fits: 59 and 60",
+      "left side, mole on ear  [patient: बाएँ कान के पास काला तिल | report: बाएँ कान के पास काला तिल]",
+      "clothes: green saree"
+     ],
+     "against": []
+    },
+    {
+     "report": "M071",
+     "score": 6.01,
+     "why": [
+      "age fits: 59 and 65",
+      "left side, mole on ear  [patient: बाएँ कान के पास काला तिल | report: <i>Dark mole beside left ear]"
+     ],
+     "against": [
+      "CHECK THE PAGE of the patient, this was not understood: बाएँ आँख के ऊपर धाव का निशान"
+     ]
+    },
+    {
+     "report": "M010",
+     "score": 5.3,
+     "why": [
+      "age fits: 59 and 55",
+      "mole on ear  [patient: बाएँ कान के पास काला तिल | report: বো কানের পাশে কালো তিল]"
+     ],
+     "against": []
+    }
+   ]
+  },
+  "H012": {
+   "verdict": "SHOW TO OFFICER",
+   "best": [
+    {
+     "report": "M043",
+     "score": 6.56,
+     "why": [
+      "age fits: 67 and 70",
+      "left side, white patch on knee  [patient: Skin white in patches, left knee | report: </b> Skin white in patches, left knee]"
+     ],
+     "against": [
+      "Left hand has 6 fingers: not mentioned for the report"
+     ]
+    },
+    {
+     "report": "M054",
+     "score": 1.02,
+     "why": [
+      "age fits: 67 and 73"
+     ],
+     "against": [
+      "CHECK THE PAGE of the report, this was not understood: ডান কোথের উপরে পূরনো স্কট"
+     ]
+    },
+    {
+     "report": "M064",
+     "score": 0.44,
+     "why": [
+      "age fits: 67 and 72",
+      "both: mute"
+     ],
+     "against": [
+      "Skin white in patches, left knee: not mentioned for the report",
+      "CHECK THE PAGE of the report, this was not understood: ডান হাতে ওটি আডুল",
+      "বী হাতের আডুলের তগা কাটা: not mentioned for the patient"
+     ]
+    }
+   ]
+  },
+  "H013": {
+   "verdict": "NO GOOD MATCH",
+   "best": [
+    {
+     "report": "M071",
+     "score": 5.8,
+     "why": [
+      "age fits: 60 and 65",
+      "right side, tattoo on wrist  [patient: Tattoo on right wrist | report: Tattoo on right wrist]"
+     ],
+     "against": [
+      "Surgery scar on right side of back: not mentioned for the report",
+      "CHECK THE PAGE of the report, this was not understood: name 'Durga'</i>",
+      "CHECK THE PAGE of the patient, this was not understood: name 'Baba'"
+     ]
+    },
+    {
+     "report": "M040",
+     "score": 4.28,
+     "why": [
+      "age fits: 60 and 60",
+      "tattoo on wrist  [patient: Tattoo on right wrist | report: बाँए कलाई पर 'बाबा' लिखा टेंटू]",
+      "clothes: lungi"
+     ],
+     "against": [
+      "Left hand has 6 fingers: not mentioned for the report",
+      "Surgery scar on right side of back: not mentioned for the report",
+      "CHECK THE PAGE of the patient, this was not understood: name 'Baba'"
+     ]
+    },
+    {
+     "report": "M027",
+     "score": 2.52,
+     "why": [
+      "age fits: 60 and 57",
+      "both: mute"
+     ],
+     "against": [
+      "CHECK THE PAGE of the report, this was not understood: বাঁ হাতে ওটি আডুল; পিঠের তান দিকে অপারেশনের দাগ; তান কবড়িতে 'বাবা' নামের টাকু"
+     ]
+    }
+   ]
+  },
+  "H014": {
+   "verdict": "SHOW TO OFFICER",
+   "best": [
+    {
+     "report": "M037",
+     "score": 6.39,
+     "why": [
+      "age fits: 54 and 57",
+      "cataract  [patient: cataract | report: ছানি, ডান চোথ]",
+      "burn  [patient: Hot oil burn, left arm | report: বী বাংলা গরম তেলে পোড়া]",
+      "both: memory"
+     ],
+     "against": [
+      "CHECK THE PAGE of the report, this was not understood: বী ইংরেজে সাদা ছোপ"
+     ]
+    },
+    {
+     "report": "M040",
+     "score": 2.48,
+     "why": [
+      "age fits: 54 and 60",
+      "cut on hand  [patient: Hot oil burn, left arm | report: बाँए हाथ की एक उंगली का सिरा कटा]",
+      "both have: thread"
+     ],
+     "against": [
+      "Skin white in patches, left knee: not mentioned for the report",
+      "cataract: not mentioned for the report",
+      "CHECK THE PAGE of the patient, this was not understood: Cloudy right eye"
+     ]
+    },
+    {
+     "report": "M015",
+     "score": 2.21,
+     "why": [
+      "age fits: 54 and 60",
+      "burn  [patient: Hot oil burn, left arm | report: বী বাছ গরম তেলে পোড়া]",
+      "both: memory"
+     ],
+     "against": [
+      "Skin white in patches, left knee: not mentioned for the report",
+      "cataract: not mentioned for the report",
+      "CHECK THE PAGE of the patient, this was not understood: Cloudy right eye"
+     ]
+    }
+   ]
+  },
+  "H015": {
+   "verdict": "SHOW TO OFFICER",
+   "best": [
+    {
+     "report": "M077",
+     "score": 8.84,
+     "why": [
+      "age fits: 45 and 47",
+      "right side, cut on hand  [patient: दाएँ हाथ की एक उंगली का सिरा कटा | report: दाएँ हाथ की एक उंगली का सिरा कटा]",
+      "both: memory",
+      "clothes: blue shawl",
+      "clothes: yellow salwar"
+     ],
+     "against": []
+    },
+    {
+     "report": "M056",
+     "score": 4.43,
+     "why": [
+      "right side, cut on hand  [patient: दाएँ हाथ की एक उंगली का सिरा कटा | report: ডান হাতের আড়ুলের ভগ্না কাটা]"
+     ],
+     "against": [
+      "age is far apart: 45 and 36",
+      "বোঁ গালে লাল জনমদাগ: not mentioned for the patient"
+     ]
+    },
+    {
+     "report": "M048",
+     "score": 3.42,
+     "why": [
+      "right side, cut  [patient: दाएँ हाथ की एक उंगली का सिरा कटा | report: ডান হাটের আড়ুলের উগা কাটা]"
+     ],
+     "against": [
+      "age is far apart: 45 and 55"
+     ]
+    }
+   ]
+  },
+  "H016": {
+   "verdict": "SHOW TO OFFICER",
+   "best": [
+    {
+     "report": "M011",
+     "score": 12.06,
+     "why": [
+      "age fits: 27 and 29",
+      "right side, mole on ear  [patient: दाएं कान के पास काला तिल | report: Dark mole beside right ear]",
+      "cataract  [patient: मोतियाबिंद, दाएं आँख | report: cataract]",
+      "both have: watch",
+      "both: mental",
+      "clothes: lungi"
+     ],
+     "against": []
+    },
+    {
+     "report": "M026",
+     "score": 3.47,
+     "why": [
+      "right side, mole on ear  [patient: दाएं कान के पास काला तिल | report: Dark mole beside right ear]"
+     ],
+     "against": [
+      "age is far apart: 27 and 36",
+      "मोतियाबिंद, दाएं आँख: not mentioned for the report"
+     ]
+    },
+    {
+     "report": "M039",
+     "score": 3.47,
+     "why": [
+      "right side, mole on ear  [patient: दाएं कान के पास काला तिल | report: বী কানের পাশে কালো তিল, ডান হাতে ওটি আড়ুল]"
+     ],
+     "against": [
+      "age is far apart: 27 and 36",
+      "मोतियाबिंद, दाएं आँख: not mentioned for the report"
+     ]
+    }
+   ]
+  },
+  "H017": {
+   "verdict": "SHOW TO OFFICER",
+   "best": [
+    {
+     "report": "M060",
+     "score": 15.58,
+     "why": [
+      "age fits: 11 and 14",
+      "left side, tattoo on wrist reading 'अनीता'  [patient: बाएँ कलाई पर 'अनीता' लिखा टैड्ड | report: बाएँ कलाई पर 'अनीता' लिखा टैट्ट]",
+      "right side, burn on arm  [patient: दाएँ बानू तेल से जला हुआ | report: दाएँ बाजू तेल से जला हुआ]",
+      "both have: thread"
+     ],
+     "against": []
+    },
+    {
+     "report": "M018",
+     "score": 1.23,
+     "why": [
+      "age fits: 11 and 16",
+      "cut on hand  [patient: दाएँ बानू तेल से जला हुआ | report: ভান হাতের আড়ুলের তপা কাটা]"
+     ],
+     "against": [
+      "CHECK THE PAGE of the report, this was not understood: ভান কবড়িতে 'হরি' নামের চৌধু"
+     ]
+    },
+    {
+     "report": "M028",
+     "score": 1.01,
+     "why": [
+      "age fits: 11 and 14"
+     ],
+     "against": [
+      "CHECK THE PAGE of the report, this was not understood: বো কানের লতি হুঁড়া; বো কানের পাশে কালো টিল; বো কবড়িতে 'হরি' নামের টাকুড়ি"
+     ]
+    }
+   ]
+  },
+  "H018": {
+   "verdict": "NO GOOD MATCH",
+   "best": [
+    {
+     "report": "M013",
+     "score": 4.43,
+     "why": [
+      "age fits: 51 and 47",
+      "left side, burn  [patient: Hot oil burn, left arm | report: <i>Hot oil burn, left arm</i>]",
+      "clothes: brown sweater"
+     ],
+     "against": []
+    },
+    {
+     "report": "M040",
+     "score": 3.41,
+     "why": [
+      "age fits: 51 and 60",
+      "cut on hand  [patient: Hot oil burn, left arm | report: बाँए हाथ की एक उंगली का सिरा कटा]",
+      "both: mental",
+      "clothes: brown sweater"
+     ],
+     "against": [
+      "बाँए कलाई पर 'बाबा' लिखा टेंटू: not mentioned for the patient"
+     ]
+    },
+    {
+     "report": "M038",
+     "score": 1.64,
+     "why": [
+      "age fits: 51 and 54",
+      "clothes: brown sweater"
+     ],
+     "against": [
+      "CHECK THE PAGE of the report, this was not understood: ডান হাতে ওটি আড়ুল"
+     ]
+    }
+   ]
+  },
+  "H019": {
+   "verdict": "NO GOOD MATCH",
+   "best": [
+    {
+     "report": "M047",
+     "score": 1.82,
+     "why": [
+      "age fits: 59 and 58",
+      "both have: amulet",
+      "clothes: lungi",
+      "clothes: white dhoti"
+     ],
+     "against": [
+      "Top of a finger cut off on right hand: not mentioned for the report",
+      "दाएँ हाथ की एक उंगली का सिरा कटा: not mentioned for the patient"
+     ]
+    },
+    {
+     "report": "M033",
+     "score": 1.7,
+     "why": [
+      "age fits: 59 and 65",
+      "clothes: lungi",
+      "clothes: white dhoti"
+     ],
+     "against": [
+      "CHECK THE PAGE of the report, this was not understood: पीठ पर बाएँ तरफ ऑपरेशन का निशान; दाएँ छुटने पर सफेद चक्रते"
+     ]
+    },
+    {
+     "report": "M027",
+     "score": 1.2,
+     "why": [
+      "age fits: 59 and 57"
+     ],
+     "against": [
+      "CHECK THE PAGE of the report, this was not understood: বাঁ হাতে ওটি আডুল; পিঠের তান দিকে অপারেশনের দাগ; তান কবড়িতে 'বাবা' নামের টাকু"
+     ]
+    }
+   ]
+  },
+  "H020": {
+   "verdict": "NO GOOD MATCH",
+   "best": [
+    {
+     "report": "M049",
+     "score": 1.64,
+     "why": [
+      "age fits: 40 and 45",
+      "right side, burn  [patient: Surgery scar on right side of back | report: ডান বাছ গরম তেলে পোড়া]"
+     ],
+     "against": [
+      "Tattoo on right wrist: not mentioned for the report"
+     ]
+    },
+    {
+     "report": "M075",
+     "score": 1.11,
+     "why": [
+      "age fits: 40 and 43"
+     ],
+     "against": [
+      "CHECK THE PAGE of the report, this was not understood: পির্টার ভান দিকে অপারেশনের দাগ; ভান করছিলেও 'বাবা' নামের টাকু"
+     ]
+    },
+    {
+     "report": "M023",
+     "score": 1.05,
+     "why": [
+      "age fits: 40 and 36"
+     ],
+     "against": [
+      "CHECK THE PAGE of the report, this was not understood: ডান ইংলিশে সাদা হোপ; হানি; ডান চোথ"
+     ]
+    }
+   ]
+  },
+  "H021": {
+   "verdict": "UNSURE, SHOW THE TOP FEW",
+   "best": [
+    {
+     "report": "M059",
+     "score": 7.47,
+     "why": [
+      "age fits: 57 and 55",
+      "cut on ear  [patient: Hole torn in left ear lobe | report: বো কানের লতি ছেড়া]",
+      "both: mute"
+     ],
+     "against": [
+      "CHECK THE PAGE of the report, this was not understood: বো ইংরেজে সাদা ছোপ; বো কবড়িতে 'বাবা' নামের টাকু"
+     ]
+    },
+    {
+     "report": "M065",
+     "score": 6.3,
+     "why": [
+      "age fits: 57 and 58",
+      "left side, tattoo on wrist  [patient: Tattoo on left wrist | report: बाएँ कलाई पर 'सुनील' लिखा टेंडू]"
+     ],
+     "against": [
+      "Hole torn in left ear lobe: not mentioned for the report",
+      "CHECK THE PAGE of the report, this was not understood: दाएँ छुटने पर सफेद चक्रते"
+     ]
+    },
+    {
+     "report": "M040",
+     "score": 4.12,
+     "why": [
+      "age fits: 57 and 60",
+      "tattoo on wrist  [patient: Tattoo on left wrist | report: बाँए कलाई पर 'बाबा' लिखा टेंटू]",
+      "clothes: lungi"
+     ],
+     "against": [
+      "Skin white in patches, left knee: not mentioned for the report",
+      "Hole torn in left ear lobe: not mentioned for the report",
+      "CHECK THE PAGE of the patient, this was not understood: name 'Baba'"
+     ]
+    }
+   ]
+  },
+  "H022": {
+   "verdict": "NO GOOD MATCH",
+   "best": [
+    {
+     "report": "M068",
+     "score": 5.32,
+     "why": [
+      "age fits: 73 and 73",
+      "left side, mole on ear  [patient: Dark mole beside left ear | report: बाएँ कान के पास काला तिल]"
+     ],
+     "against": [
+      "Tattoo on left wrist: not mentioned for the report",
+      "CHECK THE PAGE of the report, this was not understood: बाएँ कान की ली फटी हुई",
+      "CHECK THE PAGE of the patient, this was not understood: name 'Hari'</i>"
+     ]
+    },
+    {
+     "report": "M044",
+     "score": 4.92,
+     "why": [
+      "age fits: 73 and 76",
+      "left side, tattoo on wrist  [patient: Tattoo on left wrist | report: बाएं कलाई पर 'हरि' लिखा टेंटू]"
+     ],
+     "against": [
+      "<i>Hole torn in left ear lobe: not mentioned for the report",
+      "Dark mole beside left ear: not mentioned for the report",
+      "CHECK THE PAGE of the patient, this was not understood: name 'Hari'</i>"
+     ]
+    },
+    {
+     "report": "M003",
+     "score": 4.77,
+     "why": [
+      "age fits: 73 and 83",
+      "left side, cut on ear  [patient: <i>Hole torn in left ear lobe | report: Hole torn in left ear lobe]"
+     ],
+     "against": [
+      "Dark mole beside left ear: not mentioned for the report",
+      "Tattoo on left wrist: not mentioned for the report",
+      "CHECK THE PAGE of the patient, this was not understood: name 'Hari'</i>"
+     ]
+    }
+   ]
+  },
+  "H023": {
+   "verdict": "NO GOOD MATCH",
+   "best": [
+    {
+     "report": "M024",
+     "score": 5.66,
+     "why": [
+      "age fits: 73 and 72",
+      "right side, burn on arm  [patient: दाएँ बालू तेल से जला हुआ | report: Hot oil burn, right arm]",
+      "both have: amulet"
+     ],
+     "against": [
+      "बाएँ हाथ में 6 उंगलियाँ: not mentioned for the report"
+     ]
+    },
+    {
+     "report": "M001",
+     "score": 4.32,
+     "why": [
+      "age fits: 73 and 76",
+      "right side, burn  [patient: दाएँ बालू तेल से जला हुआ | report: ডান বাহ গরম তেলে পোড়া]"
+     ],
+     "against": [
+      "CHECK THE PAGE of the report, this was not understood: বী হাতে ওটি আড়ুল"
+     ]
+    },
+    {
+     "report": "M029",
+     "score": 0.99,
+     "why": [
+      "right side, burn on arm  [patient: दाएँ बालू तेल से जला हुआ | report: </b> Hot oil burn, right arm]"
+     ],
+     "against": [
+      "age is far apart: 73 and 58",
+      "बाएँ हाथ में 6 उंगलियाँ: not mentioned for the report"
+     ]
+    }
+   ]
+  },
+  "H024": {
+   "verdict": "UNSURE, SHOW THE TOP FEW",
+   "best": [
+    {
+     "report": "M012",
+     "score": 6.26,
+     "why": [
+      "age fits: 54 and 62",
+      "left side, cut on hand  [patient: बाएँ हाथ की एक उंगली का सिरा कटा | report: बाएँ हाथ की एक उंगली का सिरा कटा]"
+     ],
+     "against": [
+      "CHECK THE PAGE of the report, this was not understood: दाएँ कलाई पर दुग्गी लिखा टेंटू"
+     ]
+    },
+    {
+     "report": "M046",
+     "score": 6.12,
+     "why": [
+      "age fits: 54 and 54",
+      "right side, mole on ear  [patient: दाएँ कान के पास काला तिल | report: ডান কানের পাশে কালো তিল]",
+      "clothes: green saree"
+     ],
+     "against": [
+      "बाएँ हाथ की एक उंगली का सिरा कटा: not mentioned for the report"
+     ]
+    },
+    {
+     "report": "M067",
+     "score": 1.82,
+     "why": [
+      "age fits: 54 and 62",
+      "burn  [patient: बाएँ हाथ की एक उंगली का सिरा कटा | report: বী বাহ গরম তেলে পোড়া]",
+      "clothes: green saree"
+     ],
+     "against": [
+      "CHECK THE PAGE of the report, this was not understood: ডান কোথের উপরে পূরনো স্কট"
+     ]
+    }
+   ]
+  },
+  "H025": {
+   "verdict": "SHOW TO OFFICER",
+   "best": [
+    {
+     "report": "M062",
+     "score": 21.06,
+     "why": [
+      "age fits: 36 and 38",
+      "right side, extra finger on hand  [patient: दाएँ हाथ में 6 उगलियाँ | report: Right hand has 6 fingers]",
+      "left side, birthmark on cheek  [patient: बाएँ गाल पर जन्म से लाल निशान | report: Red birthmark on left cheek]",
+      "left side, mole on ear  [patient: बाएँ कान के पास काला तिल | report: Dark mole beside left ear]",
+      "both have: glasses",
+      "clothes: green saree",
+      "clothes: yellow salwar"
+     ],
+     "against": []
+    },
+    {
+     "report": "M056",
+     "score": 3.8,
+     "why": [
+      "age fits: 36 and 36",
+      "birthmark on cheek  [patient: बाएँ गाल पर जन्म से लाल निशान | report: বোঁ গালে লাল জনমদাগ]"
+     ],
+     "against": [
+      "दाएँ हाथ में 6 उगलियाँ: not mentioned for the report",
+      "CHECK THE PAGE of the report, this was not understood: ডান পায়ে পুঁজিয়ে চলেন",
+      "ডান হাতের আড়ুলের ভগ্না কাটা: not mentioned for the patient"
+     ]
+    },
+    {
+     "report": "M078",
+     "score": 2.54,
+     "why": [
+      "age fits: 36 and 31",
+      "left side, mole  [patient: बाएँ कान के पास काला तिल | report: <i>Dark mole beside left ear</i>]"
+     ],
+     "against": [
+      "बाएँ गाल पर जन्म से लाल निशान: not mentioned for the report",
+      "दाएँ हाथ में 6 उगलियाँ: not mentioned for the report"
+     ]
+    }
+   ]
+  },
+  "H026": {
+   "verdict": "SHOW TO OFFICER",
+   "best": [
+    {
+     "report": "M022",
+     "score": 9.54,
+     "why": [
+      "age fits: 19 and 16",
+      "right side, limp on foot  [patient: दाएं पाँव से लंगडाते हैं | report: Limps on right foot]",
+      "both have: thread",
+      "both: memory",
+      "clothes: green saree"
+     ],
+     "against": [
+      "Healed wound above right eye: not mentioned for the patient"
+     ]
+    },
+    {
+     "report": "M021",
+     "score": 1.79,
+     "why": [
+      "age fits: 19 and 18",
+      "both have: thread",
+      "both: memory",
+      "clothes: green saree"
+     ],
+     "against": [
+      "limp is on the right for the patient and the left in the report  [patient: दाएं पाँव से लंगडाते हैं | report: बाएँ पाँच से लंगडाते हैं]",
+      "बाएँ हाथ में 6 उंगलियाँ: not mentioned for the patient"
+     ]
+    },
+    {
+     "report": "M069",
+     "score": -0.53,
+     "why": [
+      "limp on foot  [patient: दाएं पाँव से लंगडाते हैं | report: ব্যাং পায়ে শুঁড়িয়ে চলেন]",
+      "clothes: green saree"
+     ],
+     "against": [
+      "age is far apart: 19 and 84"
+     ]
+    }
+   ]
+  },
+  "H027": {
+   "verdict": "UNSURE, SHOW THE TOP FEW",
+   "best": [
+    {
+     "report": "M029",
+     "score": 7.65,
+     "why": [
+      "age fits: 59 and 58",
+      "right side, burn on arm  [patient: Hot oil burn, right arm | report: </b> Hot oil burn, right arm]"
+     ],
+     "against": []
+    },
+    {
+     "report": "M024",
+     "score": 5.65,
+     "why": [
+      "right side, burn on arm  [patient: Hot oil burn, right arm | report: Hot oil burn, right arm]",
+      "clothes: white kurta"
+     ],
+     "against": [
+      "age is far apart: 59 and 72"
+     ]
+    },
+    {
+     "report": "M047",
+     "score": 4.08,
+     "why": [
+      "age fits: 59 and 58",
+      "right side, cut on hand  [patient: Hot oil burn, right arm | report: दाएँ हाथ की एक उंगली का सिरा कटा]"
+     ],
+     "against": []
+    }
+   ]
+  },
+  "H028": {
+   "verdict": "NO GOOD MATCH",
+   "best": [
+    {
+     "report": "M017",
+     "score": 3.54,
+     "why": [
+      "age fits: 34 and 33",
+      "both: deaf",
+      "clothes: blue shawl",
+      "clothes: red saree"
+     ],
+     "against": [
+      "CHECK THE PAGE of the patient, this was not understood: पीठ पर बाएँ तरफ ऑपरेशन का निशान"
+     ]
+    },
+    {
+     "report": "M004",
+     "score": 3.41,
+     "why": [
+      "age fits: 34 and 31",
+      "both: deaf",
+      "clothes: blue shawl",
+      "clothes: red saree"
+     ],
+     "against": []
+    },
+    {
+     "report": "M058",
+     "score": 3.04,
+     "why": [
+      "age fits: 34 and 35",
+      "both: deaf",
+      "clothes: blue shawl"
+     ],
+     "against": [
+      "CHECK THE PAGE of the patient, this was not understood: पीठ पर बाएँ तरफ ऑपरेशन का निशान"
+     ]
+    }
+   ]
+  },
+  "H029": {
+   "verdict": "NO GOOD MATCH",
+   "best": [
+    {
+     "report": "M076",
+     "score": 3.1,
+     "why": [
+      "left side, scar on eye  [patient: Healed wound above left eye | report: Healed wound above left eye]"
+     ],
+     "against": [
+      "age is far apart: 52 and 39",
+      "Dark mole beside right ear: not mentioned for the patient"
+     ]
+    },
+    {
+     "report": "M041",
+     "score": 2.86,
+     "why": [
+      "age fits: 52 and 48",
+      "both: memory",
+      "clothes: red saree"
+     ],
+     "against": [
+      "CHECK THE PAGE of the report, this was not understood: বী চোথের উপরে পূরণে স্কট"
+     ]
+    },
+    {
+     "report": "M061",
+     "score": 2.65,
+     "why": [
+      "age fits: 52 and 45",
+      "both have: rudraksha",
+      "both: memory",
+      "clothes: red saree"
+     ],
+     "against": [
+      "scar on eye is on the left for the patient and the right in the report  [patient: Healed wound above left eye | report: दाएँ आँख के ऊपर घाव का निशान]"
+     ]
+    }
+   ]
+  },
+  "H030": {
+   "verdict": "SHOW TO OFFICER",
+   "best": [
+    {
+     "report": "M020",
+     "score": 9.07,
+     "why": [
+      "age fits: 32 and 35",
+      "right side, birthmark on cheek  [patient: Red birthmark on right cheek | report: दाएँ गाल पर जन्म से लाल निशान]",
+      "both: memory",
+      "clothes: white dhoti",
+      "clothes: white kurta"
+     ],
+     "against": [
+      "CHECK THE PAGE of the report, this was not understood: दाएँ आँख के ऊपर धाव का निशान"
+     ]
+    },
+    {
+     "report": "M023",
+     "score": 2.3,
+     "why": [
+      "age fits: 32 and 36",
+      "both: memory"
+     ],
+     "against": [
+      "CHECK THE PAGE of the report, this was not understood: ডান ইংলিশে সাদা হোপ; হানি; ডান চোথ"
+     ]
+    },
+    {
+     "report": "M009",
+     "score": 1.17,
+     "why": [
+      "both: memory"
+     ],
+     "against": [
+      "age is far apart: 32 and 24",
+      "CHECK THE PAGE of the report, this was not understood: বাঁ ইংরেজে সাদা ছোপ; বাঁ কোথের উপরে পুরোনো ফকত"
+     ]
+    }
+   ]
+  },
+  "H031": {
+   "verdict": "NO GOOD MATCH",
+   "best": [
+    {
+     "report": "M060",
+     "score": 5.76,
+     "why": [
+      "age fits: 15 and 14",
+      "left side, tattoo on wrist  [patient: Tattoo on left wrist | report: बाएँ कलाई पर 'अनीता' लिखा टैट्ट]",
+      "clothes: black trousers"
+     ],
+     "against": [
+      "Hole torn in left ear lobe: not mentioned for the report",
+      "Dark mole beside left ear: not mentioned for the report",
+      "CHECK THE PAGE of the patient, this was not understood: name 'Hari'"
+     ]
+    },
+    {
+     "report": "M053",
+     "score": 4.26,
+     "why": [
+      "left side, cut on ear  [patient: Hole torn in left ear lobe | report: Hole torn in left ear lobe]"
+     ],
+     "against": [
+      "age is far apart: 15 and 9",
+      "Tattoo on left wrist: not mentioned for the report",
+      "Dark mole beside left ear: not mentioned for the report",
+      "CHECK THE PAGE of the patient, this was not understood: name 'Hari'"
+     ]
+    },
+    {
+     "report": "M028",
+     "score": 1.21,
+     "why": [
+      "age fits: 15 and 14"
+     ],
+     "against": [
+      "CHECK THE PAGE of the report, this was not understood: বো কানের লতি হুঁড়া; বো কানের পাশে কালো টিল; বো কবড়িতে 'হরি' নামের টাকুড়ি"
+     ]
+    }
+   ]
+  },
+  "H032": {
+   "verdict": "NO GOOD MATCH",
+   "best": [
+    {
+     "report": "M014",
+     "score": 3.43,
+     "why": [
+      "age fits: 39 and 40",
+      "cataract on eye  [patient: cataract | report: ছানি, বাঁ চোখ]"
+     ],
+     "against": []
+    },
+    {
+     "report": "M026",
+     "score": 2.07,
+     "why": [
+      "age fits: 39 and 36",
+      "both have: rudraksha"
+     ],
+     "against": [
+      "cataract: not mentioned for the report",
+      "CHECK THE PAGE of the patient, this was not understood: Lumps on right foot; cloudy right eye"
+     ]
+    },
+    {
+     "report": "M011",
+     "score": 1.47,
+     "why": [
+      "cataract  [patient: cataract | report: cataract]",
+      "clothes: lungi"
+     ],
+     "against": [
+      "age is far apart: 39 and 29",
+      "CHECK THE PAGE of the patient, this was not understood: Lumps on right foot; cloudy right eye"
+     ]
+    }
+   ]
+  },
+  "H033": {
+   "verdict": "NO GOOD MATCH",
+   "best": [
+    {
+     "report": "M073",
+     "score": 0.52,
+     "why": [
+      "extra finger on hand  [patient: <i>Right hand has 6 fingers</i> | report: Left hand has 6 fingers]"
+     ],
+     "against": [
+      "age is far apart: 17 and 27",
+      "Skin white in patches, right knee: not mentioned for the patient",
+      "Healed wound above left eye: not mentioned for the patient"
+     ]
+    },
+    {
+     "report": "M021",
+     "score": -0.42,
+     "why": [
+      "age fits: 17 and 18",
+      "extra finger on hand  [patient: <i>Right hand has 6 fingers</i> | report: बाएँ हाथ में 6 उंगलियाँ]"
+     ],
+     "against": [
+      "patient was found on 2026-10-05, before this person went missing on 2026-11-15",
+      "बाएँ पाँच से लंगडाते हैं: not mentioned for the patient"
+     ]
+    },
+    {
+     "report": "M009",
+     "score": -0.65,
+     "why": [],
+     "against": [
+      "age is far apart: 17 and 24",
+      "CHECK THE PAGE of the report, this was not understood: বাঁ ইংরেজে সাদা ছোপ; বাঁ কোথের উপরে পুরোনো ফকত"
+     ]
+    }
+   ]
+  },
+  "H034": {
+   "verdict": "NO GOOD MATCH",
+   "best": [
+    {
+     "report": "M046",
+     "score": 1.58,
+     "why": [
+      "age fits: 50 and 54",
+      "clothes: green saree"
+     ],
+     "against": [
+      "CHECK THE PAGE of the patient, this was not understood: दाएँ आँख के ऊपर धाव का निशान"
+     ]
+    },
+    {
+     "report": "M019",
+     "score": 1.52,
+     "why": [
+      "age fits: 50 and 55",
+      "clothes: green saree"
+     ],
+     "against": [
+      "CHECK THE PAGE of the patient, this was not understood: दाएँ आँख के ऊपर धाव का निशान"
+     ]
+    },
+    {
+     "report": "M048",
+     "score": 1.52,
+     "why": [
+      "age fits: 50 and 55",
+      "clothes: green saree"
+     ],
+     "against": [
+      "CHECK THE PAGE of the patient, this was not understood: दाएँ आँख के ऊपर धाव का निशान"
+     ]
+    }
+   ]
+  },
+  "H035": {
+   "verdict": "NO GOOD MATCH",
+   "best": [
+    {
+     "report": "M073",
+     "score": 4.47,
+     "why": [
+      "age fits: 21 and 27",
+      "left side, scar on eye  [patient: Healed wound above left eye | report: Healed wound above left eye]",
+      "both have: rudraksha"
+     ],
+     "against": [
+      "white patch on knee is on the left for the patient and the right in the report  [patient: Skin white in patches, left knee | report: Skin white in patches, right knee]",
+      "Dark mole beside right ear: not mentioned for the report",
+      "Left hand has 6 fingers: not mentioned for the patient"
+     ]
+    },
+    {
+     "report": "M011",
+     "score": 2.87,
+     "why": [
+      "right side, mole on ear  [patient: Dark mole beside right ear | report: Dark mole beside right ear]",
+      "clothes: lungi"
+     ],
+     "against": [
+      "age is far apart: 21 and 29",
+      "Skin white in patches, left knee: not mentioned for the report",
+      "CHECK THE PAGE of the report, this was not understood: Cloudy right eye",
+      "cataract: not mentioned for the patient"
+     ]
+    },
+    {
+     "report": "M009",
+     "score": 2.33,
+     "why": [
+      "age fits: 21 and 24",
+      "both: memory"
+     ],
+     "against": [
+      "CHECK THE PAGE of the report, this was not understood: বাঁ ইংরেজে সাদা ছোপ; বাঁ কোথের উপরে পুরোনো ফকত"
+     ]
+    }
+   ]
+  },
+  "H036": {
+   "verdict": "UNSURE, SHOW THE TOP FEW",
+   "best": [
+    {
+     "report": "M029",
+     "score": 6.26,
+     "why": [
+      "age fits: 50 and 58",
+      "right side, burn on arm  [patient: Hot oil burn, right arm | report: </b> Hot oil burn, right arm]"
+     ],
+     "against": [
+      "Limps on right foot: not mentioned for the report"
+     ]
+    },
+    {
+     "report": "M049",
+     "score": 3.67,
+     "why": [
+      "age fits: 50 and 45",
+      "right side, burn  [patient: Hot oil burn, right arm | report: ডান বাছ গরম তেলে পোড়া]",
+      "clothes: brown sweater"
+     ],
+     "against": [
+      "Limps on right foot: not mentioned for the report"
+     ]
+    },
+    {
+     "report": "M038",
+     "score": 1.58,
+     "why": [
+      "age fits: 50 and 54",
+      "clothes: brown sweater"
+     ],
+     "against": [
+      "CHECK THE PAGE of the report, this was not understood: ডান হাতে ওটি আড়ুল"
+     ]
+    }
+   ]
+  },
+  "H037": {
+   "verdict": "NO GOOD MATCH",
+   "best": [
+    {
+     "report": "M049",
+     "score": 3.64,
+     "why": [
+      "age fits: 40 and 45",
+      "right side, burn  [patient: Hot oil burn, right arm | report: ডান বাছ গরম তেলে পোড়া]",
+      "clothes: brown sweater"
+     ],
+     "against": [
+      "Healed wound above left eye: not mentioned for the report"
+     ]
+    },
+    {
+     "report": "M013",
+     "score": 1.71,
+     "why": [
+      "age fits: 40 and 47",
+      "left side, burn  [patient: Healed wound above left eye | report: <i>Hot oil burn, left arm</i>]",
+      "clothes: brown sweater"
+     ],
+     "against": [
+      "Hot oil burn, right arm: not mentioned for the report"
+     ]
+    },
+    {
+     "report": "M075",
+     "score": 1.11,
+     "why": [
+      "age fits: 40 and 43"
+     ],
+     "against": [
+      "CHECK THE PAGE of the report, this was not understood: পির্টার ভান দিকে অপারেশনের দাগ; ভান করছিলেও 'বাবা' নামের টাকু"
+     ]
+    }
+   ]
+  },
+  "H038": {
+   "verdict": "NO GOOD MATCH",
+   "best": [
+    {
+     "report": "M051",
+     "score": 4.73,
+     "why": [
+      "age fits: 16 and 19",
+      "both have: thread",
+      "both: mental",
+      "clothes: brown sweater"
+     ],
+     "against": [
+      "CHECK THE PAGE of the patient, this was not understood: बाएँ आँख के ऊपर धाव का निशान; दाएँ कलाई पर 'मुश्की लिखा टेंटू"
+     ]
+    },
+    {
+     "report": "M060",
+     "score": 2.92,
+     "why": [
+      "age fits: 16 and 14",
+      "both have: thread"
+     ],
+     "against": [
+      "CHECK THE PAGE of the patient, this was not understood: बाएँ आँख के ऊपर धाव का निशान; दाएँ कलाई पर 'मुश्की लिखा टेंटू"
+     ]
+    },
+    {
+     "report": "M018",
+     "score": 1.3,
+     "why": [
+      "age fits: 16 and 16"
+     ],
+     "against": [
+      "CHECK THE PAGE of the patient, this was not understood: बाएँ आँख के ऊपर धाव का निशान; दाएँ कलाई पर 'मुश्की लिखा टेंटू"
+     ]
+    }
+   ]
+  },
+  "H039": {
+   "verdict": "NO GOOD MATCH",
+   "best": [
+    {
+     "report": "M072",
+     "score": -0.47,
+     "why": [
+      "left side, missing finger on finger  [patient: Top of a finger cut off on left hand | report: Top of a finger cut off on left hand</i>]"
+     ],
+     "against": [
+      "age is far apart: 10 and 60"
+     ]
+    },
+    {
+     "report": "M034",
+     "score": -0.7,
+     "why": [
+      "age fits: 10 and 10"
+     ],
+     "against": [
+      "CHECK THE PAGE of the report, this was not understood: Cloudy left eye",
+      "</b> Surgery scar on left side of back: not mentioned for the patient",
+      "cataract: not mentioned for the patient"
+     ]
+    },
+    {
+     "report": "M032",
+     "score": -4.2,
+     "why": [
+      "left side, missing finger on hand  [patient: Top of a finger cut off on left hand | report: Top of a finger cut off on left hand]",
+      "clothes: blue shawl"
+     ],
+     "against": [
+      "age is far apart: 10 and 48",
+      "patient was found on 2026-10-01, before this person went missing on 2026-11-21",
+      "cataract: not mentioned for the patient"
+     ]
+    }
+   ]
+  },
+  "H040": {
+   "verdict": "NO GOOD MATCH",
+   "best": [
+    {
+     "report": "M049",
+     "score": 1.64,
+     "why": [
+      "age fits: 40 and 45",
+      "right side, burn  [patient: Surgery scar on right side of back | report: ডান বাছ গরম তেলে পোড়া]"
+     ],
+     "against": [
+      "Skin white in patches, left knee: not mentioned for the report"
+     ]
+    },
+    {
+     "report": "M014",
+     "score": -0.7,
+     "why": [
+      "age fits: 40 and 40"
+     ],
+     "against": [
+      "Skin white in patches, left knee: not mentioned for the report",
+      "CHECK THE PAGE of the report, this was not understood: ডান চোখের উপরে পুরনো ফট",
+      "ছানি, বাঁ চোখ: not mentioned for the patient"
+     ]
+    },
+    {
+     "report": "M038",
+     "score": -1.33,
+     "why": [
+      "both: mute"
+     ],
+     "against": [
+      "age is far apart: 40 and 54",
+      "CHECK THE PAGE of the report, this was not understood: ডান হাতে ওটি আড়ুল"
+     ]
+    }
+   ]
+  }
+ },
+ "questions": {
+  "every": 3,
+  "some": 19,
+  "questions": 32,
+  "cited": 83,
+  "wrong": 1,
+  "not_found": 20,
+  "unanswerable": 20
+ },
+ "questions_tesseract": {
+  "every": 1,
+  "some": 16,
+  "questions": 32,
+  "cited": 58,
+  "wrong": 0,
+  "not_found": 20,
+  "unanswerable": 20
+ },
+ "bafco_patram": {
+  "bn": {
+   "kept": 248,
+   "names": 315,
+   "questions": 78,
+   "page_right": 46,
+   "not_found_right": 75
+  },
+  "en": {
+   "kept": 267,
+   "names": 317,
+   "questions": 64,
+   "page_right": 49,
+   "not_found_right": 56
+  }
+ },
+ "bafco_tesseract": {
+  "bn": {
+   "kept": 181,
+   "names": 315,
+   "questions": 78,
+   "page_right": 52,
+   "not_found_right": 75
+  },
+  "en": {
+   "kept": 237,
+   "names": 317,
+   "questions": 64,
+   "page_right": 46,
+   "not_found_right": 57
+  }
+ },
+ "documents": {
+  "questions": 60,
+  "letters": {
+   "right": 43,
+   "not_found": 56
+  },
+  "look": {
+   "right": 2,
+   "wrong": 0,
+   "not_found": 60
+  }
+ },
+ "family": {
+  "Patram copy + word search": {
+   "first": 7,
+   "top3": 8,
+   "pairs": 30
+  },
+  "Patram copy + meaning search (e5-small)": {
+   "first": 4,
+   "top3": 4,
+   "pairs": 30
+  },
+  "Patram English fields in one step + matcher": {
+   "first": 10,
+   "top3": 15,
+   "pairs": 30,
+   "quiet": 10,
+   "alone": 10,
+   "sure": 10,
+   "sure_wrong": 2
+  },
+  "PEHCHAAN: Patram copy, then matcher": {
+   "first": 19,
+   "top3": 28,
+   "pairs": 30,
+   "quiet": 9,
+   "alone": 10,
+   "sure": 12,
+   "sure_wrong": 0
+  },
+  "Tesseract + matcher": {
+   "first": 9,
+   "top3": 12,
+   "pairs": 30,
+   "quiet": 9,
+   "alone": 10,
+   "sure": 1,
+   "sure_wrong": 0
+  },
+  "Perfect copies + matcher (upper limit)": {
+   "first": 27,
+   "top3": 30,
+   "pairs": 30,
+   "quiet": 7,
+   "alone": 10,
+   "sure": 22,
+   "sure_wrong": 1
+  }
+ }
+}

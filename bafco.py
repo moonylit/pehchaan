@@ -21,9 +21,10 @@ def picture(p):
     im = Image.open(get(p["path"], p["file"])).convert("RGB")
     if max(im.size) > LONG_SIDE: im.thumbnail((LONG_SIDE, LONG_SIDE), Image.LANCZOS)          # the same size for every reader
     return im
-def pages(folder="bafco", practice=False):
+def pages(folder="bafco", practice=False, pictures=True):
     """30 Bangla and 30 English pages, picked at random from pages with at least five marked field names.
-    practice: the next 30 of each, from forms that are not in the test, for choosing settings."""
+    practice: the next 30 of each, from forms that are not in the test, for choosing settings.
+    pictures: False downloads only the marked field names, which is all that scoring saved text needs."""
     out = {}
     for lang in ("bn", "en"):
         pool = []
@@ -33,7 +34,8 @@ def pages(folder="bafco", practice=False):
                 if len(names) >= 5 and p["page"] < len(f["local_images"]): pool.append((f"{lang}{f['id']}p{p['page'] + 1}", f["local_images"][p["page"]], names, f["id"]))
         random.Random(SEED).shuffle(pool); test = pool[:PER_LANGUAGE]; used = {x[3] for x in test}; pick = [x for x in pool if x[3] not in used][:PER_LANGUAGE] if practice else test
         out.update({k: dict(lang=lang, path=i, names=n, file=f"{folder}/{k}.jpg") for k, i, n, _ in pick})
-    with ThreadPoolExecutor(8) as ex: list(ex.map(lambda p: get(p["path"], p["file"]), out.values()))
+    if pictures:
+        with ThreadPoolExecutor(8) as ex: list(ex.map(lambda p: get(p["path"], p["file"]), out.values()))
     return out
 def inside(value, text):
     """True when these words are in the text, allowing about one wrong letter in seven. Both must be cleaned already."""
