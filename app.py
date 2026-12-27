@@ -5,10 +5,10 @@ import base64, html, io, json, pathlib, sqlite3, sys
 from datetime import datetime; from functools import lru_cache; from threading import Lock
 from PIL import Image, ImageOps
 from reader import read; from matcher import Matcher, GOOD; from ask import Library; from docs import Documents, meaning, pages_of
-from build_demo import point, tidy
+from build_demo import bare, point, tidy
 R = pathlib.Path(__file__).parent; SAY = {"SHOW TO OFFICER": "This may be {}", "UNSURE, SHOW THE TOP FEW": "Could be {}, but check carefully", "NO GOOD MATCH": "Weak match: {}"}
 CSS = """.pv h2{font-size:26px;margin:6px 0}.pv p{max-width:68ch}.pv .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pv img{width:100%;border:1px solid #8886;border-radius:6px}.pv .faces{margin-top:14px}.pv .faces img{max-height:320px;object-fit:contain;object-position:left}.pv table{width:100%;border-collapse:collapse;margin-top:14px}.pv td,.pv th{text-align:left;padding:9px 10px;border-bottom:1px solid #8885;vertical-align:top}.pv .y{color:#0c6b52;font-weight:700}.pv .n{color:#b0421f;font-weight:700}@media(prefers-color-scheme:dark){.pv .y{color:#5fd0ad}.pv .n{color:#f0997c}}"""
-e = lambda s: html.escape(str(s or ""))
+e = lambda s: html.escape(bare(s))
 def src(im): im = im.copy(); im.thumbnail((900, 900)); b = io.BytesIO(); im.save(b, "JPEG", quality=75); return "data:image/jpeg;base64," + base64.b64encode(b.getvalue()).decode()
 def upright(im): im = ImageOps.exif_transpose(im).convert("RGB"); im.thumbnail((1800, 1800)); return im
 STATIONS = ["Rampur", "Devgaon", "Lakshmipur"]          # invented. The 80 sample reports are shared out between them, because the papers do not name a station
@@ -47,7 +47,7 @@ class App:
         shown = []
         for b in r["best"][:1 if r["verdict"] == "SHOW TO OFFICER" else 3]:
             if b["score"] < (0.01 if weak else GOOD): continue
-            k = b["report"]; shown.append((f"{self.facts[k]['name'] or 'No name read'} (report {k})", self.station[k])); row = lambda x, c, s: f"<tr><td><span class={c}>{s}</span> {e(x['t'][:1].upper() + x['t'][1:])}</td><td>{e(x.get('p'))}</td><td>{e(x.get('r'))}</td></tr>"
+            k = b["report"]; shown.append((f"{bare(self.facts[k]['name']) or 'No name read'} (report {k})", self.station[k])); row = lambda x, c, s: f"<tr><td><span class={c}>{s}</span> {e(x['t'][:1].upper() + x['t'][1:])}</td><td>{e(x.get('p'))}</td><td>{e(x.get('r'))}</td></tr>"
             out += f"<h2>{e(SAY[r['verdict']].format(self.facts[k]['name'] or k))}</h2><p>Report {k}, filed at {e(self.station[k])} police station. A suggestion only: a police officer must confirm it before anyone calls the family.</p><div class=two><img alt='Hospital sheet' src='{src(im)}'><img alt='Missing report {k}' src='{src(self.pic(k))}'></div>{self.people(face, self.faces.get(k))}<table><tr><th>What was compared</th><th>On the hospital sheet</th><th>On the report</th></tr>" + "".join(row(tidy(point(x)), "y", "Fits:") for x in b["why"]) + "".join(row(tidy(point(x)), "n", "Check:") for x in b["against"]) + "</table>"
         out = f"<div class=pv>{out}</div>"; who = f"{(f['sex'] or 'Patient').capitalize()}, {'about ' + str(f['age']) if f['age'] else 'age not read'}"; return out, dict(html=out, who=who, shown=shown, best=r["best"][0]["report"], weak=weak, f=f, im=im, face=face, copy=copy)
     def people(self, a, b):
@@ -88,7 +88,7 @@ class App:
                 k = x.rsplit("report ", 1)[1].rstrip(")"); a = c["answers"].get(station, ""); new = (0, f"Possible match, case {i}: needs your answer") if a == "" else (1, f"Found, case {i}") if a == x else None
                 if new and (k not in state or new[0] == 1 or state[k][0] != 1): state[k] = new
         mine = sorted((k for k, s in self.station.items() if s == station and k in self.facts), key=lambda k: (state.get(k, (2,))[0], k)); n = [sum(v[0] == j for v in state.values()) for j in (0, 1)]
-        row = lambda k: (lambda f: f"<tr><td><b>{e(f['name'] or 'Name not read')}</b><br>{e((f['sex'] or '').capitalize())}{', ' + str(f['age']) if f['age'] else ''}</td><td>{e(f['date'].strftime('%d %b %Y') if f['date'] else 'not read')}</td><td>{'<span class=y>' if k in state else ''}{e(state[k][1] if k in state else 'Still missing')}{'</span>' if k in state else ''}</td></tr>")(self.facts[k])
+        row = lambda k: (lambda f: f"<tr><td><b>{e(f['name'] or 'Name not read')}</b><br>{e((f['sex'] or 'sex not read').capitalize())}{', ' + str(f['age']) if f['age'] else ''}</td><td>{e(f['date'].strftime('%d %b %Y') if f['date'] else 'not read')}</td><td>{'<span class=y>' if k in state else ''}{e(state[k][1] if k in state else 'Still missing')}{'</span>' if k in state else ''}</td></tr>")(self.facts[k])
         return f"<div class=pv><h2>{len(mine)} people reported missing at {e(station)}</h2><p>{n[0]} with a possible match, {n[1]} found, {len(mine) - len(state)} still missing.</p><table><tr><th>Person</th><th>Missing since</th><th>Status</th></tr>{''.join(map(row, mine))}</table></div>"
     def open(self, n, station):
         if not n: return f"<div class=pv><p>No case has been sent to {e(station)} yet.</p></div>", [], ""
@@ -132,7 +132,7 @@ def ui(app):
         with gr.Tab("Ask a question"): q = gr.Textbox(label="Question, in English, Hindi or Bengali", placeholder="किसके बाएँ कान के पास तिल है?"); b2 = gr.Button("Ask", variant="primary"); o2 = gr.HTML(); b2.click(app.ask, q, o2); q.submit(app.ask, q, o2)
         with gr.Tab("Add a missing report"): st = gr.Dropdown(STATIONS, value=STATIONS[0], label="Your police station"); i3 = gr.Image(type="pil", label="Photo of the missing-person report", height=380); pdf3 = gr.File(file_types=[".pdf"], label="Or a PDF of the report (first page is read)"); face3 = gr.Image(type="pil", label="Photo of the missing person (optional)", height=220); b3 = gr.Button("Add report", variant="primary"); o3 = gr.Textbox(label="Result"); c3 = gr.Textbox(label="What Patram copied from the page", lines=6); b3.click(app.add, [i3, st, face3, pdf3], [o3, c3])
         with gr.Tab("Your own documents"):
-            gr.Markdown("Upload any PDF or photos, up to 40 pages, then ask. Patram copies each page, which takes about 15 seconds a page, and looks again at the likely pages before answering.")
+            gr.Markdown("Upload any PDF or photos, up to 40 pages, then ask. Patram copies each page, then looks again at the likely pages before answering. On a free T4 GPU a short form takes about half a minute and a full page up to three and a half minutes; two pages are read at once.")
             up = gr.File(file_count="multiple", file_types=[".pdf", "image"], label="PDFs or photos"); b5 = gr.Button("Read the documents", variant="primary"); done = gr.Textbox(label="Pages read"); mydocs = gr.State()
             q5 = gr.Textbox(label="Question, in English, Hindi or Bengali"); b6 = gr.Button("Ask", variant="primary"); o5 = gr.HTML()
             def take(files):
