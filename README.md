@@ -132,6 +132,8 @@ The cost uses [Google Cloud's list price](https://cloud.google.com/products/comp
 
 Both run `run_all.py`, the one command behind every result here. In the app you can photograph a new page, ask a question in English, Hindi or Bengali, or add a report. A nurse can send a possible match from a phone; it goes to the police station that filed the missing report, and the officer's answer comes back to the phone. The "Your own documents" tab takes any PDF or photos and answers questions with the page and a quote; Patram copies each page, then looks again at the likely pages. Its answer is dropped when the quote is not on the page, and the matching passage is shown instead when there is one. The police step is a demo: the stations are invented, there is no sign-in, and no real police system is connected. Answers name their page and quote it, or say "Not found".
 
+**One live run, without a GPU.** On 28 December 2026 we ran the app on a Kaggle machine that had no GPU. Patram read one page, H002, in 959 seconds. Its copy was the same as the one saved from the GPU, and the app put the right report, M068, first. That is one page, not a GPU test of the app: every other number here comes from text Patram wrote on the GPUs earlier. The run also found that two buttons, "Send to the police station" and "keep this patient on file", gave an error. They are fixed, and `test_buttons.py` now presses every button with a stand-in for the screen.
+
 On your own GPU: `pip install -r requirements.txt`, then `python3 run_all.py` and `python3 app.py`. A GPU with 20 GB or more runs the full weights, and a smaller one runs 4-bit.
 
 ## Files
@@ -147,7 +149,7 @@ On your own GPU: `pip install -r requirements.txt`, then `python3 run_all.py` an
 | `app.py` | The app, for new pages |
 | `live.py`, `tune_look.py` | Open the live app on Kaggle, and choose how Patram is asked to look again |
 | `build_demo.py`, `build_figure.py`, `build_writeup.py` | Build `index.html`, the picture above and [the two-page write-up](pehchaan_writeup.pdf) |
-| `test_*.py` | Checks that need no GPU. `test_numbers.py` compares every number in the texts with the output |
+| `test_*.py` | Checks that need no GPU. `test_buttons.py` presses every button of the app. `test_numbers.py` compares every number in the texts with the output |
 | `run_all.py`, `measure.py` | One command for every result, and the checks on luck, speed and cost |
 | `bafco.py` | The public benchmark |
 | `evaluate.py` | Scoring and the word-search comparison |

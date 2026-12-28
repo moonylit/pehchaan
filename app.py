@@ -133,14 +133,14 @@ def ui(app):
         with gr.Tab("Add a missing report"): st = gr.Dropdown(STATIONS, value=STATIONS[0], label="Your police station"); i3 = gr.Image(type="pil", label="Photo of the missing-person report", height=380); pdf3 = gr.File(file_types=[".pdf"], label="Or a PDF of the report (first page is read)"); face3 = gr.Image(type="pil", label="Photo of the missing person (optional)", height=220); b3 = gr.Button("Add report", variant="primary"); o3 = gr.Textbox(label="Result"); c3 = gr.Textbox(label="What Patram copied from the page", lines=6); b3.click(app.add, [i3, st, face3, pdf3], [o3, c3])
         with gr.Tab("Your own documents"):
             gr.Markdown("Upload any PDF or photos, up to 40 pages, then ask. Patram copies each page, then looks again at the likely pages before answering. On a free T4 GPU a short form takes about half a minute and a full page up to three and a half minutes; two pages are read at once.")
-            up = gr.File(file_count="multiple", file_types=[".pdf", "image"], label="PDFs or photos"); b5 = gr.Button("Read the documents", variant="primary"); done = gr.Textbox(label="Pages read"); mydocs = gr.State()
+            up = gr.File(file_count="multiple", file_types=[".pdf", "image"], label="PDFs or photos"); b5 = gr.Button("Read the documents", variant="primary"); pages_read = gr.Textbox(label="Pages read"); mydocs = gr.State()
             q5 = gr.Textbox(label="Question, in English, Hindi or Bengali"); b6 = gr.Button("Ask", variant="primary"); o5 = gr.HTML()
             def take(files):
                 if not files: return None, "Add a PDF or photo first."
                 try: p = pages_of(files)
                 except Exception: return None, "One of the files could not be opened. Use a PDF, JPG or PNG that is not password protected."
                 d = Documents(app.p, embed); d.add(p); return d, f"{len(d.names)} page{'s' if len(d.names) != 1 else ''} read. You can ask now."
-            b5.click(take, up, [mydocs, done]); b6.click(answer, [mydocs, q5], o5); q5.submit(answer, [mydocs, q5], o5)
+            b5.click(take, up, [mydocs, pages_read]); b6.click(answer, [mydocs, q5], o5); q5.submit(answer, [mydocs, q5], o5)
         with gr.Tab("Police officer") as police:
             gr.Markdown("A possible match goes to the station that filed the missing report. This is a demo: there is no sign-in, and no real police system is connected.")
             me = gr.Dropdown(STATIONS, value=STATIONS[0], label="Your police station"); which = gr.Dropdown([], label="Cases, newest first"); page = gr.HTML(); pick = gr.Radio([], label="Which report is this patient?"); ok = gr.Button("Save my answer", variant="primary"); said = gr.Textbox(label="Result")

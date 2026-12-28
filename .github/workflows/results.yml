@@ -1,5 +1,5 @@
 name: Results repeat
-# Scores the saved Patram text on a clean machine, with nothing installed, and checks that every number is still the one we report.
+# Scores the saved Patram text on a clean machine, with nothing installed, and checks that every number is still the one we report. Only the last step, the buttons, installs Pillow.
 on:
   push:
     branches: [main]
@@ -19,3 +19,5 @@ jobs:
         run: diff results/final_output.txt output.txt
       - name: README, write-up and website say the same numbers
         run: python3 test_numbers.py
+      - name: Every button of the app works
+        run: python3 -m pip install -q pillow && python3 test_buttons.py
