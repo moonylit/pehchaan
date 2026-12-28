@@ -41,7 +41,8 @@ Some hospital and shelter patients cannot say who they are, because of memory lo
 ## What fails
 
 - **It misses families.** For 12 of the 30 patients whose report was in the pile, it answered "no good match". The app now shows the closest reports even then, marked as weak.
-- **Bengali is the weakest link.** Only 165 of 280 values are copied exactly, and with a Bengali paper in the pair the right report is first for 4 of 14 patients. Tesseract does better there, with 6. Patram's model card lists English and English-mixed pages only, so Hindi and Bengali are outside its stated range.
+- **Bengali is the weakest link.** Only 165 of 280 values are copied exactly, and with a Bengali paper in the pair the right report is first for 4 of 14 patients. Tesseract does better there, with 6. Patram's model card lists English and English-mixed pages only.
+- **We improved Bengali after the test, so this is not a blind result.** A second reading that allows for misread letters puts the right report first for 7 of 14, and 10 of 14 with 13 more everyday words, three of which are also in the test papers. English and Hindi stay at 9 of 10 and 6 of 6, and still none of its 12 sure answers is wrong. All 30 patients: 22 and 25, against 19. Its limits were chosen on practice people.
 - **Our own test is small and easier than real life.** The handwriting is drawn with fonts, and we wrote both the word lists and the test wording. Unfamiliar phrases will be missed.
 - **Saying "Not found" costs answers.** Our first page search was right for only 41 of 78 and 17 of 64 questions with the page removed. We rebuilt it on separate practice pages, which fixed that but lost 10 right Bangla pages.
 - **Asking Patram to look again hardly helped.** Shown the likely pages with a question, it said the answer was not there in 222 of 233 looks. The letter search finds 43 of 60 right pages with or without it.
@@ -49,4 +50,4 @@ Some hospital and shelter patients cannot say who they are, because of memory lo
 
 ## Next steps
 
-Choose the reader by language, since Tesseract did better on Bengali, and check that on new papers. Test with real handwriting from volunteers writing invented details, compare 4-bit with the full weights, try other wordings for the second look, let a nurse correct a misread word before the search, and speak to hospital social workers and police about how a suggestion should reach them. No real patient or police record has been used.
+Check the second Bengali reading on new papers. Test with real handwriting from volunteers writing invented details, compare 4-bit with the full weights, try other wordings for the second look, let a nurse correct a misread word before the search, and speak to hospital social workers and police about how a suggestion should reach them. No real patient or police record has been used.

@@ -5,7 +5,7 @@ import re
 
 R = pathlib.Path(__file__).parent
 PAIR = re.compile(r"\b(\d+)(?:\*\*)?\s*(?:/|of(?: the| its)?)\s*(?:\*\*)?(\d+)\b")
-printed = {(int(a), int(b)) for f in ("final_output.txt", "bafco_patram.txt", "test1_patram_output.txt") for a, b in PAIR.findall((R / "results" / f).read_text(encoding="utf-8"))}
+printed = {(int(a), int(b)) for f in ("final_output.txt", "bengali_practice.txt", "bafco_patram.txt", "test1_patram_output.txt") for a, b in PAIR.findall((R / "results" / f).read_text(encoding="utf-8"))}
 # Counts that follow from printed ones: 30 patients minus 19 right, 14 Bengali pairs minus 4, reports in the pile, and the ten test 1 papers
 follows = {(11, 30): "30 - 19", (12, 30): "NO GOOD MATCH for a patient with a report", (10, 11): "(14 - 4) of (30 - 19)", (30, 40): "patients with a report", (1, 1): ""}
 
@@ -17,7 +17,7 @@ for name in ("README.md", "WRITEUP.md"):
 s = json.loads((R / "results/summary.json").read_text(encoding="utf-8"))
 site = [(a, s["of"]) for _, first, top in s["family"] for a in (first, top)] + [(a, b) for k in ("no_marks", "copied") for _, a, b in s[k]]
 site += [(a, n) for _, p, t, n in s["bafco"] for a in (p, t)] + [(d, s["pairs"][1]) for _, _, d in s["two_languages"]] + [(x, s["pairs"][0]) for _, x, _ in s["two_languages"]]
-site += [tuple(s["pages_cited"][:2]), tuple(s["pages_cited"][2:]), tuple(s["quiet"]), (s["sure"][1], s["sure"][0])]
+site += [tuple(s["pages_cited"][:2]), tuple(s["pages_cited"][2:]), tuple(s["quiet"]), (s["sure"][1], s["sure"][0])] + [(x, s["bengali"][3]) for x in s["bengali"][:3]]
 wrong += [f"website: {a} of {b}" for a, b in site if (a, b) not in printed]
 
 output = (R / "results/final_output.txt").read_text(encoding="utf-8")

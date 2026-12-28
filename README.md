@@ -11,7 +11,7 @@ Built for the Patram Innovision Hackathon, Track 2 (Read, then retrieve).
 ![A hospital sheet in English beside the missing-person report in Hindi that Pehchaan put first, with the birthmark and the mole that match](images/match.png)
 
 - **Right report first for 19 of 30 patients**, against 10 when Patram fills in English fields in one step, 9 with Tesseract and 7 with word search.
-- **When both papers are in English or Hindi it is 15 of 16**, the same as with perfect reading. With a Bengali paper it is 4 of 14, and that is what needs work.
+- **When both papers are in English or Hindi it is 15 of 16**, the same as with perfect reading. With a Bengali paper it is 4 of 14. A second reading, [made after we had seen this test](#after-the-test-bengali-read-again), brings that to 10 of 14.
 - **When it said it was sure, it was right all 12 times.**
 
 ## Try it
@@ -73,6 +73,27 @@ Where it fails:
 - For 11 of the 30 patients the right report was not first. For 10 of those 11, one of the two papers is in Bengali.
 - For 12 of the 30 patients it answered "no good match" although the family's report was in the pile. After seeing this we changed the app, not the matcher: it now still shows the closest reports, marked as weak, for a person to check. The numbers above are unchanged.
 
+### After the test: Bengali read again
+
+Patram often gets a letter or two of a Bengali word wrong: ডান (right) becomes ভান, and চোখ (eye) becomes চোথ. [`bengali.py`](bengali.py) compares a misread word with the words that can stand in that row of the form and takes the closest one. When a mark still cannot be named, it keeps the place and the side. The frozen reader and matcher are not changed.
+
+**This is not a blind result.** We made it after seeing the scores above and reading the mistakes, and scored ten versions on these papers. So 19 / 30 stays our result, and this is reported beside it:
+
+| Same 120 papers, right report first | Bengali report | Hindi report | English report | All | "No match" said correctly | Sure but wrong |
+|---|---|---|---|---|---|---|
+| Frozen matcher, the result above | 4 / 14 | 6 / 6 | 9 / 10 | **19 / 30** | 9 / 10 | 0 of 12 |
+| Bengali read again | 7 / 14 | 6 / 6 | 9 / 10 | 22 / 30 | 9 / 10 | 0 of 12 |
+| Bengali read again, with 13 more everyday words | 10 / 14 | 6 / 6 | 9 / 10 | 25 / 30 | 9 / 10 | 0 of 12 |
+
+- **Read the last row with care.** Three of the 13 added words, অপারেশন (operation), সাদা ছোপ (white patches) and হাতঘড়ি (wrist watch), are also in the test papers. The row without them is the fairer one.
+- **How the limits were chosen:** on invented practice people only, with the letter mistakes Patram made on BaFCo's Bangla forms ([every setting tried](results/bengali_practice.txt)). On practice pages with 40% of the Bengali words misread, the right Bengali report comes first for 102 of 110 patients, against 89 with the frozen matcher.
+- **A guess never makes a match look safer.** The new reading only changes the order of the reports. The answer (sure, unsure or "no good match") is the more careful of the two readings.
+- **What it costs:** it says "no good match" for 13 of the 30 patients whose report is there, against 12 before. Fewer Bengali reports stay in the top three without the added words: 27 / 30 in all, against 28 / 30.
+- **Questions:** at least one right page for 23 of 32, against 19, and 109 of the 221 right pages, against 82. None of the 109 pages it cites is wrong.
+- **What is left:** 4 of the 14. One needs a better copy from Patram. The other three would stay wrong even with perfect copies.
+
+The live app uses this reading. The demo website still shows the frozen result.
+
 ### Public benchmark: BaFCo
 
 60 real government form pages (30 Bangla, 30 English) from [BaFCo](https://huggingface.co/datasets/Mausul/bafco), ECCV 2026. We use the printed field names marked by its authors. Its sample answers are not used, because they are not on the page images.
@@ -119,6 +140,7 @@ On your own GPU: `pip install -r requirements.txt`, then `python3 run_all.py` an
 |---|---|
 | `reader.py` | Turns Patram's copy into facts, keeping the words each came from |
 | `matcher.py` | Scores a patient against every report, with reasons for and against |
+| `bengali.py`, `tune_bengali.py` | Reads Bengali pages again, allowing for misread letters, and chooses its limits on practice people |
 | `ask.py` | Answers questions across all pages, with the page and a quote |
 | `patram.py` | Runs Patram 1.5: BF16 on a 20 GB+ GPU, 4-bit on a smaller one |
 | `docs.py` | Questions about any uploaded documents |
