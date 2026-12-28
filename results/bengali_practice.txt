@@ -1,0 +1,87 @@
+How the limits in bengali.py were chosen (python3 tune_bengali.py). No test paper is used here.
+Rule: English and Hindi reports ("others") must not fall below the frozen reader at 20% and 40%, then the most right reports first over both, then the most "no match" said rightly ("quiet").
+The first line under each heading is the frozen reader and the second is the setting we use. 13 more everyday words are off, except where it says "more True".
+
+Practice people only (seeds 1 to 8), with Bengali words changed the way Patram changes them
+191 kinds of misreading, most common (printed, written): ্ -, ্য -, ৎ -, ন ণ, ভ ত, গ্র ধ, ন্ -, ে -, ঃ -, চ -, ণ ন, ৎ প
+
+0% of Bengali words misread
+frozen reader                                                                  Bengali 107/110   others 125/130   all 232/240   top 3 239   quiet 66/80   sure 210, wrong 7
+words 0.4 lead 0.1 sides 1.0 half-read 1.0 guessed -0.5 more False             Bengali 107/110   others 125/130   all 232/240   top 3 239   quiet 66/80   sure 210, wrong 7
+
+20% of Bengali words misread
+frozen reader                                                                  Bengali 103/110   others 127/130   all 230/240   top 3 238   quiet 65/80   sure 200, wrong 9
+words 0.4 lead 0.1 sides 1.0 half-read 1.0 guessed -0.5 more False             Bengali 103/110   others 127/130   all 230/240   top 3 239   quiet 67/80   sure 197, wrong 8
+words 0.25 lead 0 sides 1.0 half-read 1.0 guessed -0.5 more False              Bengali 103/110   others 127/130   all 230/240   top 3 237   quiet 67/80   sure 196, wrong 8
+words 0.25 lead 0.1 sides 1.0 half-read 1.0 guessed -0.5 more False            Bengali 103/110   others 127/130   all 230/240   top 3 237   quiet 67/80   sure 196, wrong 8
+words 0.25 lead 0.2 sides 1.0 half-read 1.0 guessed -0.5 more False            Bengali 103/110   others 127/130   all 230/240   top 3 237   quiet 67/80   sure 196, wrong 8
+words 0.34 lead 0 sides 1.0 half-read 1.0 guessed -0.5 more False              Bengali 102/110   others 127/130   all 229/240   top 3 238   quiet 67/80   sure 196, wrong 8
+words 0.34 lead 0.1 sides 1.0 half-read 1.0 guessed -0.5 more False            Bengali 102/110   others 127/130   all 229/240   top 3 238   quiet 67/80   sure 196, wrong 8
+words 0.34 lead 0.2 sides 1.0 half-read 1.0 guessed -0.5 more False            Bengali 102/110   others 127/130   all 229/240   top 3 238   quiet 67/80   sure 196, wrong 8
+words 0.4 lead 0 sides 1.0 half-read 1.0 guessed -0.5 more False               Bengali 103/110   others 127/130   all 230/240   top 3 239   quiet 67/80   sure 197, wrong 8
+words 0.4 lead 0.2 sides 1.0 half-read 1.0 guessed -0.5 more False             Bengali 102/110   others 127/130   all 229/240   top 3 239   quiet 67/80   sure 196, wrong 8
+words 0.5 lead 0 sides 1.0 half-read 1.0 guessed -0.5 more False               Bengali 100/110   others 127/130   all 227/240   top 3 237   quiet 68/80   sure 193, wrong 8
+words 0.5 lead 0.1 sides 1.0 half-read 1.0 guessed -0.5 more False             Bengali 100/110   others 127/130   all 227/240   top 3 237   quiet 68/80   sure 193, wrong 8
+words 0.5 lead 0.2 sides 1.0 half-read 1.0 guessed -0.5 more False             Bengali 102/110   others 127/130   all 229/240   top 3 239   quiet 67/80   sure 196, wrong 8
+words 0.4 lead 0.1 sides 0 half-read 1.0 guessed -0.5 more False               Bengali 103/110   others 127/130   all 230/240   top 3 239   quiet 67/80   sure 196, wrong 8
+words 0.4 lead 0.1 sides 0.4 half-read 1.0 guessed -0.5 more False             Bengali 103/110   others 127/130   all 230/240   top 3 239   quiet 67/80   sure 197, wrong 8
+words 0.4 lead 0.1 sides 0.7 half-read 1.0 guessed -0.5 more False             Bengali 103/110   others 127/130   all 230/240   top 3 239   quiet 67/80   sure 197, wrong 8
+words 0.4 lead 0.1 sides 1.0 half-read 1.0 guessed -0 more False               Bengali 105/110   others 126/130   all 231/240   top 3 238   quiet 67/80   sure 197, wrong 8
+words 0.4 lead 0.1 sides 1.0 half-read 1.0 guessed -0.25 more False            Bengali 103/110   others 127/130   all 230/240   top 3 239   quiet 67/80   sure 197, wrong 8
+words 0.4 lead 0.1 sides 1.0 half-read 1.0 guessed -0.75 more False            Bengali 103/110   others 127/130   all 230/240   top 3 239   quiet 69/80   sure 197, wrong 8
+words 0.4 lead 0.1 sides 1.0 half-read 1.0 guessed -1 more False               Bengali 102/110   others 127/130   all 229/240   top 3 239   quiet 70/80   sure 196, wrong 8
+words 0.4 lead 0.1 sides 1.0 half-read 1.0 guessed -1.25 more False            Bengali 101/110   others 127/130   all 228/240   top 3 239   quiet 70/80   sure 192, wrong 8
+words 0.4 lead 0.1 sides 1.0 half-read 1.0 guessed -1.5 more False             Bengali 101/110   others 127/130   all 228/240   top 3 239   quiet 70/80   sure 190, wrong 8
+words 0.4 lead 0.1 sides 1.0 half-read 1.0 guessed -0.5 more True              Bengali 103/110   others 127/130   all 230/240   top 3 239   quiet 67/80   sure 197, wrong 8
+
+40% of Bengali words misread
+frozen reader                                                                  Bengali  89/110   others 126/130   all 215/240   top 3 232   quiet 63/80   sure 178, wrong 11
+words 0.4 lead 0.1 sides 1.0 half-read 1.0 guessed -0.5 more False             Bengali 102/110   others 127/130   all 229/240   top 3 237   quiet 67/80   sure 166, wrong 4
+words 0.25 lead 0 sides 1.0 half-read 1.0 guessed -0.5 more False              Bengali  95/110   others 127/130   all 222/240   top 3 236   quiet 68/80   sure 171, wrong 5
+words 0.25 lead 0.1 sides 1.0 half-read 1.0 guessed -0.5 more False            Bengali  95/110   others 127/130   all 222/240   top 3 236   quiet 68/80   sure 171, wrong 5
+words 0.25 lead 0.2 sides 1.0 half-read 1.0 guessed -0.5 more False            Bengali  95/110   others 127/130   all 222/240   top 3 236   quiet 68/80   sure 171, wrong 5
+words 0.34 lead 0 sides 1.0 half-read 1.0 guessed -0.5 more False              Bengali 101/110   others 127/130   all 228/240   top 3 236   quiet 67/80   sure 166, wrong 4
+words 0.34 lead 0.1 sides 1.0 half-read 1.0 guessed -0.5 more False            Bengali 101/110   others 127/130   all 228/240   top 3 236   quiet 67/80   sure 166, wrong 4
+words 0.34 lead 0.2 sides 1.0 half-read 1.0 guessed -0.5 more False            Bengali 101/110   others 127/130   all 228/240   top 3 236   quiet 67/80   sure 167, wrong 4
+words 0.4 lead 0 sides 1.0 half-read 1.0 guessed -0.5 more False               Bengali  98/110   others 127/130   all 225/240   top 3 237   quiet 67/80   sure 164, wrong 4
+words 0.4 lead 0.2 sides 1.0 half-read 1.0 guessed -0.5 more False             Bengali 102/110   others 127/130   all 229/240   top 3 236   quiet 67/80   sure 167, wrong 4
+words 0.5 lead 0 sides 1.0 half-read 1.0 guessed -0.5 more False               Bengali  95/110   others 127/130   all 222/240   top 3 237   quiet 68/80   sure 165, wrong 5
+words 0.5 lead 0.1 sides 1.0 half-read 1.0 guessed -0.5 more False             Bengali  99/110   others 127/130   all 226/240   top 3 237   quiet 67/80   sure 167, wrong 5
+words 0.5 lead 0.2 sides 1.0 half-read 1.0 guessed -0.5 more False             Bengali 104/110   others 127/130   all 231/240   top 3 237   quiet 67/80   sure 167, wrong 4
+words 0.4 lead 0.1 sides 0 half-read 1.0 guessed -0.5 more False               Bengali  97/110   others 127/130   all 224/240   top 3 237   quiet 67/80   sure 166, wrong 4
+words 0.4 lead 0.1 sides 0.4 half-read 1.0 guessed -0.5 more False             Bengali 101/110   others 127/130   all 228/240   top 3 237   quiet 67/80   sure 166, wrong 4
+words 0.4 lead 0.1 sides 0.7 half-read 1.0 guessed -0.5 more False             Bengali 102/110   others 127/130   all 229/240   top 3 237   quiet 67/80   sure 166, wrong 4
+words 0.4 lead 0.1 sides 1.0 half-read 1.0 guessed -0 more False               Bengali 103/110   others 126/130   all 229/240   top 3 237   quiet 67/80   sure 167, wrong 4
+words 0.4 lead 0.1 sides 1.0 half-read 1.0 guessed -0.25 more False            Bengali 102/110   others 127/130   all 229/240   top 3 237   quiet 67/80   sure 166, wrong 4
+words 0.4 lead 0.1 sides 1.0 half-read 1.0 guessed -0.75 more False            Bengali 100/110   others 127/130   all 227/240   top 3 237   quiet 69/80   sure 167, wrong 4
+words 0.4 lead 0.1 sides 1.0 half-read 1.0 guessed -1 more False               Bengali 100/110   others 127/130   all 227/240   top 3 237   quiet 69/80   sure 168, wrong 4
+words 0.4 lead 0.1 sides 1.0 half-read 1.0 guessed -1.25 more False            Bengali  99/110   others 127/130   all 226/240   top 3 237   quiet 69/80   sure 168, wrong 4
+words 0.4 lead 0.1 sides 1.0 half-read 1.0 guessed -1.5 more False             Bengali  98/110   others 127/130   all 225/240   top 3 237   quiet 69/80   sure 168, wrong 4
+words 0.4 lead 0.1 sides 1.0 half-read 1.0 guessed -0.5 more True              Bengali 102/110   others 127/130   all 229/240   top 3 237   quiet 67/80   sure 166, wrong 4
+
+20% of Bengali words misread
+frozen reader, some words unknown                                              Bengali 101/110   others 127/130   all 228/240   top 3 237   quiet 66/80   sure 202, wrong 12
+some words unknown, half-read 0                                                Bengali 101/110   others 127/130   all 228/240   top 3 239   quiet 68/80   sure 196, wrong 9
+some words unknown, half-read 0.5                                              Bengali 101/110   others 127/130   all 228/240   top 3 239   quiet 68/80   sure 196, wrong 9
+some words unknown, half-read 1                                                Bengali 102/110   others 127/130   all 229/240   top 3 239   quiet 68/80   sure 196, wrong 9
+some words unknown, half-read 1.5                                              Bengali 102/110   others 127/130   all 229/240   top 3 239   quiet 68/80   sure 196, wrong 9
+some words unknown, half-read 2                                                Bengali 102/110   others 127/130   all 229/240   top 3 239   quiet 68/80   sure 196, wrong 9
+
+40% of Bengali words misread
+frozen reader, some words unknown                                              Bengali  85/110   others 126/130   all 211/240   top 3 233   quiet 64/80   sure 173, wrong 10
+some words unknown, half-read 0                                                Bengali 100/110   others 127/130   all 227/240   top 3 238   quiet 67/80   sure 163, wrong 4
+some words unknown, half-read 0.5                                              Bengali 100/110   others 127/130   all 227/240   top 3 238   quiet 67/80   sure 164, wrong 4
+some words unknown, half-read 1                                                Bengali 100/110   others 127/130   all 227/240   top 3 238   quiet 67/80   sure 164, wrong 4
+some words unknown, half-read 1.5                                              Bengali 100/110   others 127/130   all 227/240   top 3 238   quiet 67/80   sure 164, wrong 4
+some words unknown, half-read 2                                                Bengali 100/110   others 127/130   all 227/240   top 3 238   quiet 67/80   sure 164, wrong 4
+
+The same setting, for questions about marks
+0% of Bengali words misread
+frozen reader                                a right page 432/433   every right page 432/433   right pages 2720/2721   wrong 672 of 3392 cited   'not found' said rightly 33/47
+read again                                   a right page 432/433   every right page 432/433   right pages 2720/2721   wrong 672 of 3392 cited   'not found' said rightly 33/47
+20% of Bengali words misread
+frozen reader                                a right page 429/433   every right page 223/433   right pages 2453/2721   wrong 603 of 3056 cited   'not found' said rightly 33/47
+read again                                   a right page 429/433   every right page 391/433   right pages 2669/2721   wrong 670 of 3339 cited   'not found' said rightly 33/47
+40% of Bengali words misread
+frozen reader                                a right page 429/433   every right page 173/433   right pages 2298/2721   wrong 557 of 2855 cited   'not found' said rightly 34/47
+read again                                   a right page 427/433   every right page 326/433   right pages 2577/2721   wrong 649 of 3226 cited   'not found' said rightly 33/47

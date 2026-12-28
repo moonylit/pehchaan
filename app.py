@@ -4,7 +4,7 @@ Starts with the 80 invented missing reports already read. Nothing is sent to any
 import base64, html, io, json, pathlib, sqlite3, sys
 from datetime import datetime; from functools import lru_cache; from threading import Lock
 from PIL import Image, ImageOps
-from reader import read; from matcher import Matcher, GOOD; from ask import Library; from docs import Documents, meaning, pages_of
+from bengali import BengaliMatcher, read_again; from matcher import GOOD; from ask import Library; from docs import Documents, meaning, pages_of
 from build_demo import bare, point, tidy
 R = pathlib.Path(__file__).parent; SAY = {"SHOW TO OFFICER": "This may be {}", "UNSURE, SHOW THE TOP FEW": "Could be {}, but check carefully", "NO GOOD MATCH": "Weak match: {}"}
 CSS = """.pv h2{font-size:26px;margin:6px 0}.pv p{max-width:68ch}.pv .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pv img{width:100%;border:1px solid #8886;border-radius:6px}.pv .faces{margin-top:14px}.pv .faces img{max-height:320px;object-fit:contain;object-position:left}.pv table{width:100%;border-collapse:collapse;margin-top:14px}.pv td,.pv th{text-align:left;padding:9px 10px;border-bottom:1px solid #8885;vertical-align:top}.pv .y{color:#0c6b52;font-weight:700}.pv .n{color:#b0421f;font-weight:700}@media(prefers-color-scheme:dark){.pv .y{color:#5fd0ad}.pv .n{color:#f0997c}}"""
@@ -12,7 +12,7 @@ e = lambda s: html.escape(bare(s))
 def src(im): im = im.copy(); im.thumbnail((900, 900)); b = io.BytesIO(); im.save(b, "JPEG", quality=75); return "data:image/jpeg;base64," + base64.b64encode(b.getvalue()).decode()
 def upright(im): im = ImageOps.exif_transpose(im).convert("RGB"); im.thumbnail((1800, 1800)); return im
 STATIONS = ["Rampur", "Devgaon", "Lakshmipur"]          # invented. The 80 sample reports are shared out between them, because the papers do not name a station
-known = lru_cache(4096)(read)          # a page that was understood once is not worked out again
+known = lru_cache(4096)(read_again)          # a page that was understood once is not worked out again
 class Store:
     """One SQLite file with every report, case and patient on file, so they are still there after a restart."""
     def __init__(self, file): self.db = sqlite3.connect(file, check_same_thread=False); self.lock = Lock(); self.db.execute("create table if not exists record(kind text, id text, data text, page blob, face blob, primary key(kind, id))")
@@ -29,15 +29,15 @@ class App:
     def __init__(self, patram, copies, file=":memory:"):
         self.p = patram; self.copies = dict(copies); self.pics = {}; self.faces = {}; self.cases = []; self.file = []; self.lock = Lock(); self.station = {k: STATIONS[i % 3] for i, k in enumerate(sorted(self.copies))}; self.db = Store(file)
         for k, d, page, face in self.db.all("report"): self.copies[k] = d["copy"]; self.station[k] = d["station"]; self.pics[k] = page; self.faces[k] = face
-        load = lambda d, page, face: dict(d, shown=[tuple(x) for x in d["shown"]], f=read(d["copy"]), im=page, face=face)
+        load = lambda d, page, face: dict(d, shown=[tuple(x) for x in d["shown"]], f=known(d["copy"]), im=page, face=face)
         self.cases = [load(*x) for _, *x in sorted(self.db.all("case"), key=lambda x: int(x[0]))]; self.file = [load(*x) for _, *x in sorted(self.db.all("file"), key=lambda x: int(x[0]))]
         self.n = max([int(k[3:]) for k in self.copies if k.startswith("NEW")], default=0); self.refresh()
     def save(self, kind, n): c = (self.cases if kind == "case" else self.file)[n - 1]; self.db.put(kind, n, {k: v for k, v in c.items() if k not in ("f", "im", "face")}, c["im"], c["face"])
-    def refresh(self): self.facts = {k: known(v) for k, v in self.copies.items()}; self.m = Matcher(self.facts); self.lib = Library(self.copies, self.facts)
+    def refresh(self): self.facts = {k: known(v) for k, v in self.copies.items()}; self.m = BengaliMatcher(self.facts); self.lib = Library(self.copies, self.facts)
     def pic(self, k): return self.pics.get(k) or Image.open(R/f"test2/{k}.jpg").convert("RGB")
     def family(self, im, face=None):
         if im is None: return "<div class=pv><p>Add a photo of the hospital sheet first.</p></div>", "", None
-        im = upright(im); copy = self.p.read(im); f = read(copy)
+        im = upright(im); copy = self.p.read(im); f = known(copy)
         if not (f["marks"] or f["clothes"] or f["items"]): return "<div class=pv><h2>I could not find any marks, clothes or belongings on this page</h2><p>Check the photo is sharp and shows the whole sheet. What Patram read is below.</p></div>", copy, None
         out, case = self.look(f, im, face and upright(face), copy); return out, copy, case
     def look(self, f, im, face=None, copy=""):
@@ -133,14 +133,14 @@ def ui(app):
         with gr.Tab("Add a missing report"): st = gr.Dropdown(STATIONS, value=STATIONS[0], label="Your police station"); i3 = gr.Image(type="pil", label="Photo of the missing-person report", height=380); pdf3 = gr.File(file_types=[".pdf"], label="Or a PDF of the report (first page is read)"); face3 = gr.Image(type="pil", label="Photo of the missing person (optional)", height=220); b3 = gr.Button("Add report", variant="primary"); o3 = gr.Textbox(label="Result"); c3 = gr.Textbox(label="What Patram copied from the page", lines=6); b3.click(app.add, [i3, st, face3, pdf3], [o3, c3])
         with gr.Tab("Your own documents"):
             gr.Markdown("Upload any PDF or photos, up to 40 pages, then ask. Patram copies each page, then looks again at the likely pages before answering. On a free T4 GPU a short form takes about half a minute and a full page up to three and a half minutes; two pages are read at once.")
-            up = gr.File(file_count="multiple", file_types=[".pdf", "image"], label="PDFs or photos"); b5 = gr.Button("Read the documents", variant="primary"); done = gr.Textbox(label="Pages read"); mydocs = gr.State()
+            up = gr.File(file_count="multiple", file_types=[".pdf", "image"], label="PDFs or photos"); b5 = gr.Button("Read the documents", variant="primary"); pages_read = gr.Textbox(label="Pages read"); mydocs = gr.State()
             q5 = gr.Textbox(label="Question, in English, Hindi or Bengali"); b6 = gr.Button("Ask", variant="primary"); o5 = gr.HTML()
             def take(files):
                 if not files: return None, "Add a PDF or photo first."
                 try: p = pages_of(files)
                 except Exception: return None, "One of the files could not be opened. Use a PDF, JPG or PNG that is not password protected."
                 d = Documents(app.p, embed); d.add(p); return d, f"{len(d.names)} page{'s' if len(d.names) != 1 else ''} read. You can ask now."
-            b5.click(take, up, [mydocs, done]); b6.click(answer, [mydocs, q5], o5); q5.submit(answer, [mydocs, q5], o5)
+            b5.click(take, up, [mydocs, pages_read]); b6.click(answer, [mydocs, q5], o5); q5.submit(answer, [mydocs, q5], o5)
         with gr.Tab("Police officer") as police:
             gr.Markdown("A possible match goes to the station that filed the missing report. This is a demo: there is no sign-in, and no real police system is connected.")
             me = gr.Dropdown(STATIONS, value=STATIONS[0], label="Your police station"); which = gr.Dropdown([], label="Cases, newest first"); page = gr.HTML(); pick = gr.Radio([], label="Which report is this patient?"); ok = gr.Button("Save my answer", variant="primary"); said = gr.Textbox(label="Result")

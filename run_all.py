@@ -12,6 +12,7 @@ import shutil
 import sys
 
 import bafco
+import bengali
 import measure
 from ask import Library
 from evaluate import pehchaan, score, word_search
@@ -126,8 +127,8 @@ def find_family(papers, truth, copies, one, ocr):
     return table, top, matches
 
 
-def ask_all(name, texts, papers, questions):
-    library = Library({k: texts.get(k, "") for k in papers})
+def ask_all(name, texts, papers, questions, facts=None):
+    library = Library({k: texts.get(k, "") for k in papers}, facts)
     r = dict(every=0, some=0, questions=sum(bool(q["pages"]) for q in questions), cited=0, wrong=0, right_pages=0, not_found=0)
     r["unanswerable"] = len(questions) - r["questions"]
     for q in questions:
@@ -142,6 +143,26 @@ def ask_all(name, texts, papers, questions):
             r["not_found"] += not got
     print(f"{name:32} at least one right page {r['some']}/{r['questions']}   every right page {r['every']}/{r['questions']}   right pages cited {r['cited'] - r['wrong']} of {r['right_pages']}   wrong pages {r['wrong']} of {r['cited']} cited   'not found' said rightly {r['not_found']}/{r['unanswerable']}")
     return r
+
+
+def read_bengali_again(papers, truth, copies, questions):
+    """The change in bengali.py, beside the frozen result. Shown with and without the words we added, because three of them are also in the test papers."""
+    out = {}
+    pair = lambda h: papers[truth[h]]["lang"]
+    for name, more in (("Frozen matcher, as above", None), ("Bengali read again", False), ("Bengali read again, with 13 added words", True)):
+        bengali.USE_MORE = bool(more)
+        reading, search = (read, pehchaan) if more is None else (bengali.read_again, bengali.find_all)
+        facts = {k: reading(copies.get(k, "")) for k in papers}
+        s, found = search(facts, truth)
+        for g, language in enumerate(LANGUAGES):
+            has = [h for h in truth if truth[h] and pair(h) == g]
+            s[language] = [sum(found[h]["best"][0]["report"] == truth[h] for h in has), len(has)]
+        s["missed"] = sum(found[h]["verdict"] == "NO GOOD MATCH" for h in truth if truth[h])
+        show_family(name, s)
+        print("     right report first, by the language of the report:", ", ".join(f"{x} {s[x][0]}/{s[x][1]}" for x in LANGUAGES) + f"   said 'no good match' though the report was there: {s['missed']}/{s['pairs']}")
+        s["questions"] = ask_all("     questions", copies, papers, questions, facts)
+        out[name] = s
+    return out
 
 
 def public_benchmark(patram, ocr_again):
@@ -202,6 +223,10 @@ def main(patram=None):
     out.update(public_benchmark(patram, ocr_again))
     print("\n5. SPEED AND COST OF READING, from the time saved with every page")
     out["speed"] = measure.speed(OUT)
+
+    if copies:
+        print("\n6. AFTER THE TEST: Bengali pages read again, allowing for misread letters. Made after the results above were seen, so not a blind result")
+        out["read_again"] = read_bengali_again(papers, truth, copies, questions)
 
     pathlib.Path("out").mkdir(exist_ok=True)
     pathlib.Path("out/scores.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
