@@ -49,4 +49,15 @@ Short form, copied               120 pages   31.6 s a page on one GPU (slowest 5
 Short form, English fields       120 pages   14.1 s a page on one GPU (slowest 33.5)   8.5 pages a minute on two   $1.38 of T4 time for 1,000 pages
 Dense government form, copied    60 pages   106.6 s a page on one GPU (slowest 202.0)   1.1 pages a minute on two   $10.36 of T4 time for 1,000 pages
 
+6. AFTER THE TEST: Bengali pages read again, allowing for misread letters. Made after the results above were seen, so not a blind result
+Frozen matcher, as above                     first 19/30   top 3 28/30   no match said rightly 9/10   sure but wrong 0/12
+     right report first, by the language of the report: English 9/10, Hindi 6/6, Bengali 4/14   said 'no good match' though the report was there: 12/30
+     questions                   at least one right page 19/32   every right page 3/32   right pages cited 82 of 221   wrong pages 1 of 83 cited   'not found' said rightly 20/20
+Bengali read again                           first 22/30   top 3 27/30   no match said rightly 9/10   sure but wrong 0/12
+     right report first, by the language of the report: English 9/10, Hindi 6/6, Bengali 7/14   said 'no good match' though the report was there: 13/30
+     questions                   at least one right page 23/32   every right page 5/32   right pages cited 109 of 221   wrong pages 0 of 109 cited   'not found' said rightly 20/20
+Bengali read again, with 13 added words      first 25/30   top 3 28/30   no match said rightly 9/10   sure but wrong 0/12
+     right report first, by the language of the report: English 9/10, Hindi 6/6, Bengali 10/14   said 'no good match' though the report was there: 13/30
+     questions                   at least one right page 23/32   every right page 5/32   right pages cited 109 of 221   wrong pages 0 of 109 cited   'not found' said rightly 20/20
+
 Saved out/scores.json
