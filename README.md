@@ -8,7 +8,8 @@ Built for the Patram Innovision Hackathon, Track 2 (Read, then retrieve).
 
 > Every person and paper in this repository is invented. No real patient, police or identity record is used.
 
-![A hospital sheet in English beside the missing-person report in Hindi that Pehchaan put first, with the birthmark and the mole that match](images/match.png)
+<img width="1348" height="713" alt="01-Pehchaan" src="https://github.com/user-attachments/assets/4b8e1fb0-72f6-4278-b6bf-9e0029df9dbd" />
+)
 
 - **Right report first for 19 of 30 patients**, against 10 when Patram fills in English fields in one step, 9 with Tesseract and 7 with word search.
 - **When both papers are in English or Hindi it is 15 of 16**, the same as with perfect reading. With a Bengali paper it is 4 of 14. A second reading, [made after we had seen this test](#after-the-test-bengali-read-again), brings that to 10 of 14.
